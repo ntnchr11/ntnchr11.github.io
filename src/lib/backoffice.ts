@@ -155,42 +155,101 @@ export function avviaBackoffice(radice: HTMLElement) {
       scarica(`risposte-${titolo.replace(/[^\w]+/g, '-').toLowerCase()}.csv`, testo, 'text/csv;charset=utf-8');
     }
 
-    function testoPerClaude(conNome: boolean): string {
-      const chi = conNome ? titolo : 'la persona';
+    type Fase = 'call' | '1' | '2' | '3';
+    interface Opzioni { conNome: boolean; fase: Fase; contesto: string; agenda: Incontro[] }
+
+    function testoPerClaude(o: Opzioni): string {
+      const chi = o.conNome ? titolo : 'la persona';
       const elenco = r.domande.map((d) => `- ${d.testo}\n  Risposta: ${risposta_come_testo(d, r.risposte[d.id]) || '(nessuna risposta)'}`).join('\n');
-      return [
-        'Sono Chiara, Senior Scrum Master e mentor di aspiranti Scrum Master. Sto per svolgere la prima call gratuita di 30 minuti con ' + chi + ', che ha compilato il questionario qui sotto. Aiutami a prepararla.',
+      const inc = o.fase === 'call' ? null : o.agenda.find((x) => String(x.numero) === o.fase) ?? null;
+      const durata = o.fase === 'call' ? 30 : inc?.durata_min ?? 60;
+      const quale = o.fase === 'call'
+        ? 'la prima call gratuita di 30 minuti'
+        : `l'incontro ${o.fase} del percorso a pagamento${inc ? ` ("${inc.titolo}")` : ''}, di ${durata} minuti`;
+      const righe: (string | null)[] = [
+        `Sono Chiara, Senior Scrum Master e mentor di aspiranti Scrum Master. Tra poco ho ${quale} con ${chi}. Aiutami a prepararlo come lo preparerebbe una coach esperta, agile e lean.`,
         '',
-        'Rispondi in italiano, in modo concreto e sintetico, con queste sezioni:',
-        '1. Chi è e cosa cerca (massimo 5 righe).',
-        '2. Punti di forza e lacune rispetto al ruolo di Scrum Master, ciascuno con la risposta che lo mostra.',
-        '3. Tre o quattro cose da approfondire a voce, con la domanda esatta da fare e perché è importante.',
-        '4. Segnali da non sottovalutare (aspettative irrealistiche, dubbi, poco tempo, ecc.), solo se emergono davvero dalle risposte.',
-        '5. Una scaletta della call di 30 minuti con i tempi per ogni parte.',
-        '6. Quale formula consigliare tra singolo incontro di 60 minuti e percorso di 3 incontri, oppure nessuna: motivazione onesta e una frase naturale per proporla senza pressione.',
+        '## Il contesto',
+        'Il mio servizio è un percorso di mentoring individuale per chi vuole diventare Scrum Master: prima call gratuita di 30 minuti, poi singolo incontro di 60 minuti oppure percorso di 3 incontri da 60 minuti (1. il ruolo e le competenze; 2. studiare e fare esperienza; 3. la roadmap personale). Non è una preparazione a una certificazione: è orientamento e crescita professionale, costruito sull\'esperienza pratica.',
+        'Io vengo dalla Fisica e dalla ricerca, ho lavorato su progetti IT e di prodotto e poi sono arrivata ad Agile. Il mio stile è quello di una coach: caldo, diretto, curioso. Non sono un\'esaminatrice e non voglio che la persona si senta giudicata.',
         '',
-        'Non inventare: se un dato non c\'è nelle risposte, dillo e indicami come chiederlo.',
+        '## Il mio modo di condurre',
+        '- Spiego le cose iniziali con delicatezza, senza gergo e senza sommergere di concetti.',
+        '- Faccio domande che fanno riflettere, non domande da colloquio o da quiz. Una alla volta, brevi, aperte, con curiosità vera. Preferisco "cosa", "come", "in che modo" ai "perché" che suonano accusatori.',
+        '- Guido senza dare la soluzione. Non riscrivo i pensieri della persona con parole mie: la aiuto a trovare la sua formulazione, con poco reframing e con spazio per il silenzio.',
+        '- Sono motivante ma onesta: non vendo un sogno, e mostro con tatto anche il lato faticoso del ruolo.',
         '',
+        '## Le qualità che voglio far emergere e far capire (sono i punti chiave del ruolo)',
+        '1. Facilitare: guidare un gruppo senza dare la soluzione e senza fare troppo reframing.',
+        '2. Assertività e autorevolezza: farsi ascoltare, mettere limiti e dire di no senza imporsi e senza avere autorità gerarchica.',
+        '3. Visione d\'insieme: tenere la vista sul quadro generale e aiutare le persone a coordinarsi (dipendenze, impedimenti, flusso del lavoro).',
+        '4. Pazienza: i cambiamenti nei team richiedono tempo, e il ruolo non dà risultati immediati.',
+        '5. Empatia e forza emotiva: saper essere una spugna e uno sfogatoio per le frustrazioni di team e management, senza farsene travolgere e senza prenderla sul personale.',
+        '',
+        '## Cosa ti chiedo',
+        'Rispondi in italiano, con un tono caldo e professionale. Voglio una traccia completa, che posso usare così com\'è durante l\'incontro: frasi già pronte, in linguaggio parlato, non solo elenchi di concetti. Non essere scarna. Struttura la risposta così:',
+        '',
+        '1. LETTURA DELLA PERSONA (6-8 righe): chi è, cosa cerca, con quale tono ha risposto, cosa la muove. Solo da ciò che c\'è nelle risposte.',
+        '2. LE CINQUE QUALITÀ: per ciascuna, cosa mostrano o non mostrano le risposte (cita la risposta che lo indica). Se non emerge nulla, scrivi "non emerge" e dimmi come farlo emergere a voce.',
+        `3. COME APRIRE (primi 3-5 minuti): una frase d'apertura gentile in parole mie, per metterla a suo agio e dire cosa faremo in questi ${durata} minuti, chiarendo che non è un esame.`,
+        `4. SCALETTA DI ${durata} MINUTI con i tempi di ogni parte. Per ogni parte: l'obiettivo, cosa dico, e le domande da fare.`,
+        '5. DOMANDE DA FARE (6-8): aperte, calde, che fanno riflettere. Per ognuna: la formulazione esatta, cosa voglio far emergere e un possibile seguito. Niente interrogatorio, niente domande che suonano antipatiche o da selezione. Aggiungine due pensate per far riflettere su una delle cinque qualità.',
+        '6. INSIGHT SUL RUOLO DA CONDIVIDERE (3-5): immagini, piccoli esempi o episodi concreti e onesti su cosa significa fare lo Scrum Master, legati a ciò che la persona ha detto. Ognuno con una frase d\'esempio da dire a voce.',
+        '7. PUNTI DI ATTENZIONE: solo se emergono davvero (aspettative irrealistiche, dubbi, poco tempo, motivazione solo economica…), con il modo gentile per affrontarli.',
+        '8. CHIUSURA E PROSSIMO PASSO: come riassumere, un solo passo piccolo e verificabile per la persona, e quale formula consigliare tra singolo incontro, percorso di 3 incontri o nessuna. Motivazione onesta e una frase naturale per proporla senza pressione.',
+        '',
+        'Non inventare: se un dato non c\'è nelle risposte, dillo e dimmi come chiederlo. Non fare diagnosi psicologiche e non giudicare la persona: leggi solo ciò che ha scritto.',
+        '',
+      ];
+      if (inc) {
+        righe.push('## Scaletta di base che uso per questo incontro (adattala, non seguirla alla lettera)');
+        if (inc.obiettivo) righe.push(`Obiettivo: ${inc.obiettivo}`);
+        (inc.scaletta ?? []).forEach((x) => righe.push(`- ${x.minuti} · ${x.titolo}${x.nota ? `: ${x.nota}` : ''}`));
+        if ((inc.materiali ?? []).length) righe.push(`Materiale che posso usare: ${inc.materiali.map((m) => m.titolo).join('; ')}.`);
+        righe.push('');
+      }
+      if (o.contesto.trim()) righe.push('## Cosa so già di questa persona (da me)', o.contesto.trim(), '');
+      righe.push(
+        '## Il questionario compilato',
         `Questionario: ${r.test_titolo}`,
-        conNome ? `Persona: ${titolo}` : null,
+        o.conNome ? `Persona: ${titolo}` : null,
         `Compilato il: ${dataOra(r.inviata_il)}`,
         '',
         'Domande e risposte:',
         elenco,
-      ].filter((x) => x !== null).join('\n');
+      );
+      return righe.filter((x) => x !== null).join('\n');
     }
 
     const pannelloClaude = h('div', { class: 'q-noprint', style: 'display:none;margin-top:1rem' });
-    function mostraPannelloClaude() {
+    async function mostraPannelloClaude() {
       if (pannelloClaude.style.display !== 'none') { pannelloClaude.style.display = 'none'; return; }
-      const area = h('textarea', { style: 'min-height:14rem', 'aria-label': 'Testo da incollare in Claude' });
-      area.value = testoPerClaude(false);
-      const nome = h('input', { type: 'checkbox', onChange: () => { area.value = testoPerClaude(nome.checked); } });
+      let agenda: Incontro[] = [];
+      try {
+        const { data: ag } = await sb.from('percorso_incontri').select('*').order('numero');
+        if (ag) agenda = ag as Incontro[];
+      } catch { /* l'agenda è facoltativa */ }
+      const opz: Opzioni = { conNome: false, fase: r.test_titolo.toLowerCase().includes('primo incontro del percorso') ? '1' : 'call', contesto: r.note ?? '', agenda };
+      const area = h('textarea', { style: 'min-height:18rem', 'aria-label': 'Testo da incollare in Claude' });
+      const rigenera = () => { area.value = testoPerClaude(opz); };
+      const nome = h('input', { type: 'checkbox', onChange: () => { opz.conNome = nome.checked; rigenera(); } });
+      const fase = h('select', { style: 'width:auto', 'aria-label': 'Quale incontro stai preparando', onChange: (e: Event) => { opz.fase = (e.target as HTMLSelectElement).value as Fase; rigenera(); } },
+        h('option', { value: 'call', selected: opz.fase === 'call' }, 'Call gratuita (30 minuti)'),
+        h('option', { value: '1', selected: opz.fase === '1' }, 'Incontro 1 del percorso'),
+        h('option', { value: '2' }, 'Incontro 2 del percorso'),
+        h('option', { value: '3' }, 'Incontro 3 del percorso'));
+      const contesto = h('textarea', { style: 'min-height:5rem', 'aria-label': 'Cosa so già della persona', value: opz.contesto,
+        placeholder: 'Facoltativo: cosa hai notato, cosa vi siete detti, cosa è successo negli incontri precedenti. Evita cognome, azienda e dettagli che identificano la persona.',
+        onInput: (e: Event) => { opz.contesto = (e.target as HTMLTextAreaElement).value; rigenera(); } });
       const info = h('p', { class: 'q-msg' });
+      rigenera();
       svuota(pannelloClaude);
       pannelloClaude.append(
-        h('p', { class: 'q-hint' }, 'Copia il testo e incollalo in una conversazione con Claude: ti restituisce profilo, domande da fare, scaletta della call e consiglio sulla formula. Puoi modificarlo prima di copiarlo.'),
-        h('label', { class: 'q-opt' }, nome, h('span', {}, 'Includi il nome della persona (di default non è incluso)')),
+        h('p', { class: 'q-hint' }, 'Copia il testo e incollalo in una conversazione con Claude: ti restituisce una traccia completa dell\'incontro, con lettura della persona, scaletta, domande e consiglio sulla formula. Se modifichi le opzioni qui sopra, il testo viene rigenerato: fai a mano le tue modifiche per ultime.'),
+        h('div', { class: 'q-stack' },
+          h('label', { class: 'q-field' }, 'Quale incontro stai preparando?', fase),
+          h('label', { class: 'q-field' }, 'Cosa sai già della persona (facoltativo)', contesto),
+          h('label', { class: 'q-opt' }, nome, h('span', {}, 'Includi il nome della persona (di default non è incluso)'))),
         area,
         h('div', { class: 'q-row', style: 'margin-top:.6rem' }, h('button', { class: 'q-btn small', onClick: async () => {
           try { await navigator.clipboard.writeText(area.value); stato(info, 'Testo copiato: incollalo in Claude.', 'ok'); }
