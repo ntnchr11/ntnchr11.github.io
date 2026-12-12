@@ -1,97 +1,170 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Competenze chiave: ordinate per chi cerca un Product Owner / Scrum Master.
-const principali = [
-  { id: 'agile', nome: 'Agile Delivery e Scrum Mastering', intro: 'Guida di team e organizzazioni nell’adozione di Scrum, Lean e Kanban, con un approccio orientato al miglioramento continuo.',
-    voci: ['Senior Scrum Master', 'Scrum framework', 'Agile coaching', 'Lean thinking', 'Kanban', 'Sprint Planning, Daily, Review e Retrospective', 'Continuous improvement', 'Team empowerment'] },
-  { id: 'product', nome: 'Product Ownership e Strategia di prodotto', intro: 'Dalla visione alla roadmap: trasformare bisogni e ipotesi in valore misurabile per utenti e business.',
-    voci: ['Product management', 'Product vision e roadmapping', 'Product backlog management', 'Analisi dei requisiti e user stories', 'Validazione delle ipotesi', 'Prioritizzazione basata sul valore', 'Stakeholder engagement'] },
-  { id: 'workshop', nome: 'Facilitazione e Workshop Design', intro: 'Progettazione e conduzione di workshop collaborativi, in presenza e da remoto, per allineare persone e prendere decisioni.',
-    voci: ['Workshop design e facilitation', 'Facilitazione in presenza (on-site)', 'Facilitazione da remoto (remote / hybrid)', 'Retrospettive e sessioni collaborative', 'Working agreement e allineamento tra team', 'Collaborazione visuale con Miro e Mural', 'Formazione e docenza'] },
-  { id: 'coaching', nome: 'Coaching, Mentoring e Leadership', intro: 'Sviluppo di persone e team: ascolto, domande potenti e crescita professionale.',
-    voci: ['Mentoring', 'Leadership coaching', 'Agile coaching individuale e di team', 'Pensiero critico', 'Comunicazione e gestione delle dinamiche di gruppo'] },
-  { id: 'dati', nome: 'Data-driven Decision Making', intro: 'Decisioni guidate da evidenze: metriche, analisi e verifica delle ipotesi.',
-    voci: ['Approccio data-driven', 'Metriche agili e di flusso', 'KPI e reporting', 'Dashboard di avanzamento', 'Analisi quantitativa', 'Verifica delle ipotesi', 'Analisi dei dati'] },
+// Tipo di competenza: P = prodotto, D = dati e analisi, A = agile, facilitazione e coaching.
+const fasi = [
+  { nome: 'Scoprire', sotto: 'Capire bisogni e problemi', colore: '#3a4fd6', voci: [
+    { t: 'Analisi dei requisiti e user stories', a: 'P' },
+    { t: 'Stakeholder engagement', a: 'P' },
+    { t: 'Analisi dei dati', a: 'D' },
+    { t: 'Validazione delle ipotesi', a: 'D' },
+    { t: 'Pensiero critico', a: 'A' },
+  ] },
+  { nome: 'Decidere', sotto: 'Scegliere cosa fare e perché', colore: '#5a45c9', voci: [
+    { t: 'Product vision e roadmapping', a: 'P' },
+    { t: 'Product backlog management', a: 'P' },
+    { t: 'Prioritizzazione basata sul valore', a: 'P' },
+    { t: 'Approccio data-driven', a: 'D' },
+    { t: 'Analisi quantitativa', a: 'D' },
+    { t: 'Workshop design e facilitation', a: 'A' },
+  ] },
+  { nome: 'Realizzare', sotto: 'Consegnare valore con il team', colore: '#8a35b8', voci: [
+    { t: 'Product management', a: 'P' },
+    { t: 'Senior Scrum Master', a: 'A' },
+    { t: 'Scrum, Kanban e Lean thinking', a: 'A' },
+    { t: 'Sprint Planning, Daily, Review e Retrospective', a: 'A' },
+    { t: 'Team empowerment', a: 'A' },
+    { t: 'Working agreement e allineamento tra team', a: 'A' },
+  ] },
+  { nome: 'Imparare', sotto: 'Misurare, riflettere, migliorare', colore: '#c2184f', voci: [
+    { t: 'KPI e reporting', a: 'D' },
+    { t: 'Metriche agili e di flusso', a: 'D' },
+    { t: 'Dashboard di avanzamento', a: 'D' },
+    { t: 'Continuous improvement', a: 'A' },
+    { t: 'Retrospettive e sessioni collaborative', a: 'A' },
+    { t: 'Agile e leadership coaching, mentoring', a: 'A' },
+  ] },
 ];
 
-// Competenze di supporto e background tecnico-scientifico.
-const altre = [
-  { nome: 'Strumenti di gestione e collaborazione', voci: ['Jira', 'Asana', 'Trello', 'Miro', 'Mural', 'Microsoft Office', 'SQL Server Management Studio'] },
-  { nome: 'AI generativa', voci: ['Microsoft Copilot', 'ChatGPT', 'Claude', 'Agent personalizzati'] },
-  { nome: 'Data analysis e programmazione', voci: ['Python', 'R', 'SQL', 'HTML', 'CSS', 'PHP'] },
-  { nome: 'Statistica e calcolo scientifico', voci: ['SAS', 'Stata', 'C', 'Fortran'] },
-  { nome: 'Ricerca scientifica', voci: ['Ricerca scientifica', 'Modellistica della dispersione di inquinanti in atmosfera', 'Valutazione dell\'esposizione a inquinanti', 'Epidemiologia ambientale e occupazionale', 'Analisi statistica e modellazione', 'Pubblicazioni peer-reviewed', 'Presentazione dei risultati a conferenze'] },
-  { nome: 'GIS e analisi territoriale', voci: ['ArcGIS', 'Analisi territoriale', 'Cartografia tematica'] },
-  { nome: 'Ingegneria e conformità normativa', voci: ['Direttiva PED (attrezzature a pressione)', 'Marcatura CE e fascicoli tecnici', 'Schemi P&I in CAD', 'Relazioni tecniche di verifica e messa in servizio', 'Controlli non distruttivi (spessimetria a ultrasuoni, magnetoscopia)', 'AutoCAD'] },
-  { nome: 'Contenuti e social media', voci: ['Social media management', 'Content creation', 'Content creator su Instagram', 'Montaggio video', 'Photoshop'] },
-  { nome: 'Gestione amministrativa', voci: ['Fatturazione elettronica', 'Contabilità di base'] },
-  { nome: 'Sistemi operativi', voci: ['Windows', 'macOS', 'Linux'] },
-  { nome: 'Lingue', voci: ['Italiano (madrelingua)', 'Inglese (B2)', 'Francese (A2)'] },
+const schede = [
+  { id: 'strumenti', nome: 'Strumenti e AI', gruppi: [
+    { nome: 'Gestione e collaborazione', voci: ['Jira', 'Asana', 'Trello', 'Miro', 'Mural', 'Microsoft Office', 'SQL Server Management Studio'] },
+    { nome: 'AI generativa', voci: ['Microsoft Copilot', 'ChatGPT', 'Claude', 'Agent personalizzati'] },
+  ] },
+  { id: 'dati', nome: 'Dati e programmazione', gruppi: [
+    { nome: 'Analisi dati e sviluppo', voci: ['Python', 'R', 'SQL', 'HTML', 'CSS', 'PHP'] },
+    { nome: 'Statistica e calcolo scientifico', voci: ['SAS', 'Stata', 'C', 'Fortran'] },
+  ] },
+  { id: 'ricerca', nome: 'Ricerca scientifica', gruppi: [
+    { nome: 'Ricerca e modellistica', voci: ['Ricerca scientifica', 'Modellistica della dispersione di inquinanti in atmosfera', 'Valutazione dell\'esposizione a inquinanti', 'Epidemiologia ambientale e occupazionale', 'Analisi statistica e modellazione', 'Pubblicazioni peer-reviewed', 'Presentazione dei risultati a conferenze'] },
+  ] },
+  { id: 'gis', nome: 'GIS e ingegneria', gruppi: [
+    { nome: 'GIS e analisi territoriale', voci: ['ArcGIS', 'Analisi territoriale', 'Cartografia tematica'] },
+    { nome: 'Ingegneria e conformità normativa', voci: ['Direttiva PED (attrezzature a pressione)', 'Marcatura CE e fascicoli tecnici', 'Schemi P&I in CAD', 'Relazioni tecniche di verifica e messa in servizio', 'Controlli non distruttivi (spessimetria a ultrasuoni, magnetoscopia)', 'AutoCAD'] },
+  ] },
+  { id: 'contenuti', nome: 'Contenuti e amministrazione', gruppi: [
+    { nome: 'Contenuti e social media', voci: ['Social media management', 'Content creation', 'Content creator su Instagram', 'Montaggio video', 'Photoshop'] },
+    { nome: 'Gestione amministrativa', voci: ['Fatturazione elettronica', 'Contabilità di base'] },
+  ] },
+  { id: 'lingue', nome: 'Lingue e sistemi', gruppi: [
+    { nome: 'Lingue', voci: ['Italiano (madrelingua)', 'Inglese (B2)', 'Francese (A2)'] },
+    { nome: 'Sistemi operativi', voci: ['Windows', 'macOS', 'Linux'] },
+  ] },
 ];
 ---
-<Base titolo="Competenze" descrizione="Competenze di Senior Scrum Master e Product Owner: Agile, Scrum, Lean, product management, facilitazione di workshop in presenza e da remoto, coaching e decisioni data-driven.">
+<Base titolo="Competenze" descrizione="Competenze di Senior Scrum Master e Product Owner: Agile, Scrum, Lean, product management, analisi dei dati, facilitazione di workshop in presenza e da remoto, coaching.">
   <h1 class="titolo">Cosa so fare</h1>
   <p class="lead">Senior Scrum Master con un background scientifico: metodo, dati e facilitazione per portare team e prodotti dove devono arrivare.</p>
-
   <p class="cert">Certificata <a href="/percorso/#certificazioni">CSM, PSM I, ICP-ATF, Agile Scrum Product Owner</a> e Master in Product Management.</p>
 
-  <div class="aree">
-    {principali.map((g) => (
-      <section class={`area ${g.id === 'workshop' ? 'in-evidenza' : ''}`} id={g.id}>
-        <div class="area-testa">
-          <h2>{g.nome}</h2>
-          <p>{g.intro}</p>
-        </div>
-        <ul class="area-voci">{g.voci.map((v) => <li>{v}</li>)}</ul>
+  <h2 class="sezione">Dove intervengo nel ciclo di prodotto</h2>
+  <div class="legenda" aria-label="Legenda">
+    <span class="l-p">Prodotto</span>
+    <span class="l-d">Dati e analisi</span>
+    <span class="l-a">Agile, facilitazione e coaching</span>
+  </div>
+
+  <div class="ciclo">
+    {fasi.map((f) => (
+      <section class="fase">
+        <header style={`--c:${f.colore}`}>
+          <h3>{f.nome}</h3>
+          <p>{f.sotto}</p>
+        </header>
+        <ul>{f.voci.map((v) => <li class={`v-${v.a.toLowerCase()}`}>{v.t}</li>)}</ul>
       </section>
     ))}
   </div>
 
-  <h2 id="altre" class="titolo-altre">Background tecnico e altre competenze</h2>
-  <dl class="spec">
-    {altre.map((g) => (
-      <div class="riga">
-        <dt>{g.nome}</dt>
-        <dd><ul>{g.voci.map((v) => <li>{v}</li>)}</ul></dd>
+  <p class="trasversale"><strong>In ogni fase:</strong> facilitazione di workshop e sessioni collaborative, in presenza e da remoto, con Miro e Mural.</p>
+
+  <h2 class="sezione">Background tecnico e altre competenze</h2>
+  <div class="schede" id="schede">
+    <div class="tab-lista" role="tablist" aria-label="Aree di competenza">
+      {schede.map((c, i) => (
+        <button type="button" role="tab" id={`tab-${c.id}`} aria-controls={`pan-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.nome}</button>
+      ))}
+    </div>
+    {schede.map((c, i) => (
+      <div class="pannello" role="tabpanel" id={`pan-${c.id}`} aria-labelledby={`tab-${c.id}`}>
+        {c.gruppi.map((g) => (
+          <div class="gruppo">
+            <h3>{g.nome}</h3>
+            <ul>{g.voci.map((v) => <li>{v}</li>)}</ul>
+          </div>
+        ))}
       </div>
     ))}
-  </dl>
+  </div>
 </Base>
+
+<script>
+  const box = document.getElementById('schede');
+  if (box) {
+    box.classList.add('attivo');
+    const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const pans = Array.from(box.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const seleziona = (i: number) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      pans.forEach((p, k) => { p.hidden = k !== i; });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => seleziona(i));
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : -1;
+        if (n >= 0) { e.preventDefault(); seleziona(n); tabs[n].focus(); }
+      });
+    });
+    seleziona(0);
+  }
+</script>
 
 <style>
   .titolo { font-size:clamp(2.4rem,6vw,3.6rem); margin:2.5rem 0 .75rem; letter-spacing:-.02em; }
-  .cert { margin:1.25rem 0 3rem; color:var(--muted); font-size:.98rem; }
+  .cert { margin:1.25rem 0 0; color:var(--muted); font-size:.98rem; }
   .cert a { color:var(--fg); font-weight:600; text-decoration-color:var(--cherry); text-decoration-thickness:2px; }
+  .sezione { font-size:1.5rem; margin:3.5rem 0 .75rem; }
 
-  .aree { border-top:2px solid var(--fg); }
-  .area { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:2.5rem; padding:2.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:1rem; }
-  .area-testa h2 { margin:0 0 .6rem; font-size:1.6rem; }
-  .area-testa p { margin:0; color:var(--muted); max-width:26rem; }
-  .area-voci { list-style:none; margin:0; padding:0; columns:2; column-gap:2rem; }
-  .area-voci li { break-inside:avoid; padding:.6rem 0 .6rem 1rem; border-top:1px solid var(--line); position:relative; font-weight:500; line-height:1.4; }
-  .area-voci li::before { content:''; position:absolute; left:0; top:1.05rem; width:6px; height:6px; border-radius:50%; background:var(--cherry); }
+  .legenda { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; font-size:.88rem; color:var(--muted); margin-bottom:1.25rem; }
+  .legenda span::before { content:''; display:inline-block; width:.8rem; height:.8rem; border-radius:3px; margin-right:.45rem; vertical-align:-.1rem; }
+  .l-p::before { background:var(--accent); } .l-d::before { background:var(--violet); } .l-a::before { background:transparent; border:2px solid var(--muted); }
 
-  /* Facilitazione e workshop: l'unico blocco pieno, perché è la competenza che distingue il profilo */
-  .area.in-evidenza { margin:1.25rem -2rem; padding:2.5rem 2rem; border:0; border-radius:20px; color:#fff;
-    background:linear-gradient(135deg,#4a2a9e 0%,#2d3cb5 100%); }
-  .in-evidenza .area-testa p { color:rgba(255,255,255,.82); }
-  .in-evidenza .area-voci li { border-top-color:rgba(255,255,255,.28); }
-  .in-evidenza .area-voci li::before { background:#fff; }
+  .ciclo { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; }
+  .fase header { background:var(--c); color:#fff; padding:.8rem 1.25rem .8rem 1rem; margin-bottom:.75rem;
+    clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+  .fase header h3 { margin:0; font-size:1.15rem; color:#fff; }
+  .fase header p { margin:.1rem 0 0; font-size:.8rem; opacity:.9; line-height:1.3; }
+  .fase ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.45rem; }
+  .fase li { font-size:.9rem; line-height:1.35; padding:.5rem .7rem; border-radius:6px; }
+  .v-p { border-left:4px solid var(--accent); background:color-mix(in srgb,var(--accent) 13%,transparent); font-weight:650; }
+  .v-d { border-left:4px solid var(--violet); background:color-mix(in srgb,var(--violet) 13%,transparent); font-weight:650; }
+  .v-a { border:1px solid var(--line); color:var(--muted); background:var(--card); }
+  .trasversale { margin:1rem 0 0; padding:.8rem 1rem; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:.95rem; }
+  .trasversale strong { color:var(--fg); }
 
-  .titolo-altre { margin:4rem 0 1rem; font-size:1.5rem; }
-  .spec { margin:0; border-top:2px solid var(--fg); }
-  .riga { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:2.5rem; padding:1rem 0; border-bottom:1px solid var(--line); }
-  .riga dt { font-weight:600; }
-  .riga dd { margin:0; }
-  .riga ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.2rem 1.25rem; color:var(--muted); }
-  .riga li { position:relative; padding-left:.85rem; }
-  .riga li::before { content:''; position:absolute; left:0; top:.72em; width:4px; height:4px; border-radius:50%; background:var(--violet); }
+  .tab-lista { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.25rem; }
+  .tab-lista button { font:inherit; font-size:.9rem; cursor:pointer; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:.4rem 1rem; }
+  .tab-lista button:hover { border-color:var(--violet); }
+  .tab-lista button[aria-selected=true] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .tab-lista button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .schede:not(.attivo) .tab-lista { display:none; }
+  .schede:not(.attivo) .pannello { margin-bottom:1.5rem; }
+  .pannello { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.5rem 2.5rem; padding:1.5rem; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+  .pannello[hidden] { display:none; }
+  .gruppo h3 { margin:0 0 .6rem; font-size:1rem; }
+  .gruppo ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem; }
+  .gruppo li { font-size:.88rem; padding:.25rem .65rem; border:1px solid var(--line); border-radius:6px; color:var(--muted); }
 
-  @media (max-width:760px) {
-    .area, .riga { grid-template-columns:1fr; gap:1rem; }
-    .area-voci { columns:1; }
-    .area.in-evidenza { margin:1.25rem -1rem; padding:1.75rem 1.25rem; }
-    .riga { gap:.4rem; }
-  }
+  @media (max-width:960px) { .ciclo { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem .75rem; } }
+  @media (max-width:560px) { .ciclo { grid-template-columns:1fr; } }
 </style>
