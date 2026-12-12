@@ -1,9 +1,9 @@
 // Unico punto da modificare per i tuoi dati base.
 export const site = {
   nome: 'Chiara Antonucci',
-  ruolo: 'Product-minded Senior Scrum Master · Agile Coach · Facilitazione',
+  ruolo: 'Product-minded Senior Scrum Master · Agile Coach · Facilitator',
   // Descrizione per i motori di ricerca (massimo ~160 caratteri).
-  descrizioneSeo: 'Chiara Antonucci, Product-minded Senior Scrum Master e Agile Coach. Facilitazione di team e leadership, Lean e Agile, approccio data-driven. Certificata CSM, PSM I e Agile Scrum Product Owner.',
+  descrizioneSeo: 'Chiara Antonucci, Product-minded Senior Scrum Master e Agile Coach. Facilitator di team e leadership, Lean e Agile, approccio data-driven. Certificata CSM, PSM I e Agile Scrum Product Owner.',
   tagline: 'Senior Scrum Master, con una conoscenza approfondita di Lean e Agile e un approccio orientato al prodotto e ai dati. Aiuto team e leadership ad allinearsi su valore e obiettivi misurabili.',
   // Endpoint del form contatti (Formspree). Vedi README: sezione 'Form contatti'.
   formEndpoint: 'https://formspree.io/f/xeaawlno',
