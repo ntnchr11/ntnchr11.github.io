@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base titolo="Privacy dei questionari" descrizione="Informativa sul trattamento dei dati raccolti con i questionari di consulenza.">
+  <p class="eyebrow">Privacy</p>
+  <h1>Informativa sui questionari</h1>
+  <p class="lead">Come tratto le risposte che mi invii compilando un questionario prima o durante una consulenza.</p>
+
+  <div class="prose">
+    <h2>Chi è il titolare</h2>
+    <p>Il titolare del trattamento è {site.nome}. Per qualsiasi richiesta puoi scrivermi dalla pagina <a href={`${base}/contatti`}>Contatti</a>.</p>
+
+    <h2>Quali dati raccolgo</h2>
+    <p>Le risposte che scrivi nel questionario, il nome che indichi (facoltativo), l'etichetta con cui ti ho invitato (di solito nome o email) e la data di compilazione. Non ti chiedo dati particolari come salute, opinioni politiche o religiose: ti chiedo di non scriverli nelle risposte aperte.</p>
+
+    <h2>Perché li uso</h2>
+    <p>Esclusivamente per preparare e svolgere la consulenza o il percorso di mentoring che mi hai chiesto, e per conservare un appunto del nostro lavoro insieme. Non li uso per attività di marketing, non li cedo a terzi e non prendo decisioni automatizzate su di te.</p>
+
+    <h2>Base giuridica</h2>
+    <p>Il tuo consenso, che confermi spuntando la casella prima di inviare, e la necessità di dare seguito alla tua richiesta di consulenza.</p>
+
+    <h2>Dove sono conservati e per quanto tempo</h2>
+    <p>I dati sono archiviati in un database protetto da accesso riservato, ospitato da Supabase, che agisce come fornitore del servizio (responsabile del trattamento), con server nell'Unione Europea. Li vedo solo io. Li conservo per un massimo di 12 mesi dalla compilazione, salvo che la consulenza prosegua oltre questo periodo; poi li cancello.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedermi in qualsiasi momento di accedere ai tuoi dati, correggerli, riceverne una copia, limitarne l'uso o cancellarli, e puoi revocare il consenso. Scrivimi dalla pagina Contatti: rispondo il prima possibile. Hai inoltre il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+  </div>
+</Base>

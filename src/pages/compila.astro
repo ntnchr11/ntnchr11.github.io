@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/questionari.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base titolo="Questionario" descrizione="Questionario riservato" noindex>
+  <div class="q-wrap">
+    <p class="eyebrow">Questionario riservato</p>
+    <div id="app" data-privacy={`${base}/privacy-questionari`}>
+      <p class="q-msg">Caricamento…</p>
+    </div>
+    <noscript><p class="card">Per compilare il questionario serve JavaScript attivo nel browser.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import { h, svuota } from '../lib/dom';
+  import { getClient, configurato, vuoto, type Domanda, type Valore } from '../lib/db';
+
+  const app = document.getElementById('app')!;
+  const privacyUrl = app.dataset.privacy!;
+  const token = (new URLSearchParams(location.search).get('t') ?? '').trim();
+
+  function messaggio(titolo: string, testo: string) {
+    svuota(app);
+    app.append(h('h1', {}, titolo), h('p', { class: 'lead' }, testo));
+  }
+
+  const MSG: Record<string, [string, string]> = {
+    non_valido: ['Link non valido', 'Questo link non funziona. Controlla di averlo copiato per intero, oppure chiedi a Chiara di inviartene uno nuovo.'],
+    usato: ['Questionario già compilato', 'Questo link è monouso e risulta già utilizzato. Se hai bisogno di rispondere di nuovo, chiedi a Chiara un nuovo link.'],
+    scaduto: ['Link scaduto', 'Questo link non è più valido. Chiedi a Chiara di inviartene uno nuovo.'],
+  };
+
+  async function avvia() {
+    const db = getClient(false);
+    if (!configurato || !db) return messaggio('Servizio non ancora attivo', 'Il servizio dei questionari non è ancora attivo. Riprova più tardi o scrivi a Chiara.');
+    if (!token) return messaggio(...(MSG.non_valido as [string, string]));
+
+    const { data, error } = await db.rpc('ottieni_test', { p_token: token });
+    if (error || !data) return messaggio('Non riesco a caricare il questionario', 'Controlla la connessione e riprova tra qualche minuto.');
+    if (data.stato !== 'ok') return messaggio(...(MSG[data.stato] ?? MSG.non_valido) as [string, string]);
+    disegna(db, data);
+  }
+
+  function disegna(db: NonNullable<ReturnType<typeof getClient>>, test: { titolo: string; intro: string | null; destinatario: string; domande: Domanda[] }) {
+    const chiaveBozza = `q-bozza-${token.slice(0, 16)}`;
+    let nome = '';
+    const risposte: Record<string, Valore> = {};
+    try {
+      const b = JSON.parse(localStorage.getItem(chiaveBozza) || 'null');
+      if (b) { nome = b.nome || ''; Object.assign(risposte, b.risposte || {}); }
+    } catch { /* bozza non leggibile: si riparte da zero */ }
+    if (!nome && test.destinatario && !test.destinatario.includes('@')) nome = test.destinatario;
+
+    const salvaBozza = () => { try { localStorage.setItem(chiaveBozza, JSON.stringify({ nome, risposte })); } catch { /* ignora */ } };
+    const schede = new Map<string, HTMLElement>();
+
+    function campo(d: Domanda): HTMLElement {
+      const val = risposte[d.id];
+      const nomeCampo = `q-${d.id}`;
+      const imposta = (v: Valore) => { risposte[d.id] = v; schede.get(d.id)?.classList.remove('manca'); salvaBozza(); };
+      if (d.tipo === 'aperta') {
+        return h('textarea', { name: nomeCampo, 'aria-label': d.testo, value: typeof val === 'string' ? val : '', onInput: (e: Event) => imposta((e.target as HTMLTextAreaElement).value) });
+      }
+      if (d.tipo === 'scelta_singola' || d.tipo === 'si_no') {
+        const opz = d.tipo === 'si_no' ? ['Sì', 'No'] : d.opzioni;
+        return h('div', { role: 'radiogroup', 'aria-label': d.testo }, opz.map((o) =>
+          h('label', { class: 'q-opt' }, h('input', { type: 'radio', name: nomeCampo, value: o, checked: val === o, onChange: () => imposta(o) }), h('span', {}, o))));
+      }
+      if (d.tipo === 'scelta_multipla') {
+        const scelte = new Set(Array.isArray(val) ? val : []);
+        return h('div', { role: 'group', 'aria-label': d.testo }, d.opzioni.map((o) =>
+          h('label', { class: 'q-opt' }, h('input', { type: 'checkbox', name: nomeCampo, value: o, checked: scelte.has(o), onChange: (e: Event) => {
+            if ((e.target as HTMLInputElement).checked) scelte.add(o); else scelte.delete(o);
+            imposta(d.opzioni.filter((x) => scelte.has(x)));
+          } }), h('span', {}, o))));
+      }
+      // scala numerica
+      const numeri: number[] = [];
+      for (let n = d.scala_min; n <= d.scala_max; n++) numeri.push(n);
+      return h('div', {},
+        h('div', { class: 'q-scala', role: 'radiogroup', 'aria-label': d.testo }, numeri.map((n) =>
+          h('label', {}, h('input', { type: 'radio', name: nomeCampo, value: String(n), checked: val === n, onChange: () => imposta(n) }), h('span', {}, String(n))))),
+        (d.etichetta_min || d.etichetta_max) && h('div', { class: 'q-estremi' }, h('span', {}, d.etichetta_min ?? ''), h('span', {}, d.etichetta_max ?? '')));
+    }
+
+    const corpo: HTMLElement[] = [];
+    let sezione: string | null | undefined = undefined;
+    for (const d of test.domande) {
+      if (d.sezione && d.sezione !== sezione) corpo.push(h('h2', { class: 'q-sezione' }, d.sezione));
+      sezione = d.sezione;
+      const scheda = h('div', { class: 'q-card' },
+        h('p', { class: 'q-testo' }, d.testo, d.obbligatoria && h('span', { class: 'q-req', 'aria-label': 'obbligatoria' }, ' *')),
+        d.aiuto && h('p', { class: 'q-aiuto' }, d.aiuto),
+        campo(d));
+      schede.set(d.id, scheda);
+      corpo.push(scheda);
+    }
+
+    const esito = h('p', { class: 'q-msg', role: 'status', 'aria-live': 'polite' });
+    const consenso = h('input', { type: 'checkbox', id: 'consenso' });
+    const invia = h('button', { class: 'q-btn', type: 'submit' }, 'Invia le risposte');
+
+    const form = h('form', { class: 'q-stack', noValidate: true, onSubmit: async (e: Event) => {
+      e.preventDefault();
+      esito.className = 'q-msg'; esito.textContent = '';
+      const mancanti = test.domande.filter((d) => d.obbligatoria && vuoto(risposte[d.id]));
+      document.querySelectorAll('.q-card.manca').forEach((c) => c.classList.remove('manca'));
+      if (mancanti.length) {
+        mancanti.forEach((d) => schede.get(d.id)?.classList.add('manca'));
+        schede.get(mancanti[0].id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        esito.className = 'q-msg err';
+        esito.textContent = mancanti.length === 1 ? 'Manca una risposta obbligatoria (contrassegnata con *).' : `Mancano ${mancanti.length} risposte obbligatorie (contrassegnate con *).`;
+        return;
+      }
+      if (!(consenso as HTMLInputElement).checked) {
+        esito.className = 'q-msg err';
+        esito.textContent = 'Per inviare devi confermare di aver letto l\'informativa sulla privacy.';
+        return;
+      }
+      (invia as HTMLButtonElement).disabled = true;
+      esito.textContent = 'Invio in corso…';
+      // si inviano solo risposte non vuote
+      const pulite: Record<string, Valore> = {};
+      for (const d of test.domande) { const v = risposte[d.id]; if (!vuoto(v)) pulite[d.id] = typeof v === 'string' ? v.trim() : v; }
+      const { data, error } = await db.rpc('invia_risposte', { p_token: token, p_nome: nome, p_risposte: pulite, p_consenso: true });
+      if (error || !data) {
+        (invia as HTMLButtonElement).disabled = false;
+        esito.className = 'q-msg err';
+        esito.textContent = 'Non sono riuscita a inviare le risposte. Controlla la connessione e riprova: quello che hai scritto è ancora qui.';
+        return;
+      }
+      if (data.stato === 'ok') {
+        try { localStorage.removeItem(chiaveBozza); } catch { /* ignora */ }
+        return messaggio('Grazie, ricevuto!', 'Le tue risposte sono arrivate a Chiara. Ci vediamo all\'incontro.');
+      }
+      if (data.stato === 'mancano_risposte') {
+        const s = schede.get(data.domanda); s?.classList.add('manca'); s?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        esito.className = 'q-msg err'; esito.textContent = 'Manca una risposta obbligatoria.';
+        (invia as HTMLButtonElement).disabled = false;
+        return;
+      }
+      if (MSG[data.stato]) return messaggio(...MSG[data.stato] as [string, string]);
+      (invia as HTMLButtonElement).disabled = false;
+      esito.className = 'q-msg err'; esito.textContent = 'Qualcosa è andato storto. Riprova tra poco.';
+    } },
+      h('label', { class: 'q-field' }, 'Il tuo nome', h('small', {}, 'Facoltativo, mi aiuta a riconoscere le tue risposte.'),
+        h('input', { type: 'text', name: 'nome', autocomplete: 'name', value: nome, maxLength: 200, onInput: (e: Event) => { nome = (e.target as HTMLInputElement).value; salvaBozza(); } })),
+      ...corpo,
+      h('label', { class: 'q-opt', style: 'margin-top:1.5rem' }, consenso,
+        h('span', {}, 'Ho letto l\'', h('a', { href: privacyUrl, target: '_blank', rel: 'noopener' }, 'informativa sulla privacy'),
+          ' e acconsento al trattamento delle mie risposte per preparare e svolgere la consulenza.')),
+      h('div', { class: 'q-row' }, invia),
+      esito);
+
+    svuota(app);
+    app.append(h('div', {}, h('h1', {}, test.titolo), test.intro && h('p', { class: 'lead', style: 'white-space:pre-line' }, test.intro),
+      h('p', { class: 'q-hint' }, 'Le domande con * sono obbligatorie. Le risposte si salvano nel browser mentre scrivi, ma vengono inviate solo quando premi "Invia".'), form));
+  }
+
+  avvia();
+</script>

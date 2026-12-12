@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/questionari.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base titolo="Backoffice" descrizione="Area riservata" noindex>
+  <div class="q-wide" id="radice" data-base={base}>
+    <p class="q-msg">Caricamento…</p>
+  </div>
+  <noscript><p class="card">Per usare il backoffice serve JavaScript attivo nel browser.</p></noscript>
+</Base>
+
+<script>
+  import { avviaBackoffice } from '../../lib/backoffice';
+  avviaBackoffice(document.getElementById('radice')!);
+</script>

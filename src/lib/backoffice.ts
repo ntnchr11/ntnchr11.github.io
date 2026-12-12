@@ -1,0 +1,395 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { h, svuota, dataOra } from './dom';
+import { getClient, configurato, TIPI, vuoto, risposta_come_testo, type Domanda, type Tipo, type Valore } from './db';
+
+type Tab = 'risposte' | 'inviti' | 'test';
+
+interface Test { id: string; titolo: string; descrizione: string | null; intro: string | null; attivo: boolean; created_at: string; domande?: { count: number }[] }
+interface Invito { id: string; test_id: string; token: string; destinatario: string; scade_il: string; usato_il: string | null; created_at: string; tests?: { titolo: string } | null }
+interface RispostaRiga { id: string; test_titolo: string; destinatario: string | null; nome: string | null; inviata_il: string; archiviata: boolean }
+interface Risposta extends RispostaRiga { domande: Domanda[]; risposte: Record<string, Valore>; note: string | null; consenso_il: string }
+
+export function avviaBackoffice(radice: HTMLElement) {
+  const base = radice.dataset.base ?? '';
+  const db = getClient(true);
+  let tab: Tab = 'risposte';
+  let utente = '';
+
+  if (!configurato || !db) {
+    svuota(radice);
+    radice.append(h('h1', {}, 'Backoffice'), h('p', { class: 'card' }, 'Area riservata: il servizio non è ancora attivo.'));
+    return;
+  }
+  const sb: SupabaseClient = db;
+
+  // ---------- utilità ----------
+  const mostra = (el: Element) => { svuota(radice); radice.append(el); };
+  function errore(e: unknown): string {
+    const m = (e as any)?.message ?? String(e);
+    return `Errore: ${m}`;
+  }
+  function stato(el: HTMLElement, testo: string, tipo: '' | 'err' | 'ok' = '') {
+    el.className = `q-msg ${tipo}`.trim(); el.textContent = testo;
+  }
+  const conferma = (testo: string) => window.confirm(testo);
+  function tokenCasuale(): string {
+    const b = new Uint8Array(24); crypto.getRandomValues(b);
+    return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  const linkInvito = (token: string) => `${location.origin}${base}/compila?t=${token}`;
+  async function copia(testo: string, el: HTMLElement) {
+    try { await navigator.clipboard.writeText(testo); stato(el, 'Link copiato.', 'ok'); }
+    catch { stato(el, 'Non riesco a copiare in automatico: seleziona il link e copialo a mano.', 'err'); }
+  }
+  function scarica(nome: string, contenuto: string, tipo: string) {
+    const url = URL.createObjectURL(new Blob([contenuto], { type: tipo }));
+    const a = h('a', { href: url, download: nome }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const csvCella = (s: string) => `"${s.replace(/"/g, '""')}"`;
+
+  // ---------- accesso ----------
+  async function avvia() {
+    const { data } = await sb.auth.getSession();
+    if (!data.session) return schermataLogin();
+    utente = data.session.user.email ?? '';
+    const { data: admin, error } = await sb.from('admins').select('user_id').eq('user_id', data.session.user.id).maybeSingle();
+    if (error || !admin) return schermataNonAutorizzato();
+    guscio();
+  }
+
+  function schermataLogin(msg = '') {
+    const esito = h('p', { class: 'q-msg err', role: 'alert' }, msg);
+    const email = h('input', { type: 'email', required: true, autocomplete: 'username', name: 'email' });
+    const pw = h('input', { type: 'password', required: true, autocomplete: 'current-password', name: 'password' });
+    const f = h('form', { class: 'q-stack', style: 'max-width:24rem', onSubmit: async (e: Event) => {
+      e.preventDefault(); stato(esito, 'Accesso in corso…');
+      const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
+      if (error) return stato(esito, 'Email o password non corrette.', 'err');
+      avvia();
+    } },
+      h('label', { class: 'q-field' }, 'Email', email),
+      h('label', { class: 'q-field' }, 'Password', pw),
+      h('div', { class: 'q-row' }, h('button', { class: 'q-btn', type: 'submit' }, 'Entra')), esito);
+    mostra(h('div', {}, h('p', { class: 'eyebrow' }, 'Area riservata'), h('h1', {}, 'Backoffice'), f));
+  }
+
+  async function schermataNonAutorizzato() {
+    await sb.auth.signOut();
+    schermataLogin('Questo account non è abilitato al backoffice.');
+  }
+
+  // ---------- guscio con schede ----------
+  function guscio() {
+    const contenuto = h('div', { id: 'contenuto' });
+    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test']];
+    const barra = h('div', { class: 'q-tabs q-noprint', role: 'tablist' }, schede.map(([k, et]) =>
+      h('button', { role: 'tab', 'aria-current': String(tab === k), onClick: () => { tab = k; guscio(); } }, et)));
+    mostra(h('div', {},
+      h('div', { class: 'q-row q-noprint', style: 'justify-content:space-between' },
+        h('div', {}, h('p', { class: 'eyebrow' }, 'Area riservata'), h('h1', { style: 'margin:0' }, 'Backoffice')),
+        h('div', { class: 'q-row' }, h('span', { class: 'q-hint' }, utente),
+          h('button', { class: 'q-btn sec small', onClick: async () => { await sb.auth.signOut(); schermataLogin(); } }, 'Esci'))),
+      barra, contenuto));
+    if (tab === 'risposte') elencoRisposte(contenuto);
+    else if (tab === 'inviti') schedaInviti(contenuto);
+    else elencoTest(contenuto);
+  }
+
+  // ---------- risposte ----------
+  async function elencoRisposte(box: HTMLElement) {
+    let filtro: 'attive' | 'archiviate' | 'tutte' = 'attive';
+    let cerca = '';
+    let righe: RispostaRiga[] = [];
+    const esito = h('p', { class: 'q-msg' });
+    const lista = h('div', {});
+    function disegna() {
+      const q = cerca.toLowerCase();
+      const v = righe.filter((r) => (filtro === 'tutte' || (filtro === 'archiviate') === r.archiviata)
+        && (!q || [r.nome, r.destinatario, r.test_titolo].some((x) => (x ?? '').toLowerCase().includes(q))));
+      svuota(lista);
+      if (!v.length) return lista.append(h('p', { class: 'q-msg' }, righe.length ? 'Nessun risultato con questi filtri.' : 'Ancora nessuna risposta. Quando qualcuno compila un questionario, comparirà qui.'));
+      lista.append(h('table', { class: 'q-table' },
+        h('thead', {}, h('tr', {}, ['Persona', 'Test', 'Inviata il', ''].map((t) => h('th', {}, t)))),
+        h('tbody', {}, v.map((r) => h('tr', {},
+          h('td', {}, h('strong', {}, r.nome || r.destinatario || '—'), r.nome && r.destinatario && r.nome !== r.destinatario ? h('div', { class: 'q-hint' }, r.destinatario) : null),
+          h('td', {}, r.test_titolo),
+          h('td', {}, dataOra(r.inviata_il), r.archiviata && ' ', r.archiviata && h('span', { class: 'q-badge' }, 'Archiviata')),
+          h('td', {}, h('button', { class: 'q-btn small', onClick: () => dettaglioRisposta(box, r.id) }, 'Apri')))))));
+    }
+    const sel = h('select', { style: 'width:auto', 'aria-label': 'Filtro', onChange: (e: Event) => { filtro = (e.target as HTMLSelectElement).value as typeof filtro; disegna(); } },
+      h('option', { value: 'attive' }, 'Attive'), h('option', { value: 'archiviate' }, 'Archiviate'), h('option', { value: 'tutte' }, 'Tutte'));
+    const ric = h('input', { type: 'text', placeholder: 'Cerca per nome o test…', style: 'max-width:18rem', onInput: (e: Event) => { cerca = (e.target as HTMLInputElement).value; disegna(); } });
+    svuota(box); box.append(h('div', { class: 'q-row' }, sel, ric), esito, lista);
+    const { data, error } = await sb.from('risposte').select('id,test_titolo,destinatario,nome,inviata_il,archiviata').order('inviata_il', { ascending: false });
+    if (error) return stato(esito, errore(error), 'err');
+    righe = data as RispostaRiga[]; disegna();
+  }
+
+  async function dettaglioRisposta(box: HTMLElement, id: string) {
+    svuota(box); box.append(h('p', { class: 'q-msg' }, 'Caricamento…'));
+    const { data, error } = await sb.from('risposte').select('*').eq('id', id).single();
+    if (error || !data) { svuota(box); return box.append(h('p', { class: 'q-msg err' }, errore(error))); }
+    const r = data as Risposta;
+    const esito = h('p', { class: 'q-msg q-noprint' });
+    const note = h('textarea', { 'aria-label': 'Note private', value: r.note ?? '', placeholder: 'Appunti tuoi sull\'incontro o sulla persona. Non li vede nessun altro.' });
+    const titolo = r.nome || r.destinatario || 'Persona senza nome';
+
+    const lettura = h('dl', { class: 'q-risp' });
+    let sez: string | null | undefined;
+    for (const d of r.domande) {
+      if (d.sezione && d.sezione !== sez) lettura.append(h('h2', { class: 'q-sez-print' }, d.sezione));
+      sez = d.sezione;
+      const t = risposta_come_testo(d, r.risposte[d.id]);
+      lettura.append(h('dt', {}, d.testo), h('dd', { class: t ? '' : 'vuota' }, t || 'Nessuna risposta'));
+    }
+
+    function csv() {
+      const righe = [['Test', r.test_titolo], ['Persona', titolo], ['Inviata il', dataOra(r.inviata_il)], [], ['Domanda', 'Risposta'],
+        ...r.domande.map((d) => [d.testo, risposta_come_testo(d, r.risposte[d.id])])];
+      const testo = '﻿' + righe.map((c) => c.map((x) => csvCella(String(x))).join(',')).join('\r\n');
+      scarica(`risposte-${titolo.replace(/[^\w]+/g, '-').toLowerCase()}.csv`, testo, 'text/csv;charset=utf-8');
+    }
+
+    svuota(box);
+    box.append(
+      h('div', { class: 'q-row q-noprint' }, h('button', { class: 'q-btn sec small', onClick: () => elencoRisposte(box) }, '← Tutte le risposte')),
+      h('h2', { style: 'margin-top:1rem' }, titolo),
+      h('p', { class: 'q-hint' }, `${r.test_titolo} · inviata il ${dataOra(r.inviata_il)}`, r.destinatario && r.nome && r.nome !== r.destinatario ? ` · invito per: ${r.destinatario}` : '', r.archiviata ? ' · archiviata' : ''),
+      lettura,
+      h('div', { class: 'q-noprint', style: 'margin-top:2rem' },
+        h('label', { class: 'q-field' }, 'Note private', note),
+        h('div', { class: 'q-row', style: 'margin-top:.8rem' },
+          h('button', { class: 'q-btn small', onClick: async () => {
+            const { error: e } = await sb.from('risposte').update({ note: note.value }).eq('id', r.id);
+            e ? stato(esito, errore(e), 'err') : stato(esito, 'Note salvate.', 'ok');
+          } }, 'Salva note'),
+          h('button', { class: 'q-btn sec small', onClick: async () => {
+            const { error: e } = await sb.from('risposte').update({ archiviata: !r.archiviata }).eq('id', r.id);
+            if (e) return stato(esito, errore(e), 'err');
+            r.archiviata = !r.archiviata; dettaglioRisposta(box, r.id);
+          } }, r.archiviata ? 'Ripristina dall\'archivio' : 'Archivia'),
+          h('button', { class: 'q-btn sec small', onClick: csv }, 'Scarica CSV'),
+          h('button', { class: 'q-btn sec small', onClick: () => window.print() }, 'Stampa / PDF'),
+          h('button', { class: 'q-btn danger small', onClick: async () => {
+            if (!conferma(`Eliminare definitivamente le risposte di ${titolo}? L'operazione non si può annullare.`)) return;
+            const { error: e } = await sb.from('risposte').delete().eq('id', r.id);
+            e ? stato(esito, errore(e), 'err') : elencoRisposte(box);
+          } }, 'Elimina')),
+        esito));
+  }
+
+  // ---------- inviti ----------
+  async function schedaInviti(box: HTMLElement) {
+    svuota(box);
+    const esito = h('p', { class: 'q-msg' });
+    const lista = h('div', {});
+    const nuovo = h('div', {});
+    box.append(h('h2', { style: 'margin-top:0' }, 'Nuovo invito'), nuovo, esito, h('h2', {}, 'Inviti creati'), lista);
+
+    const { data: tests, error: e1 } = await sb.from('tests').select('id,titolo,attivo').order('created_at', { ascending: false });
+    if (e1) return stato(esito, errore(e1), 'err');
+    const attivi = (tests as Pick<Test, 'id' | 'titolo' | 'attivo'>[]).filter((t) => t.attivo);
+
+    if (!attivi.length) nuovo.append(h('p', { class: 'q-hint' }, 'Non c\'è ancora nessun test attivo: creane uno nella scheda "Test".'));
+    else {
+      const selTest = h('select', {}, attivi.map((t) => h('option', { value: t.id }, t.titolo)));
+      const dest = h('input', { type: 'text', required: true, placeholder: 'Es. Mario Rossi', maxLength: 200 });
+      const giorni = h('input', { type: 'number', min: 1, max: 365, value: '30', style: 'max-width:7rem' });
+      const risultato = h('div', {});
+      nuovo.append(h('form', { class: 'q-stack', style: 'max-width:34rem', onSubmit: async (e: Event) => {
+        e.preventDefault();
+        const token = tokenCasuale();
+        const scade = new Date(Date.now() + Math.max(1, Number(giorni.value) || 30) * 86400000).toISOString();
+        const { error } = await sb.from('inviti').insert({ test_id: selTest.value, token, destinatario: dest.value.trim(), scade_il: scade });
+        if (error) return stato(esito, errore(error), 'err');
+        const url = linkInvito(token);
+        const campoLink = h('input', { type: 'text', readOnly: true, value: url, 'aria-label': 'Link dell\'invito', onFocus: (ev: Event) => (ev.target as HTMLInputElement).select() });
+        svuota(risultato);
+        risultato.append(h('p', { class: 'q-msg ok' }, `Link creato per ${dest.value.trim()}. Valido una sola volta, fino al ${new Date(scade).toLocaleDateString('it-IT')}.`),
+          h('div', { class: 'q-linkbox' }, campoLink, h('button', { class: 'q-btn small', type: 'button', onClick: () => copia(url, esito) }, 'Copia')));
+        dest.value = ''; stato(esito, '');
+        caricaInviti();
+      } },
+        h('label', { class: 'q-field' }, 'Test da somministrare', selTest),
+        h('label', { class: 'q-field' }, 'Per chi è', h('small', {}, 'Nome o email: serve solo a te per riconoscere l\'invito.'), dest),
+        h('label', { class: 'q-field' }, 'Validità del link (giorni)', giorni),
+        h('div', { class: 'q-row' }, h('button', { class: 'q-btn', type: 'submit' }, 'Crea link')),
+        risultato));
+    }
+
+    async function caricaInviti() {
+      const { data, error } = await sb.from('inviti').select('*, tests(titolo)').order('created_at', { ascending: false });
+      if (error) return stato(esito, errore(error), 'err');
+      const inviti = data as Invito[];
+      svuota(lista);
+      if (!inviti.length) return lista.append(h('p', { class: 'q-msg' }, 'Nessun invito creato finora.'));
+      lista.append(h('table', { class: 'q-table' },
+        h('thead', {}, h('tr', {}, ['Per', 'Test', 'Stato', 'Creato', ''].map((t) => h('th', {}, t)))),
+        h('tbody', {}, inviti.map((i) => {
+          const scaduto = !i.usato_il && new Date(i.scade_il) < new Date();
+          const badge = i.usato_il ? h('span', { class: 'q-badge ok' }, 'Compilato') : scaduto ? h('span', { class: 'q-badge warn' }, 'Scaduto') : h('span', { class: 'q-badge' }, 'In attesa');
+          return h('tr', {},
+            h('td', {}, h('strong', {}, i.destinatario)), h('td', {}, i.tests?.titolo ?? '—'),
+            h('td', {}, badge, h('div', { class: 'q-hint' }, i.usato_il ? dataOra(i.usato_il) : `scade il ${new Date(i.scade_il).toLocaleDateString('it-IT')}`)),
+            h('td', {}, dataOra(i.created_at)),
+            h('td', { class: 'q-row' },
+              !i.usato_il && !scaduto && h('button', { class: 'q-btn sec small', onClick: () => copia(linkInvito(i.token), esito) }, 'Copia link'),
+              h('button', { class: 'q-btn danger small', onClick: async () => {
+                if (!conferma(i.usato_il ? 'Eliminare questo invito? Le risposte già inviate restano archiviate.' : 'Eliminare questo invito? Il link smetterà di funzionare.')) return;
+                const { error: e } = await sb.from('inviti').delete().eq('id', i.id);
+                e ? stato(esito, errore(e), 'err') : caricaInviti();
+              } }, 'Elimina')));
+        }))));
+    }
+    caricaInviti();
+  }
+
+  // ---------- test e domande ----------
+  async function elencoTest(box: HTMLElement) {
+    svuota(box);
+    const esito = h('p', { class: 'q-msg' });
+    const lista = h('div', {});
+    box.append(h('div', { class: 'q-row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, 'I tuoi test'),
+      h('button', { class: 'q-btn', onClick: () => editorTest(box, null) }, '+ Nuovo test')), esito, lista);
+    const { data, error } = await sb.from('tests').select('*, domande(count)').order('created_at', { ascending: false });
+    if (error) return stato(esito, errore(error), 'err');
+    const tests = data as Test[];
+    if (!tests.length) return lista.append(h('p', { class: 'q-msg' }, 'Non hai ancora nessun test. Creane uno oppure esegui il file questionario-esempio.sql (vedi la guida).'));
+    lista.append(h('table', { class: 'q-table' },
+      h('thead', {}, h('tr', {}, ['Test', 'Domande', 'Stato', ''].map((t) => h('th', {}, t)))),
+      h('tbody', {}, tests.map((t) => h('tr', {},
+        h('td', {}, h('strong', {}, t.titolo), t.descrizione && h('div', { class: 'q-hint' }, t.descrizione)),
+        h('td', {}, String(t.domande?.[0]?.count ?? 0)),
+        h('td', {}, t.attivo ? h('span', { class: 'q-badge ok' }, 'Attivo') : h('span', { class: 'q-badge' }, 'Disattivato')),
+        h('td', { class: 'q-row' },
+          h('button', { class: 'q-btn small', onClick: () => editorTest(box, t.id) }, 'Modifica'),
+          h('button', { class: 'q-btn sec small', onClick: async () => {
+            const { error: e } = await sb.from('tests').update({ attivo: !t.attivo }).eq('id', t.id);
+            e ? stato(esito, errore(e), 'err') : elencoTest(box);
+          } }, t.attivo ? 'Disattiva' : 'Attiva'),
+          h('button', { class: 'q-btn sec small', onClick: () => editorTest(box, t.id, true) }, 'Duplica'),
+          h('button', { class: 'q-btn danger small', onClick: async () => {
+            if (!conferma(`Eliminare il test "${t.titolo}" e le sue domande?\n\nLe risposte già archiviate restano leggibili. Gli inviti non ancora usati smettono di funzionare.`)) return;
+            const { error: e } = await sb.from('tests').delete().eq('id', t.id);
+            e ? stato(esito, errore(e), 'err') : elencoTest(box);
+          } }, 'Elimina')))))));
+  }
+
+  type Bozza = Omit<Domanda, 'opzioni'> & { opzioniTesto: string };
+
+  async function editorTest(box: HTMLElement, id: string | null, duplica = false) {
+    svuota(box); box.append(h('p', { class: 'q-msg' }, 'Caricamento…'));
+    let test: Pick<Test, 'titolo' | 'descrizione' | 'intro'> = { titolo: '', descrizione: '', intro: '' };
+    let domande: Bozza[] = [];
+    const idEsistenti = new Set<string>();
+    if (id) {
+      const [{ data: t, error: e1 }, { data: ds, error: e2 }] = await Promise.all([
+        sb.from('tests').select('*').eq('id', id).single(),
+        sb.from('domande').select('*').eq('test_id', id).order('ordine'),
+      ]);
+      if (e1 || e2 || !t) { svuota(box); return box.append(h('p', { class: 'q-msg err' }, errore(e1 || e2))); }
+      test = { titolo: duplica ? `${t.titolo} (copia)` : t.titolo, descrizione: t.descrizione, intro: t.intro };
+      domande = (ds as Domanda[]).map((d) => ({ ...d, id: duplica ? crypto.randomUUID() : d.id, opzioniTesto: (d.opzioni ?? []).join('\n') }));
+      if (!duplica) domande.forEach((d) => idEsistenti.add(d.id));
+    }
+    const nuovaDomanda = (): Bozza => ({ id: crypto.randomUUID(), ordine: 0, sezione: domande.at(-1)?.sezione ?? '', testo: '', aiuto: '', tipo: 'aperta', opzioniTesto: '', scala_min: 1, scala_max: 5, etichetta_min: '', etichetta_max: '', obbligatoria: false });
+
+    const esito = h('p', { class: 'q-msg', role: 'status' });
+    const titolo = h('input', { type: 'text', required: true, maxLength: 200, value: test.titolo ?? '' });
+    const descr = h('input', { type: 'text', maxLength: 300, value: test.descrizione ?? '', placeholder: 'Es. Da inviare prima della prima call' });
+    const intro = h('textarea', { value: test.intro ?? '', placeholder: 'Il messaggio di benvenuto che vede chi compila.' });
+    const elenco = h('div', { class: 'q-stack' });
+
+    function disegnaDomande() {
+      svuota(elenco);
+      domande.forEach((d, i) => {
+        const aggiorna = <K extends keyof Bozza>(k: K) => (e: Event) => { (d as any)[k] = (e.target as HTMLInputElement).value; };
+        const extra = h('div', { class: 'q-stack' });
+        function disegnaExtra() {
+          svuota(extra);
+          if (d.tipo === 'scelta_singola' || d.tipo === 'scelta_multipla')
+            extra.append(h('label', { class: 'q-field' }, 'Opzioni', h('small', {}, 'Una per riga.'), h('textarea', { value: d.opzioniTesto, onInput: aggiorna('opzioniTesto') })));
+          if (d.tipo === 'scala')
+            extra.append(h('div', { class: 'q-2col' },
+              h('label', { class: 'q-field' }, 'Da', h('input', { type: 'number', min: 0, max: 10, value: String(d.scala_min), onInput: (e: Event) => { d.scala_min = Number((e.target as HTMLInputElement).value); } })),
+              h('label', { class: 'q-field' }, 'A', h('input', { type: 'number', min: 1, max: 10, value: String(d.scala_max), onInput: (e: Event) => { d.scala_max = Number((e.target as HTMLInputElement).value); } })),
+              h('label', { class: 'q-field' }, 'Etichetta del minimo', h('input', { type: 'text', value: d.etichetta_min ?? '', onInput: aggiorna('etichetta_min') })),
+              h('label', { class: 'q-field' }, 'Etichetta del massimo', h('input', { type: 'text', value: d.etichetta_max ?? '', onInput: aggiorna('etichetta_max') }))));
+        }
+        disegnaExtra();
+        const sposta = (delta: number) => () => { const j = i + delta; if (j < 0 || j >= domande.length) return; [domande[i], domande[j]] = [domande[j], domande[i]]; disegnaDomande(); };
+        elenco.append(h('div', { class: 'q-dom' },
+          h('div', { class: 'q-row', style: 'justify-content:space-between' }, h('strong', {}, `Domanda ${i + 1}`),
+            h('div', { class: 'q-row' },
+              h('button', { class: 'q-btn sec small', type: 'button', disabled: i === 0, 'aria-label': 'Sposta su', onClick: sposta(-1) }, '↑'),
+              h('button', { class: 'q-btn sec small', type: 'button', disabled: i === domande.length - 1, 'aria-label': 'Sposta giù', onClick: sposta(1) }, '↓'),
+              h('button', { class: 'q-btn danger small', type: 'button', onClick: () => { if (conferma('Eliminare questa domanda?')) { domande.splice(i, 1); disegnaDomande(); } } }, 'Elimina'))),
+          h('label', { class: 'q-field' }, 'Testo della domanda', h('textarea', { style: 'min-height:3.5rem', value: d.testo, onInput: aggiorna('testo') })),
+          h('div', { class: 'q-2col' },
+            h('label', { class: 'q-field' }, 'Tipo', h('select', { onChange: (e: Event) => { d.tipo = (e.target as HTMLSelectElement).value as Tipo; disegnaExtra(); } },
+              (Object.keys(TIPI) as Tipo[]).map((t) => h('option', { value: t, selected: d.tipo === t }, TIPI[t])))),
+            h('label', { class: 'q-field' }, 'Sezione', h('small', {}, 'Raggruppa le domande sotto un titolo.'), h('input', { type: 'text', value: d.sezione ?? '', onInput: aggiorna('sezione') }))),
+          h('label', { class: 'q-field' }, 'Suggerimento sotto la domanda', h('small', {}, 'Facoltativo.'), h('input', { type: 'text', value: d.aiuto ?? '', onInput: aggiorna('aiuto') })),
+          extra,
+          h('label', { class: 'q-opt' }, h('input', { type: 'checkbox', checked: d.obbligatoria, onChange: (e: Event) => { d.obbligatoria = (e.target as HTMLInputElement).checked; } }), h('span', {}, 'Risposta obbligatoria'))));
+      });
+      if (!domande.length) elenco.append(h('p', { class: 'q-hint' }, 'Nessuna domanda: aggiungine una.'));
+    }
+    disegnaDomande();
+
+    async function salva() {
+      stato(esito, 'Salvataggio…');
+      if (!titolo.value.trim()) return stato(esito, 'Il test ha bisogno di un titolo.', 'err');
+      for (const [i, d] of domande.entries()) {
+        if (!d.testo.trim()) return stato(esito, `La domanda ${i + 1} è vuota.`, 'err');
+        if ((d.tipo === 'scelta_singola' || d.tipo === 'scelta_multipla') && d.opzioniTesto.split('\n').filter((x) => x.trim()).length < 2)
+          return stato(esito, `La domanda ${i + 1} ha bisogno di almeno due opzioni.`, 'err');
+        if (d.tipo === 'scala' && !(d.scala_max > d.scala_min)) return stato(esito, `Nella domanda ${i + 1} il massimo della scala deve essere maggiore del minimo.`, 'err');
+      }
+      const dati = { titolo: titolo.value.trim(), descrizione: descr.value.trim() || null, intro: intro.value.trim() || null };
+      let testId = id && !duplica ? id : null;
+      if (testId) {
+        const { error } = await sb.from('tests').update(dati).eq('id', testId);
+        if (error) return stato(esito, errore(error), 'err');
+      } else {
+        const { data, error } = await sb.from('tests').insert(dati).select('id').single();
+        if (error || !data) return stato(esito, errore(error), 'err');
+        testId = data.id as string;
+      }
+      const righe = domande.map((d, i) => ({
+        id: d.id, test_id: testId, ordine: (i + 1) * 10, sezione: d.sezione?.trim() || null, testo: d.testo.trim(), aiuto: d.aiuto?.trim() || null, tipo: d.tipo,
+        opzioni: d.tipo === 'scelta_singola' || d.tipo === 'scelta_multipla' ? d.opzioniTesto.split('\n').map((x) => x.trim()).filter(Boolean) : [],
+        scala_min: d.scala_min, scala_max: d.scala_max, etichetta_min: d.etichetta_min?.trim() || null, etichetta_max: d.etichetta_max?.trim() || null, obbligatoria: d.obbligatoria,
+      }));
+      if (righe.length) {
+        const { error } = await sb.from('domande').upsert(righe);
+        if (error) return stato(esito, errore(error), 'err');
+      }
+      const rimosse = [...idEsistenti].filter((x) => !domande.some((d) => d.id === x));
+      if (rimosse.length) {
+        const { error } = await sb.from('domande').delete().in('id', rimosse);
+        if (error) return stato(esito, errore(error), 'err');
+      }
+      tab = 'test'; guscio();
+    }
+
+    svuota(box);
+    box.append(h('div', {},
+      h('div', { class: 'q-row' }, h('button', { class: 'q-btn sec small', onClick: () => elencoTest(box) }, '← Tutti i test')),
+      h('h2', { style: 'margin-top:1rem' }, id && !duplica ? 'Modifica test' : duplica ? 'Duplica test' : 'Nuovo test'),
+      h('div', { class: 'q-stack', style: 'max-width:44rem' },
+        h('label', { class: 'q-field' }, 'Titolo', titolo),
+        h('label', { class: 'q-field' }, 'Nota interna', h('small', {}, 'La vedi solo tu.'), descr),
+        h('label', { class: 'q-field' }, 'Messaggio di benvenuto', h('small', {}, 'Mostrato a chi compila, sopra le domande.'), intro)),
+      h('h2', {}, 'Domande'),
+      id && !duplica && h('p', { class: 'q-hint' }, 'Le risposte già inviate conservano le domande com\'erano: puoi modificare il test senza perdere nulla.'),
+      elenco,
+      h('div', { class: 'q-row', style: 'margin-top:1rem' },
+        h('button', { class: 'q-btn sec', type: 'button', onClick: () => { domande.push(nuovaDomanda()); disegnaDomande(); } }, '+ Aggiungi domanda'),
+        h('button', { class: 'q-btn', type: 'button', onClick: salva }, 'Salva il test')),
+      esito));
+  }
+
+  avvia();
+}
