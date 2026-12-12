@@ -2,9 +2,12 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { h, svuota, dataOra } from './dom';
 import { getClient, configurato, TIPI, vuoto, risposta_come_testo, type Domanda, type Tipo, type Valore } from './db';
 
-type Tab = 'risposte' | 'inviti' | 'test';
+type Tab = 'risposte' | 'inviti' | 'test' | 'percorso';
 
 interface Test { id: string; titolo: string; descrizione: string | null; intro: string | null; attivo: boolean; created_at: string; domande?: { count: number }[] }
+interface Passo { minuti: string; titolo: string; nota: string }
+interface Materiale { titolo: string; url: string; nota: string }
+interface Incontro { id: string; numero: number; titolo: string; durata_min: number; obiettivo: string | null; questionario_id: string | null; scaletta: Passo[]; memo: string | null; materiali: Materiale[]; compiti: string | null; tests?: { titolo: string } | null }
 interface Invito { id: string; test_id: string; token: string; destinatario: string; scade_il: string; usato_il: string | null; created_at: string; tests?: { titolo: string } | null }
 interface RispostaRiga { id: string; test_titolo: string; destinatario: string | null; nome: string | null; inviata_il: string; archiviata: boolean }
 interface Risposta extends RispostaRiga { domande: Domanda[]; risposte: Record<string, Valore>; note: string | null; consenso_il: string }
@@ -82,7 +85,7 @@ export function avviaBackoffice(radice: HTMLElement) {
   // ---------- guscio con schede ----------
   function guscio() {
     const contenuto = h('div', { id: 'contenuto' });
-    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test']];
+    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test'], ['percorso', 'Percorso']];
     const barra = h('div', { class: 'q-tabs q-noprint', role: 'tablist' }, schede.map(([k, et]) =>
       h('button', { role: 'tab', 'aria-current': String(tab === k), onClick: () => { tab = k; guscio(); } }, et)));
     mostra(h('div', {},
@@ -93,6 +96,7 @@ export function avviaBackoffice(radice: HTMLElement) {
       barra, contenuto));
     if (tab === 'risposte') elencoRisposte(contenuto);
     else if (tab === 'inviti') schedaInviti(contenuto);
+    else if (tab === 'percorso') schedaPercorso(contenuto);
     else elencoTest(contenuto);
   }
 
@@ -300,7 +304,7 @@ export function avviaBackoffice(radice: HTMLElement) {
     const { data, error } = await sb.from('tests').select('*, domande(count)').order('created_at', { ascending: false });
     if (error) return stato(esito, errore(error), 'err');
     const tests = data as Test[];
-    if (!tests.length) return lista.append(h('p', { class: 'q-msg' }, 'Non hai ancora nessun test. Creane uno oppure esegui il file questionario-esempio.sql (vedi la guida).'));
+    if (!tests.length) return lista.append(h('p', { class: 'q-msg' }, 'Non hai ancora nessun test: creane uno con il pulsante qui sopra.'));
     lista.append(h('table', { class: 'q-table' },
       h('thead', {}, h('tr', {}, ['Test', 'Domande', 'Stato', ''].map((t) => h('th', {}, t)))),
       h('tbody', {}, tests.map((t) => h('tr', {},
@@ -434,6 +438,114 @@ export function avviaBackoffice(radice: HTMLElement) {
         h('button', { class: 'q-btn sec', type: 'button', onClick: () => { domande.push(nuovaDomanda()); disegnaDomande(); } }, '+ Aggiungi domanda'),
         h('button', { class: 'q-btn', type: 'button', onClick: salva }, 'Salva il test')),
       esito));
+  }
+
+  // ---------- percorso: agenda dei 3 incontri ----------
+  const urlSicuro = (u: string) => /^https?:\/\/\S+$/i.test(u);
+
+  function memoComeElementi(testo: string): HTMLElement {
+    const box = h('div', { class: 'q-stack' });
+    let ul: HTMLElement | null = null;
+    for (const riga of testo.split('\n')) {
+      const r = riga.trim();
+      if (!r) { ul = null; continue; }
+      if (r.startsWith('- ')) {
+        if (!ul) { ul = h('ul', { style: 'margin:.2rem 0 .2rem 1.1rem' }); box.append(ul); }
+        ul.append(h('li', {}, r.slice(2)));
+      } else {
+        ul = null;
+        const titoletto = r === r.toUpperCase() && /[A-ZÀ-Ý]/.test(r);
+        box.append(titoletto ? h('strong', { style: 'margin-top:.4rem' }, r) : h('p', { style: 'margin:0' }, r));
+      }
+    }
+    return box;
+  }
+
+  async function schedaPercorso(box: HTMLElement) {
+    svuota(box);
+    const esito = h('p', { class: 'q-msg', role: 'status' });
+    const lista = h('div', { class: 'q-stack' });
+    box.append(h('div', { class: 'q-row q-noprint', style: 'justify-content:space-between' },
+      h('h2', { style: 'margin:0' }, 'Agenda del percorso'),
+      h('button', { class: 'q-btn sec small', onClick: () => window.print() }, 'Stampa')),
+      h('p', { class: 'q-hint q-noprint' }, 'Appunti riservati: li vedi solo tu. Puoi modificarli quando vuoi.'),
+      esito, lista);
+    const { data, error } = await sb.from('percorso_incontri').select('*, tests(titolo)').order('numero');
+    if (error) return stato(esito, errore(error), 'err');
+    const incontri = data as Incontro[];
+    if (!incontri.length) return lista.append(h('p', { class: 'q-msg' }, 'L\'agenda non è ancora stata preparata.'));
+    incontri.forEach((inc, i) => lista.append(cartaIncontro(box, inc, i === 0)));
+  }
+
+  function cartaIncontro(box: HTMLElement, inc: Incontro, aperto: boolean): HTMLElement {
+    const det = h('details', { class: 'q-dom', open: aperto },
+      h('summary', { style: 'cursor:pointer' }, h('strong', {}, `Incontro ${inc.numero} · ${inc.titolo}`), ` · ${inc.durata_min} minuti`));
+    const corpo = h('div', { class: 'q-stack', style: 'margin-top:.8rem' });
+    if (inc.obiettivo) corpo.append(h('p', { style: 'margin:0' }, h('strong', {}, 'Obiettivo: '), inc.obiettivo));
+    if (inc.tests?.titolo) corpo.append(h('p', { style: 'margin:0' }, h('strong', {}, 'Questionario: '), inc.tests.titolo));
+    if (inc.scaletta?.length) corpo.append(h('div', {}, h('strong', {}, 'Scaletta'),
+      h('ol', { style: 'margin:.3rem 0 0 1.1rem' }, inc.scaletta.map((p) =>
+        h('li', {}, h('strong', {}, `${p.minuti} · ${p.titolo}`), p.nota ? h('div', { class: 'q-hint' }, p.nota) : null)))));
+    if (inc.memo) corpo.append(h('div', {}, h('strong', {}, 'Memo per me'), memoComeElementi(inc.memo)));
+    if (inc.materiali?.length) corpo.append(h('div', {}, h('strong', {}, 'Materiale'),
+      h('ul', { style: 'margin:.3rem 0 0 1.1rem' }, inc.materiali.map((m) =>
+        h('li', {}, urlSicuro(m.url) ? h('a', { href: m.url, target: '_blank', rel: 'noopener noreferrer' }, m.titolo) : m.titolo, m.nota ? h('span', { class: 'q-hint' }, ` — ${m.nota}`) : null)))));
+    if (inc.compiti) corpo.append(h('p', { style: 'margin:0' }, h('strong', {}, 'Compiti per la volta dopo: '), inc.compiti));
+    corpo.append(h('div', { class: 'q-row q-noprint' }, h('button', { class: 'q-btn small', onClick: () => modificaIncontro(box, inc) }, 'Modifica')));
+    det.append(corpo);
+    return det;
+  }
+
+  function modificaIncontro(box: HTMLElement, inc: Incontro) {
+    const esito = h('p', { class: 'q-msg', role: 'status' });
+    const titolo = h('input', { type: 'text', required: true, maxLength: 200, value: inc.titolo });
+    const durata = h('input', { type: 'number', min: 10, max: 240, value: String(inc.durata_min) });
+    const obiettivo = h('textarea', { style: 'min-height:4rem', value: inc.obiettivo ?? '' });
+    const scaletta = h('textarea', { style: 'min-height:10rem', value: (inc.scaletta ?? []).map((p) => `${p.minuti} | ${p.titolo} | ${p.nota}`).join('\n') });
+    const memo = h('textarea', { style: 'min-height:16rem', value: inc.memo ?? '' });
+    const materiali = h('textarea', { style: 'min-height:8rem', value: (inc.materiali ?? []).map((m) => `${m.titolo} | ${m.url} | ${m.nota}`).join('\n') });
+    const compiti = h('textarea', { style: 'min-height:4rem', value: inc.compiti ?? '' });
+
+    async function salva() {
+      stato(esito, 'Salvataggio…');
+      const righe = (t: string) => t.split('\n').map((r) => r.trim()).filter(Boolean);
+      const passi: Passo[] = [];
+      for (const [i, r] of righe(scaletta.value).entries()) {
+        const parti = r.split('|').map((x) => x.trim());
+        if (parti.length < 2 || !parti[0] || !parti[1]) return stato(esito, `Scaletta, riga ${i + 1}: usa il formato «minuti | titolo | nota».`, 'err');
+        passi.push({ minuti: parti[0], titolo: parti[1], nota: parti.slice(2).join(' | ') });
+      }
+      const mats: Materiale[] = [];
+      for (const [i, r] of righe(materiali.value).entries()) {
+        const parti = r.split('|').map((x) => x.trim());
+        if (parti.length < 2 || !parti[0] || !urlSicuro(parti[1])) return stato(esito, `Materiale, riga ${i + 1}: usa il formato «titolo | https://indirizzo | nota».`, 'err');
+        mats.push({ titolo: parti[0], url: parti[1], nota: parti.slice(2).join(' | ') });
+      }
+      if (!titolo.value.trim()) return stato(esito, 'L\'incontro ha bisogno di un titolo.', 'err');
+      const { error } = await sb.from('percorso_incontri').update({
+        titolo: titolo.value.trim(), durata_min: Number(durata.value) || 60, obiettivo: obiettivo.value.trim() || null,
+        scaletta: passi, memo: memo.value.trim() || null, materiali: mats, compiti: compiti.value.trim() || null,
+        aggiornato_il: new Date().toISOString(),
+      }).eq('id', inc.id);
+      if (error) return stato(esito, errore(error), 'err');
+      schedaPercorso(box);
+    }
+
+    svuota(box);
+    box.append(h('div', {},
+      h('div', { class: 'q-row' }, h('button', { class: 'q-btn sec small', onClick: () => schedaPercorso(box) }, '← Agenda')),
+      h('h2', { style: 'margin-top:1rem' }, `Modifica incontro ${inc.numero}`),
+      h('div', { class: 'q-stack', style: 'max-width:44rem' },
+        h('label', { class: 'q-field' }, 'Titolo', titolo),
+        h('label', { class: 'q-field' }, 'Durata in minuti', durata),
+        h('label', { class: 'q-field' }, 'Obiettivo', obiettivo),
+        h('label', { class: 'q-field' }, 'Scaletta', h('small', {}, 'Una riga per passo: minuti | titolo | nota. Esempio: 0–10 | Accoglienza | Riprendi la call gratuita.'), scaletta),
+        h('label', { class: 'q-field' }, 'Memo per me', h('small', {}, 'Le righe che iniziano con «- » diventano un elenco; le righe tutte in maiuscolo diventano titoletti.'), memo),
+        h('label', { class: 'q-field' }, 'Materiale', h('small', {}, 'Una riga per link: titolo | https://indirizzo | nota.'), materiali),
+        h('label', { class: 'q-field' }, 'Compiti per la volta dopo', compiti),
+        h('div', { class: 'q-row' }, h('button', { class: 'q-btn', type: 'button', onClick: salva }, 'Salva'),
+          h('button', { class: 'q-btn sec', type: 'button', onClick: () => schedaPercorso(box) }, 'Annulla')),
+        esito)));
   }
 
   avvia();

@@ -67,6 +67,21 @@ create table if not exists public.risposte (
 );
 create index if not exists risposte_inviata_idx on public.risposte(inviata_il desc);
 
+-- Agenda del percorso a pagamento: appunti riservati, visibili solo a te
+create table if not exists public.percorso_incontri (
+  id uuid primary key default gen_random_uuid(),
+  numero smallint not null unique check (numero between 1 and 9),
+  titolo text not null,
+  durata_min integer not null default 60,
+  obiettivo text,
+  questionario_id uuid references public.tests(id) on delete set null,
+  scaletta jsonb not null default '[]'::jsonb,   -- [{minuti, titolo, nota}]
+  memo text,
+  materiali jsonb not null default '[]'::jsonb,  -- [{titolo, url, nota}]
+  compiti text,
+  aggiornato_il timestamptz not null default now()
+);
+
 -- ---------------------------------------------------------------------
 -- Sicurezza: nessuno vede nulla, tranne chi è nella tabella "admins".
 -- Chi compila il test non legge le tabelle: usa solo le due funzioni in fondo.
@@ -76,6 +91,7 @@ alter table public.tests    enable row level security;
 alter table public.domande  enable row level security;
 alter table public.inviti   enable row level security;
 alter table public.risposte enable row level security;
+alter table public.percorso_incontri enable row level security;
 
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -93,6 +109,9 @@ create policy domande_admin on public.domande for all to authenticated using (pu
 
 drop policy if exists inviti_admin on public.inviti;
 create policy inviti_admin on public.inviti for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists percorso_admin on public.percorso_incontri;
+create policy percorso_admin on public.percorso_incontri for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists risposte_admin on public.risposte;
 create policy risposte_admin on public.risposte for all to authenticated using (public.is_admin()) with check (public.is_admin());
@@ -175,6 +194,6 @@ grant execute on function public.invia_risposte(text, text, jsonb, boolean) to a
 -- può solo chiamare le due funzioni qui sopra.
 -- ---------------------------------------------------------------------
 grant usage on schema public to anon, authenticated;
-revoke all on public.admins, public.tests, public.domande, public.inviti, public.risposte from anon;
+revoke all on public.admins, public.tests, public.domande, public.inviti, public.risposte, public.percorso_incontri from anon;
 grant select on public.admins to authenticated;
-grant select, insert, update, delete on public.tests, public.domande, public.inviti, public.risposte to authenticated;
+grant select, insert, update, delete on public.tests, public.domande, public.inviti, public.risposte, public.percorso_incontri to authenticated;
