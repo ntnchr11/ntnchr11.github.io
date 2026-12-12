@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { h, svuota, dataOra } from './dom';
 import { getClient, configurato, TIPI, vuoto, risposta_come_testo, type Domanda, type Tipo, type Valore } from './db';
 
-type Tab = 'risposte' | 'inviti' | 'test' | 'percorso';
+type Tab = 'risposte' | 'inviti' | 'test' | 'percorso' | 'guide';
 
 interface Test { id: string; titolo: string; descrizione: string | null; intro: string | null; attivo: boolean; created_at: string; domande?: { count: number }[] }
 interface Passo { minuti: string; titolo: string; nota: string }
@@ -85,7 +85,7 @@ export function avviaBackoffice(radice: HTMLElement) {
   // ---------- guscio con schede ----------
   function guscio() {
     const contenuto = h('div', { id: 'contenuto' });
-    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test'], ['percorso', 'Percorso']];
+    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test'], ['percorso', 'Percorso'], ['guide', 'Guide']];
     const barra = h('div', { class: 'q-tabs q-noprint', role: 'tablist' }, schede.map(([k, et]) =>
       h('button', { role: 'tab', 'aria-current': String(tab === k), onClick: () => { tab = k; guscio(); } }, et)));
     mostra(h('div', {},
@@ -97,7 +97,24 @@ export function avviaBackoffice(radice: HTMLElement) {
     if (tab === 'risposte') elencoRisposte(contenuto);
     else if (tab === 'inviti') schedaInviti(contenuto);
     else if (tab === 'percorso') schedaPercorso(contenuto);
+    else if (tab === 'guide') schedaGuide(contenuto);
     else elencoTest(contenuto);
+  }
+
+  // ---------- guide SEO (pagine pubbliche, ma non linkate dal sito: si trovano solo da Google) ----------
+  function schedaGuide(box: HTMLElement) {
+    const guide = [
+      ['Come diventare Scrum Master', '/guide/come-diventare-scrum-master/'],
+      ['Cosa fa uno Scrum Master', '/guide/cosa-fa-uno-scrum-master/'],
+      ['Quali certificazioni Scrum Master scegliere', '/guide/certificazioni-scrum-master/'],
+    ];
+    box.append(
+      h('h2', { style: 'margin-top:0' }, 'Guide per Google'),
+      h('p', { class: 'q-hint' }, 'Queste pagine non sono linkate dal sito: chi le legge ci arriva da una ricerca su Google. Da qui puoi aprirle per rileggerle.'),
+      h('table', { class: 'q-table' },
+        h('tbody', {}, guide.map(([titolo, percorso]) =>
+          h('tr', {}, h('td', {}, titolo),
+            h('td', {}, h('a', { href: `${base}${percorso}`, target: '_blank', rel: 'noopener' }, 'Apri')))))));
   }
 
   // ---------- risposte ----------
