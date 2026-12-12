@@ -10,10 +10,7 @@ import ritratto from '../assets/vino-ritratto.jpg';
 
   <figure class="ritratto">
     <Image src={ritratto} alt="Chiara Antonucci seduta, con un calice di vino rosso in mano, in un ritratto dalle luci rosse e dal movimento sfocato" width={720} loading="eager" />
-    <figcaption>
-      <span class="intro">Oltre al vino ho tante altre passioni, come la fotografia, l'arte, il cinema, la musica, gli animali.</span>
-      <span class="credito">Foto di Maria Giulia Costanzo</span>
-    </figcaption>
+    <figcaption>Foto di Maria Giulia Costanzo</figcaption>
   </figure>
 
   <div class="prose">
@@ -90,9 +87,7 @@ import ritratto from '../assets/vino-ritratto.jpg';
 <style>
   .ritratto { margin: 1.5rem 0 2rem; max-width: 16rem; }
   .ritratto img { width: 100%; height: auto; display: block; border-radius: 14px; }
-  .ritratto figcaption { margin-top: .75rem; }
-  .ritratto .intro { display: block; font-size: 1rem; line-height: 1.5; }
-  .ritratto .credito { display: block; margin-top: .4rem; font-size: .82rem; color: var(--muted); }
+  .ritratto figcaption { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
   @media (min-width: 52rem) {
     .ritratto { float: right; margin: .25rem 0 1.5rem 2rem; max-width: 20rem; }
   }
