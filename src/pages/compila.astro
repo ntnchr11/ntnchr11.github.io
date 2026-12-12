@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/questionari.css';
+import { site } from '../site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base titolo="Questionario" descrizione="Questionario riservato" noindex>
   <div class="q-wrap">
     <p class="eyebrow">Questionario riservato</p>
-    <div id="app" data-privacy={`${base}/privacy-questionari`}>
+    <div id="app" data-privacy={`${base}/privacy-questionari`} data-notifica={site.formEndpoint} data-backoffice={`${base}/backoffice`}>
       <p class="q-msg">Caricamento…</p>
     </div>
     <noscript><p class="card">Per compilare il questionario serve JavaScript attivo nel browser.</p></noscript>
@@ -19,6 +20,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   const app = document.getElementById('app')!;
   const privacyUrl = app.dataset.privacy!;
+  const notificaUrl = app.dataset.notifica ?? '';
+  const backofficeUrl = location.origin + (app.dataset.backoffice ?? '/backoffice');
+
+  /** Avvisa Chiara via email che è arrivata una risposta. Contiene solo il titolo del test: niente nome, niente risposte. */
+  function avvisa(titoloTest: string) {
+    if (!notificaUrl || notificaUrl.includes('INCOLLA-QUI')) return;
+    try {
+      fetch(notificaUrl, {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Nuova risposta al questionario: ${titoloTest}`,
+          messaggio: `Hai ricevuto una nuova risposta al questionario "${titoloTest}". Aprila nel backoffice: ${backofficeUrl}`,
+        }),
+      }).catch(() => { /* la notifica è un extra: se fallisce non cambia nulla per chi ha compilato */ });
+    } catch { /* idem */ }
+  }
   const token = (new URLSearchParams(location.search).get('t') ?? '').trim();
 
   function messaggio(titolo: string, testo: string) {
@@ -133,6 +151,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       }
       if (data.stato === 'ok') {
         try { localStorage.removeItem(chiaveBozza); } catch { /* ignora */ }
+        avvisa(test.titolo);
         return messaggio('Grazie, ricevuto!', 'Le tue risposte sono arrivate a Chiara. Grazie per il tempo dedicato.');
       }
       if (data.stato === 'mancano_risposte') {
