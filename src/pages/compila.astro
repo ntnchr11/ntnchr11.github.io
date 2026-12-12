@@ -133,7 +133,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       }
       if (data.stato === 'ok') {
         try { localStorage.removeItem(chiaveBozza); } catch { /* ignora */ }
-        return messaggio('Grazie, ricevuto!', 'Le tue risposte sono arrivate a Chiara. Ci vediamo all\'incontro.');
+        return messaggio('Grazie, ricevuto!', 'Le tue risposte sono arrivate a Chiara. Grazie per il tempo dedicato.');
       }
       if (data.stato === 'mancano_risposte') {
         const s = schede.get(data.domanda); s?.classList.add('manca'); s?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -150,7 +150,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       ...corpo,
       h('label', { class: 'q-opt', style: 'margin-top:1.5rem' }, consenso,
         h('span', {}, 'Ho letto l\'', h('a', { href: privacyUrl, target: '_blank', rel: 'noopener' }, 'informativa sulla privacy'),
-          ' e acconsento al trattamento delle mie risposte per preparare e svolgere la consulenza.')),
+          ' e acconsento al trattamento delle mie risposte ai fini della consulenza.')),
       h('div', { class: 'q-row' }, invia),
       esito);
 

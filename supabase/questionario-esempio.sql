@@ -5,7 +5,7 @@ declare tid uuid;
 begin
   insert into public.tests (titolo, descrizione, intro)
   values ('Incontro conoscitivo: aspirante Scrum Master',
-          'Da inviare prima della prima call gratuita (30 minuti).',
+          'Da somministrare al primo incontro (call gratuita di 30 minuti).',
           'Questo questionario ci è utile all''inizio del tuo percorso. Non ci sono risposte giuste o sbagliate: rispondi con sincerità, anche in poche parole.')
   returning id into tid;
 
@@ -28,5 +28,5 @@ begin
     (tid, 160, 'Obiettivi e disponibilità', 'Ti va di fare piccoli esercizi pratici tra un incontro e l''altro?', null, 'si_no', '[]'::jsonb, 1, 5, null, null, false),
     (tid, 170, 'Obiettivi e disponibilità', 'Hai già un profilo LinkedIn o un CV aggiornati da condividere?', null, 'si_no', '[]'::jsonb, 1, 5, null, null, false),
     (tid, 180, 'Obiettivi e disponibilità', 'Tra tre mesi, cosa dovrebbe essere cambiato perché tu possa dire che ne è valsa la pena?', null, 'aperta', '[]'::jsonb, 1, 5, null, null, true),
-    (tid, 190, 'Obiettivi e disponibilità', 'C''è qualcosa che vuoi dirmi o chiedermi prima dell''incontro?', null, 'aperta', '[]'::jsonb, 1, 5, null, null, false);
+    (tid, 190, 'Obiettivi e disponibilità', 'C''è qualcos''altro che vuoi dirmi o chiedermi?', null, 'aperta', '[]'::jsonb, 1, 5, null, null, false);
 end $$;
