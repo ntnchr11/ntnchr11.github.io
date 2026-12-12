@@ -6,7 +6,7 @@ export const site = {
   // Endpoint del form contatti (Formspree). Vedi README: sezione 'Form contatti'.
   formEndpoint: 'https://formspree.io/f/xeaawlno',
   // Questionari per le consulenze (Supabase). Sono valori pubblici per progetto.
-  supabase: { url: '', anonKey: '' },
+  supabase: { url: 'https://oomiiywxtjykcbihdlqd.supabase.co', anonKey: 'sb_publishable_1BTxA-ppXdiBORobKEB7OA_mZUP6H5j' },
   github: 'https://github.com/ntnchr11',
   linkedin: 'https://www.linkedin.com/in/chiaraantonucci',
 };
