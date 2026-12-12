@@ -43,10 +43,12 @@ const formazione = [
   { titolo: 'Maturità scientifica', dove: 'Liceo Scientifico Enrico Fermi, Sulmona · 100/100' },
 ];
 const certificazioni = [
-  { nome: 'ICAgile Certified Professional – Agile Team Facilitation (ICP-ATF)', ente: 'ICAgile' },
+  { nome: 'Master in Product Management #34', ente: 'Product Heroes', data: 'Novembre 2026', id: '203429775' },
+  { nome: 'ICAgile Certified Professional – Agile Team Facilitation (ICP-ATF)', ente: 'ICAgile', verifica: 'https://www.icagile.com/credentials/f2228608-eb6a-4ad4-b3a0-b27837663083' },
   { nome: 'Certified ScrumMaster (CSM)', ente: 'Scrum Alliance' },
-  { nome: 'Professional Scrum Master I (PSM I)', ente: 'Scrum.org' },
-  { nome: 'Agile Scrum Product Owner', ente: 'EXIN' },
+  { nome: 'Professional Scrum Master I (PSM I)', ente: 'Scrum.org', data: 'Aprile 2024', verifica: 'https://www.scrum.org/certificates/1094508' },
+  { nome: 'Agile Scrum Product Owner', ente: 'EXIN', data: 'Luglio 2023', id: '6528018' },
+  { nome: 'Agile Project Management', ente: 'Coursera', data: 'Gennaio 2022', id: 'A43GNQGE8T4X' },
 ];
 const pubblicazioni = [
   { titolo: 'Exposure to Residential Greenness as a Predictor of Cause-Specific Mortality and Stroke Incidence in the Rome Longitudinal Study', rivista: 'Environmental Health Perspectives, 2019', doi: 'https://doi.org/10.1289/EHP2854' },
@@ -80,7 +82,12 @@ const pubblicazioni = [
   <h2>Certificazioni</h2>
   <div class="grid">
     {certificazioni.map((c) => (
-      <div class="card"><h3>{c.nome}</h3><p>{c.ente}</p></div>
+      <div class="card">
+        <h3>{c.nome}</h3>
+        <p>{c.ente}{c.data && ` · ${c.data}`}</p>
+        {c.id && <p class="cred">ID credenziale: {c.id}</p>}
+        {c.verifica && <p class="cred"><a href={c.verifica} rel="noopener">Verifica la credenziale</a></p>}
+      </div>
     ))}
   </div>
 
@@ -91,3 +98,7 @@ const pubblicazioni = [
     ))}
   </ul>
 </Base>
+
+<style>
+  .cred { font-size:.85rem; margin-top:-.4rem; }
+</style>
