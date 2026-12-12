@@ -106,7 +106,7 @@ export function avviaBackoffice(radice: HTMLElement) {
     const guide = [
       ['Come diventare Scrum Master', '/guide/come-diventare-scrum-master/'],
       ['Cosa fa uno Scrum Master', '/guide/cosa-fa-uno-scrum-master/'],
-      ['Quali certificazioni Scrum Master scegliere', '/guide/certificazioni-scrum-master/'],
+      ['Quali certificazioni scegliere per diventare Scrum Master', '/guide/certificazioni-scrum-master/'],
     ];
     box.append(
       h('h2', { style: 'margin-top:0' }, 'Guide per Google'),
