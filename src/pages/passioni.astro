@@ -1,10 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import ritratto from '../assets/vino-ritratto.jpg';
 ---
 <Base titolo="Passioni: vino naturale, Lean e Agile" descrizione="Il vino naturale e cosa ha in comune con Lean e Agile: la passione di una Senior Scrum Master e Agile Coach.">
   <p class="eyebrow">Passioni</p>
   <h1>Vino naturale e Agile</h1>
   <p class="lead">Ho una grande passione, il vino naturale, e ho scoperto che in realtà è collegata in modo chiaro al mio lavoro.</p>
+
+  <figure class="ritratto">
+    <Image src={ritratto} alt="Chiara Antonucci seduta, con un calice di vino rosso in mano, in un ritratto dalle luci rosse e dal movimento sfocato" width={720} loading="eager" />
+    <figcaption>Foto di Maria Giulia Costanzo</figcaption>
+  </figure>
 
   <div class="prose">
     <p>Ho sempre invidiato chi ha trasformato la propria passione in professione: artisti, atleti, scienziati. Io sono una persona eclettica e non sono mai riuscita a concentrarmi su una sola cosa fino a farne un mestiere. Poi ho capito che il filo che unisce tutto c'è sempre, e dipende dalla nostra personalità e dalle nostre idee.</p>
@@ -76,3 +83,12 @@ import Base from '../layouts/Base.astro';
   </div>
 
 </Base>
+
+<style>
+  .ritratto { margin: 1.5rem 0 2rem; max-width: 16rem; }
+  .ritratto img { width: 100%; height: auto; display: block; border-radius: 14px; }
+  .ritratto figcaption { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+  @media (min-width: 52rem) {
+    .ritratto { float: right; margin: .25rem 0 1.5rem 2rem; max-width: 20rem; }
+  }
+</style>
