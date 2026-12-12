@@ -1,10 +1,36 @@
 ---
 import { site, nav } from '../site';
 interface Props { titolo?: string; descrizione?: string; noindex?: boolean }
-const { titolo, descrizione = site.tagline, noindex = false } = Astro.props;
+const { titolo, descrizione = site.descrizioneSeo, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fullTitle = titolo ? `${titolo} · ${site.nome}` : `${site.nome} · ${site.ruolo}`;
 const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const immagine = new URL('/og.jpg', Astro.site).href;
+const home = path === '';
+const dati = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': new URL('/#chiara', Astro.site).href,
+      name: site.nome,
+      jobTitle: 'Senior Scrum Master',
+      description: site.descrizioneSeo,
+      url: new URL('/', Astro.site).href,
+      image: immagine,
+      sameAs: [site.linkedin, site.github],
+      knowsAbout: ['Scrum', 'Agile', 'Lean', 'Agile coaching', 'Product ownership', 'Product management', 'Facilitazione di workshop', 'Metriche agili', 'Roadmapping', 'Kanban'],
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', name: 'Certified ScrumMaster (CSM)', recognizedBy: { '@type': 'Organization', name: 'Scrum Alliance' } },
+        { '@type': 'EducationalOccupationalCredential', name: 'Professional Scrum Master I (PSM I)', recognizedBy: { '@type': 'Organization', name: 'Scrum.org' } },
+        { '@type': 'EducationalOccupationalCredential', name: 'ICAgile Certified Professional – Agile Team Facilitation (ICP-ATF)', recognizedBy: { '@type': 'Organization', name: 'ICAgile' } },
+        { '@type': 'EducationalOccupationalCredential', name: 'Agile Scrum Product Owner', recognizedBy: { '@type': 'Organization', name: 'EXIN' } },
+      ],
+    },
+    { '@type': 'WebSite', name: site.nome, url: new URL('/', Astro.site).href, inLanguage: 'it-IT', publisher: { '@id': new URL('/#chiara', Astro.site).href } },
+  ],
+};
 ---
 <!doctype html>
 <html lang="it">
@@ -14,8 +40,24 @@ const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '');
     <title>{fullTitle}</title>
     <meta name="description" content={descrizione} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="author" content={site.nome} />
+    <meta name="theme-color" content="#6d3fc9" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={home ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={descrizione} />
+    <meta property="og:image" content={immagine} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.nome}, ${site.ruolo}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={descrizione} />
+    <meta name="twitter:image" content={immagine} />
+    {home && <script type="application/ld+json" set:html={JSON.stringify(dati)} />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <script is:inline>
       const t = localStorage.getItem('tema');

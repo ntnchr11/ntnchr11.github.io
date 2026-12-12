@@ -25,6 +25,22 @@ const progetti = (await getCollection('progetti')).sort((a, b) => a.data.ordine 
     </div>
   </section>
 
+  <h2>Come lavoro</h2>
+  <div class="grid ruoli">
+    <a class="card" href={`${base}/competenze`}>
+      <h3>Scrum Master</h3>
+      <p>Faccio funzionare i team Scrum: eventi, flusso di lavoro, rimozione degli ostacoli e metriche agili.</p>
+    </a>
+    <a class="card" href={`${base}/competenze`}>
+      <h3>Agile Coach</h3>
+      <p>Accompagno team e leadership nell'adozione di Lean e Agile, con workshop, facilitazione e coaching.</p>
+    </a>
+    <a class="card" href={`${base}/competenze`}>
+      <h3>Product Owner</h3>
+      <p>Trasformo bisogni e ipotesi in roadmap e priorità, guidate dal valore e dai dati.</p>
+    </a>
+  </div>
+
   <h2>Dove voglio arrivare</h2>
   <p class="prose">Sono una Senior Scrum Master e conosco a fondo Lean e Agile. Ho un background scientifico (laurea in Fisica) e lavoro tra product management, analisi dei dati e facilitazione di team e leadership. Ho un approccio data-driven: ragiono per ipotesi da verificare, uso metriche e KPI per decidere e per individuare le aree di miglioramento, e porto i dati a sostegno delle proposte.</p>
   <p class="prose">Mi piace condividere le mie esperienze e le mie conoscenze: tengo formazione su Lean, Agile e Scrum e faccio mentoring, perché credo che aiutare gli altri a crescere sia il modo migliore per crescere insieme.</p>
@@ -60,3 +76,8 @@ const progetti = (await getCollection('progetti')).sort((a, b) => a.data.ordine 
   </div>
 
 </Base>
+
+<style>
+  .ruoli .card { text-decoration:none; color:inherit; }
+  .ruoli .card:hover { border-color:var(--violet); }
+</style>
