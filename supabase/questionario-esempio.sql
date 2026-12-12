@@ -6,7 +6,7 @@ begin
   insert into public.tests (titolo, descrizione, intro)
   values ('Incontro conoscitivo: aspirante Scrum Master',
           'Da inviare prima della prima call gratuita (30 minuti).',
-          'Questo questionario mi aiuta a preparare il nostro incontro conoscitivo e a dedicare il tempo a ciò che serve davvero a te. Non ci sono risposte giuste o sbagliate: rispondi con sincerità, anche in poche parole. Ci vogliono circa 10 minuti.')
+          'Questo questionario ci è utile all''inizio del tuo percorso. Non ci sono risposte giuste o sbagliate: rispondi con sincerità, anche in poche parole.')
   returning id into tid;
 
   insert into public.domande (test_id, ordine, sezione, testo, aiuto, tipo, opzioni, scala_min, scala_max, etichetta_min, etichetta_max, obbligatoria) values
