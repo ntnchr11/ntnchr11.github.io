@@ -10,8 +10,8 @@ begin
   returning id into tid;
 
   insert into public.domande (test_id, ordine, sezione, testo, aiuto, tipo, opzioni, scala_min, scala_max, etichetta_min, etichetta_max, obbligatoria) values
-    (tid, 10, 'Da dove parti', 'Di cosa ti occupi oggi?', 'Ruolo, settore e da quanto tempo.', 'aperta', '[]'::jsonb, 1, 5, null, null, true),
-    (tid, 20, 'Da dove parti', 'Qual è il tuo percorso fin qui, in poche righe?', 'Studi e lavori precedenti, anche se lontani dal digitale: spesso sono proprio quelli a fare la differenza.', 'aperta', '[]'::jsonb, 1, 5, null, null, false),
+    (tid, 10, 'Da dove parti', 'Qual è il tuo ruolo oggi e quale parte del tuo lavoro ti dà più energia?', 'Ruolo, settore e da quanto tempo; poi cosa ti piace davvero fare.', 'aperta', '[]'::jsonb, 1, 5, null, null, true),
+    (tid, 20, 'Da dove parti', 'Quale esperienza del tuo percorso pensi che ti servirà di più come Scrum Master, e perché?', 'Anche se arriva da un settore lontano dal digitale: pensa a cosa hai imparato lavorando con le persone.', 'aperta', '[]'::jsonb, 1, 5, null, null, false),
     (tid, 30, 'Da dove parti', 'Lavori già in un contesto IT, digitale o di prodotto?', null, 'scelta_singola', '["Sì, dentro un team di sviluppo o di prodotto", "Sì, in un ruolo vicino ai team (analista, project manager, product owner, qualità...)", "Sono nel digitale ma ai margini (marketing, assistenza clienti, amministrazione...)", "No, vengo da un altro settore"]'::jsonb, 1, 5, null, null, false),
     (tid, 40, 'Perché Scrum Master', 'Cosa ti ha fatto pensare di diventare Scrum Master?', 'C''è stato un momento preciso, una persona, un''esperienza?', 'aperta', '[]'::jsonb, 1, 5, null, null, true),
     (tid, 50, 'Perché Scrum Master', 'Cosa ti attrae di più di questo ruolo?', 'Scegli tutto ciò che senti vero.', 'scelta_multipla', '["Aiutare i team a lavorare meglio", "Facilitare e far dialogare le persone", "Migliorare i processi e i modi di lavorare", "Stare vicino al prodotto e al valore per il cliente", "Crescita professionale e nuove opportunità", "Condizioni di lavoro (stipendio, flessibilità, lavoro da remoto)"]'::jsonb, 1, 5, null, null, false),

@@ -151,6 +151,50 @@ export function avviaBackoffice(radice: HTMLElement) {
       scarica(`risposte-${titolo.replace(/[^\w]+/g, '-').toLowerCase()}.csv`, testo, 'text/csv;charset=utf-8');
     }
 
+    function testoPerClaude(conNome: boolean): string {
+      const chi = conNome ? titolo : 'la persona';
+      const elenco = r.domande.map((d) => `- ${d.testo}\n  Risposta: ${risposta_come_testo(d, r.risposte[d.id]) || '(nessuna risposta)'}`).join('\n');
+      return [
+        'Sono Chiara, Senior Scrum Master e mentor di aspiranti Scrum Master. Sto per svolgere la prima call gratuita di 30 minuti con ' + chi + ', che ha compilato il questionario qui sotto. Aiutami a prepararla.',
+        '',
+        'Rispondi in italiano, in modo concreto e sintetico, con queste sezioni:',
+        '1. Chi è e cosa cerca (massimo 5 righe).',
+        '2. Punti di forza e lacune rispetto al ruolo di Scrum Master, ciascuno con la risposta che lo mostra.',
+        '3. Tre o quattro cose da approfondire a voce, con la domanda esatta da fare e perché è importante.',
+        '4. Segnali da non sottovalutare (aspettative irrealistiche, dubbi, poco tempo, ecc.), solo se emergono davvero dalle risposte.',
+        '5. Una scaletta della call di 30 minuti con i tempi per ogni parte.',
+        '6. Quale formula consigliare tra singolo incontro di 60 minuti e percorso di 3 incontri, oppure nessuna: motivazione onesta e una frase naturale per proporla senza pressione.',
+        '',
+        'Non inventare: se un dato non c\'è nelle risposte, dillo e indicami come chiederlo.',
+        '',
+        `Questionario: ${r.test_titolo}`,
+        conNome ? `Persona: ${titolo}` : null,
+        `Compilato il: ${dataOra(r.inviata_il)}`,
+        '',
+        'Domande e risposte:',
+        elenco,
+      ].filter((x) => x !== null).join('\n');
+    }
+
+    const pannelloClaude = h('div', { class: 'q-noprint', style: 'display:none;margin-top:1rem' });
+    function mostraPannelloClaude() {
+      if (pannelloClaude.style.display !== 'none') { pannelloClaude.style.display = 'none'; return; }
+      const area = h('textarea', { style: 'min-height:14rem', 'aria-label': 'Testo da incollare in Claude' });
+      area.value = testoPerClaude(false);
+      const nome = h('input', { type: 'checkbox', onChange: () => { area.value = testoPerClaude(nome.checked); } });
+      const info = h('p', { class: 'q-msg' });
+      svuota(pannelloClaude);
+      pannelloClaude.append(
+        h('p', { class: 'q-hint' }, 'Copia il testo e incollalo in una conversazione con Claude: ti restituisce profilo, domande da fare, scaletta della call e consiglio sulla formula. Puoi modificarlo prima di copiarlo.'),
+        h('label', { class: 'q-opt' }, nome, h('span', {}, 'Includi il nome della persona (di default non è incluso)')),
+        area,
+        h('div', { class: 'q-row', style: 'margin-top:.6rem' }, h('button', { class: 'q-btn small', onClick: async () => {
+          try { await navigator.clipboard.writeText(area.value); stato(info, 'Testo copiato: incollalo in Claude.', 'ok'); }
+          catch { area.select(); stato(info, 'Selezionato: premi Cmd+C (o Ctrl+C) per copiarlo.', 'err'); }
+        } }, 'Copia per Claude')), info);
+      pannelloClaude.style.display = '';
+    }
+
     svuota(box);
     box.append(
       h('div', { class: 'q-row q-noprint' }, h('button', { class: 'q-btn sec small', onClick: () => elencoRisposte(box) }, '← Tutte le risposte')),
@@ -169,6 +213,7 @@ export function avviaBackoffice(radice: HTMLElement) {
             if (e) return stato(esito, errore(e), 'err');
             r.archiviata = !r.archiviata; dettaglioRisposta(box, r.id);
           } }, r.archiviata ? 'Ripristina dall\'archivio' : 'Archivia'),
+          h('button', { class: 'q-btn sec small', onClick: mostraPannelloClaude }, 'Prepara per Claude'),
           h('button', { class: 'q-btn sec small', onClick: csv }, 'Scarica CSV'),
           h('button', { class: 'q-btn sec small', onClick: () => window.print() }, 'Stampa / PDF'),
           h('button', { class: 'q-btn danger small', onClick: async () => {
@@ -176,7 +221,7 @@ export function avviaBackoffice(radice: HTMLElement) {
             const { error: e } = await sb.from('risposte').delete().eq('id', r.id);
             e ? stato(esito, errore(e), 'err') : elencoRisposte(box);
           } }, 'Elimina')),
-        esito));
+        pannelloClaude, esito));
   }
 
   // ---------- inviti ----------
