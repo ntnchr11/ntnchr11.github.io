@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guide = [
+  { href: '/guide/come-diventare-scrum-master', titolo: 'Come diventare Scrum Master', testo: 'I passaggi per partire anche senza esperienza: cosa studiare, come fare pratica e come raccontarsi nei colloqui.' },
+  { href: '/guide/cosa-fa-uno-scrum-master', titolo: 'Cosa fa uno Scrum Master', testo: 'Il ruolo nella pratica quotidiana, che cosa non fa e le competenze che contano davvero.' },
+  { href: '/guide/certificazioni-scrum-master', titolo: 'Quali certificazioni Scrum Master scegliere', testo: 'PSM I, CSM e ICP-ATF a confronto: come si ottengono e per chi sono adatte.' },
+];
+---
+<Base titolo="Guide per diventare Scrum Master" descrizione="Guide pratiche per chi vuole diventare Scrum Master: il ruolo, le certificazioni, come iniziare e come fare esperienza. Scritte da una Senior Scrum Master.">
+  <p class="eyebrow">Guide</p>
+  <h1>Guide per chi vuole diventare Scrum Master</h1>
+  <p class="lead">Quello che avrei voluto sapere quando ho iniziato, scritto in modo semplice e basato sulla mia esperienza.</p>
+  <div class="grid" style="margin-top:2rem">
+    {guide.map((g) => (
+      <a class="card" href={`${base}${g.href}`} style="text-decoration:none;color:inherit">
+        <h3>{g.titolo}</h3>
+        <p>{g.testo}</p>
+      </a>
+    ))}
+  </div>
+  <p style="margin-top:2.5rem">Vuoi un confronto personale? <a href={`${base}/mentoring`}>Scopri il mentoring per aspiranti Scrum Master</a>: la prima consulenza è gratuita.</p>
+</Base>

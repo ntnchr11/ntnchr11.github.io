@@ -1,0 +1,83 @@
+---
+import Base from './Base.astro';
+import { site } from '../site';
+interface Faq { d: string; r: string }
+interface Props { titolo: string; descrizione: string; h1: string; intro: string; faq?: Faq[]; correlate?: { href: string; label: string }[] }
+const { titolo, descrizione, h1, intro, faq = [], correlate = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema: object[] = [
+  {
+    '@type': 'Article',
+    headline: h1,
+    description: descrizione,
+    inLanguage: 'it-IT',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    mainEntityOfPage: url,
+    image: new URL('/og.jpg', Astro.site).href,
+    author: { '@type': 'Person', name: site.nome, url: new URL('/', Astro.site).href },
+  },
+];
+if (faq.length) {
+  schema.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  });
+}
+---
+<Base titolo={titolo} descrizione={descrizione} schema={schema}>
+  <article>
+    <p class="eyebrow"><a href={`${base}/guide`} style="color:inherit;text-decoration:none">Guide</a></p>
+    <h1>{h1}</h1>
+    <p class="lead">{intro}</p>
+    <p class="meta">Di {site.nome}, Senior Scrum Master · Aggiornata a dicembre 2026</p>
+    <div class="prose guida"><slot /></div>
+
+    {faq.length > 0 && (
+      <section class="faq">
+        <h2>Domande frequenti</h2>
+        {faq.map((f) => (
+          <details>
+            <summary>{f.d}</summary>
+            <p>{f.r}</p>
+          </details>
+        ))}
+      </section>
+    )}
+
+    <aside class="cta">
+      <h2>Vuoi confrontarti con chi fa questo mestiere?</h2>
+      <p>Faccio mentoring individuale per chi vuole diventare Scrum Master. La prima chiacchierata, di 30 minuti, è gratuita: ci serve per capire da dove parti e dove vuoi arrivare.</p>
+      <p><a class="btn" href={`${base}/mentoring`}>Scopri il mentoring</a></p>
+    </aside>
+
+    {correlate.length > 0 && (
+      <nav class="correlate" aria-label="Altre guide">
+        <h2>Continua a leggere</h2>
+        <ul>{correlate.map((c) => <li><a href={`${base}${c.href}`}>{c.label}</a></li>)}</ul>
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .meta { color: var(--muted); font-size: .9rem; margin-top: -.5rem; }
+  .guida { max-width: 44rem; margin-top: 2rem; }
+  .guida h2 { margin-top: 2.5rem; }
+  .guida h3 { margin-top: 1.75rem; }
+  .guida table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1.25rem 0; }
+  .guida th, .guida td { text-align: left; vertical-align: top; padding: .65rem .75rem; border-bottom: 1px solid var(--line); }
+  .guida th { font-weight: 600; background: color-mix(in srgb, var(--violet) 8%, transparent); }
+  .guida .tabella { overflow-x: auto; }
+  .guida .nota { border-left: 4px solid var(--violet); padding: .25rem 1rem; color: var(--muted); }
+  .faq { max-width: 44rem; margin-top: 3rem; }
+  .faq details { border-bottom: 1px solid var(--line); padding: .85rem 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { margin: .6rem 0 0; color: var(--muted); }
+  .cta { margin-top: 3rem; padding: 1.75rem; border-radius: 16px; border: 1px solid var(--line);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--violet) 10%, transparent) 55%, color-mix(in srgb, var(--cherry) 10%, transparent)); max-width: 44rem; }
+  .cta h2 { margin-top: 0; font-size: 1.35rem; }
+  .correlate { margin-top: 2.5rem; }
+  .correlate ul { padding-left: 1.2rem; }
+</style>

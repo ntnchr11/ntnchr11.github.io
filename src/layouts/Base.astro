@@ -1,7 +1,7 @@
 ---
 import { site, nav } from '../site';
-interface Props { titolo?: string; descrizione?: string; noindex?: boolean }
-const { titolo, descrizione = site.descrizioneSeo, noindex = false } = Astro.props;
+interface Props { titolo?: string; descrizione?: string; noindex?: boolean; schema?: object[] }
+const { titolo, descrizione = site.descrizioneSeo, noindex = false, schema = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fullTitle = titolo ? `${titolo} · ${site.nome}` : `${site.nome} · ${site.ruolo}`;
 const path = Astro.url.pathname.replace(base, '').replace(/\/$/, '');
@@ -58,6 +58,7 @@ const dati = {
     <meta name="twitter:description" content={descrizione} />
     <meta name="twitter:image" content={immagine} />
     {home && <script type="application/ld+json" set:html={JSON.stringify(dati)} />}
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <script is:inline>
       const t = localStorage.getItem('tema');
