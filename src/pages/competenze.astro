@@ -31,52 +31,67 @@ const altre = [
 ];
 ---
 <Base titolo="Competenze" descrizione="Competenze di Senior Scrum Master e Product Owner: Agile, Scrum, Lean, product management, facilitazione di workshop in presenza e da remoto, coaching e decisioni data-driven.">
-  <p class="eyebrow">Competenze</p>
-  <h1>Cosa so fare</h1>
+  <h1 class="titolo">Cosa so fare</h1>
   <p class="lead">Senior Scrum Master con un background scientifico: metodo, dati e facilitazione per portare team e prodotti dove devono arrivare.</p>
 
-  <nav class="salti" aria-label="Aree di competenza">
-    {principali.map((g) => <a href={`#${g.id}`}>{g.nome}</a>)}
-    <a href="#altre">Altre competenze</a>
-  </nav>
+  <p class="cert">Certificata <a href="/percorso/#certificazioni">CSM, PSM I, ICP-ATF, Agile Scrum Product Owner</a> e Master in Product Management.</p>
 
-  <div class="blocchi">
-    {principali.map((g, i) => (
-      <section class="blocco" id={g.id}>
-        <div class="testa">
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+  <div class="aree">
+    {principali.map((g) => (
+      <section class={`area ${g.id === 'workshop' ? 'in-evidenza' : ''}`} id={g.id}>
+        <div class="area-testa">
           <h2>{g.nome}</h2>
           <p>{g.intro}</p>
         </div>
-        <ul class="voci">{g.voci.map((v) => <li>{v}</li>)}</ul>
+        <ul class="area-voci">{g.voci.map((v) => <li>{v}</li>)}</ul>
       </section>
     ))}
   </div>
 
-  <h2 id="altre" class="titolo-altre">Altre competenze e background tecnico</h2>
-  <div class="grid altre">
+  <h2 id="altre" class="titolo-altre">Background tecnico e altre competenze</h2>
+  <dl class="spec">
     {altre.map((g) => (
-      <section class="card">
-        <h3>{g.nome}</h3>
-        <ul class="tags">{g.voci.map((v) => <li>{v}</li>)}</ul>
-      </section>
+      <div class="riga">
+        <dt>{g.nome}</dt>
+        <dd><ul>{g.voci.map((v) => <li>{v}</li>)}</ul></dd>
+      </div>
     ))}
-  </div>
+  </dl>
 </Base>
 
 <style>
-  .salti { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.75rem 0 2.25rem; }
-  .salti a { text-decoration:none; font-size:.85rem; color:var(--fg); border:1px solid var(--line); background:var(--card); padding:.3rem .8rem; border-radius:999px; }
-  .salti a:hover { border-color:var(--violet); color:var(--violet); }
-  .blocchi { display:grid; gap:1rem; }
-  .blocco { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:1.5rem; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.75rem; position:relative; overflow:hidden; scroll-margin-top:1rem; }
-  .blocco::before { content:''; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,var(--accent),var(--violet),var(--cherry)); }
-  .num { font-family:var(--serif); font-size:.95rem; color:var(--cherry); font-weight:700; letter-spacing:.08em; }
-  .testa h2 { margin:.15rem 0 .5rem; font-size:1.35rem; }
-  .testa p { margin:0; color:var(--muted); font-size:.95rem; }
-  .voci { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; align-content:flex-start; }
-  .voci li { background:color-mix(in srgb,var(--violet) 9%,transparent); border:1px solid color-mix(in srgb,var(--violet) 25%,var(--line)); color:var(--fg); border-radius:8px; padding:.3rem .7rem; font-size:.9rem; font-weight:500; }
-  .titolo-altre { margin-top:3rem; font-size:1.5rem; }
-  .altre { margin-top:1rem; align-items:start; }
-  @media (max-width:700px) { .blocco { grid-template-columns:1fr; padding:1.25rem 1.25rem 1.25rem 1.5rem; } }
+  .titolo { font-size:clamp(2.4rem,6vw,3.6rem); margin:2.5rem 0 .75rem; letter-spacing:-.02em; }
+  .cert { margin:1.25rem 0 3rem; color:var(--muted); font-size:.98rem; }
+  .cert a { color:var(--fg); font-weight:600; text-decoration-color:var(--cherry); text-decoration-thickness:2px; }
+
+  .aree { border-top:2px solid var(--fg); }
+  .area { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:2.5rem; padding:2.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:1rem; }
+  .area-testa h2 { margin:0 0 .6rem; font-size:1.6rem; }
+  .area-testa p { margin:0; color:var(--muted); max-width:26rem; }
+  .area-voci { list-style:none; margin:0; padding:0; columns:2; column-gap:2rem; }
+  .area-voci li { break-inside:avoid; padding:.6rem 0 .6rem 1rem; border-top:1px solid var(--line); position:relative; font-weight:500; line-height:1.4; }
+  .area-voci li::before { content:''; position:absolute; left:0; top:1.05rem; width:6px; height:6px; border-radius:50%; background:var(--cherry); }
+
+  /* Facilitazione e workshop: l'unico blocco pieno, perché è la competenza che distingue il profilo */
+  .area.in-evidenza { margin:1.25rem -2rem; padding:2.5rem 2rem; border:0; border-radius:20px; color:#fff;
+    background:linear-gradient(135deg,#4a2a9e 0%,#2d3cb5 100%); }
+  .in-evidenza .area-testa p { color:rgba(255,255,255,.82); }
+  .in-evidenza .area-voci li { border-top-color:rgba(255,255,255,.28); }
+  .in-evidenza .area-voci li::before { background:#fff; }
+
+  .titolo-altre { margin:4rem 0 1rem; font-size:1.5rem; }
+  .spec { margin:0; border-top:2px solid var(--fg); }
+  .riga { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:2.5rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+  .riga dt { font-weight:600; }
+  .riga dd { margin:0; }
+  .riga ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.2rem 1.25rem; color:var(--muted); }
+  .riga li { position:relative; padding-left:.85rem; }
+  .riga li::before { content:''; position:absolute; left:0; top:.72em; width:4px; height:4px; border-radius:50%; background:var(--violet); }
+
+  @media (max-width:760px) {
+    .area, .riga { grid-template-columns:1fr; gap:1rem; }
+    .area-voci { columns:1; }
+    .area.in-evidenza { margin:1.25rem -1rem; padding:1.75rem 1.25rem; }
+    .riga { gap:.4rem; }
+  }
 </style>
