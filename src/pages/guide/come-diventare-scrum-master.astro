@@ -1,58 +1,32 @@
 ---
 import Guida from '../../layouts/Guida.astro';
 const faq = [
-  { d: "Serve una laurea per diventare Scrum Master?", r: "No, non c'è nessun requisito formale di studio. Contano le competenze: saper facilitare, ascoltare, aiutare le persone a collaborare e conoscere bene Scrum. Si arriva al ruolo da percorsi molto diversi, dal project management all'analisi, dallo sviluppo alla ricerca." },
-  { d: "Posso diventare Scrum Master senza esperienza?", r: "Sì, ma conviene costruirsi un po' di esperienza prima del titolo: proporre una retrospettiva, facilitare una riunione, introdurre una lavagna kanban nel proprio team. Sono esempi concreti da raccontare nei colloqui." },
-  { d: "Serve una certificazione per fare lo Scrum Master?", r: "Non è obbligatoria, ma molti annunci la richiedono o la apprezzano, soprattutto per chi non ha ancora esperienza nel ruolo. Da sola però non basta: serve a mostrare che conosci il framework, non che sai applicarlo." },
-  { d: "Bisogna saper programmare?", r: "No. Aiuta capire come lavora un team di sviluppo e quali sono i suoi problemi, ma lo Scrum Master non scrive codice. Il suo lavoro riguarda le persone, il flusso di lavoro e la collaborazione." },
-  { d: "Quanto tempo ci vuole?", r: "Dipende da dove parti e da quanta esperienza riesci a fare nel frattempo. Studiare la teoria richiede poche settimane; diventare credibili nel ruolo richiede mesi di pratica." },
+  { d: "Serve una laurea per diventare Scrum Master?", r: "No, non c'è un requisito di studio. Contano competenze e storie concrete da raccontare; si arriva al ruolo da percorsi molto diversi." },
+  { d: "Posso diventare Scrum Master senza esperienza?", r: "Sì, ma il punto di partenza fa la differenza: come usare ciò che hai già fatto si decide caso per caso, nella prima consulenza gratuita." },
+  { d: "Serve una certificazione?", r: "Non è obbligatoria, ma molti annunci la richiedono. Quale scegliere, e se ti serve davvero, dipende dal tuo profilo." },
 ];
 ---
 <Guida
-  titolo="Come diventare Scrum Master: guida pratica, anche senza esperienza"
-  descrizione="Come diventare Scrum Master: cosa studiare, come fare esperienza prima del titolo, quando serve una certificazione e come prepararsi ai colloqui. Guida di una Senior Scrum Master."
+  titolo="Come diventare Scrum Master: da dove cominciare"
+  descrizione="Come diventare Scrum Master anche partendo da un altro mestiere: le tappe principali e come costruire un percorso su misura con una Senior Scrum Master."
   h1="Come diventare Scrum Master"
-  intro="Non esiste un percorso unico, ma esistono passaggi che funzionano. Ecco quelli che consiglio a chi parte da zero o arriva da un altro mestiere."
+  intro="Non esiste un percorso unico: esistono tappe, e l'ordine giusto cambia da persona a persona."
   faq={faq}
-  correlate={[
-    { href: '/guide/cosa-fa-uno-scrum-master', label: 'Cosa fa uno Scrum Master, davvero' },
-    { href: '/guide/certificazioni-scrum-master', label: 'Quali certificazioni Scrum Master scegliere' },
-  ]}
 >
-  <p>Per fare lo Scrum Master non basta conoscere le regole di Scrum: bisogna saperle usare per aiutare un gruppo di persone a lavorare meglio insieme. Per questo il percorso ha due parti, che vanno avanti in parallelo: capire il ruolo e fare pratica.</p>
+  <p>Diventare Scrum Master non significa soltanto conoscere le regole di Scrum. Significa saper aiutare un gruppo di persone a lavorare meglio insieme, e saperlo raccontare a chi assume.</p>
 
-  <h2>1. Capire che cosa fa uno Scrum Master</h2>
-  <p>Il primo errore è pensare che lo Scrum Master sia un project manager con un altro nome. Non assegna compiti e non controlla le scadenze: aiuta il team a diventare più autonomo, rimuove gli ostacoli, facilita gli incontri e aiuta l'organizzazione a capire come funziona Scrum. Se vuoi un quadro completo, leggi la guida su <a href="/guide/cosa-fa-uno-scrum-master">cosa fa uno Scrum Master</a>.</p>
-
-  <h2>2. Studiare la Scrum Guide</h2>
-  <p>La <a href="https://scrumguides.org/scrum-guide.html" rel="noopener">Scrum Guide</a> è il documento di riferimento e si legge in meno di un'ora. Esiste anche in italiano. Leggila almeno due volte: la prima per farti un'idea, la seconda con la matita in mano, annotando le parti che non ti sono chiare. Poi leggi il <a href="https://agilemanifesto.org/" rel="noopener">Manifesto Agile</a>, che spiega i valori da cui nasce tutto.</p>
-  <p>Per andare oltre, i libri e le risorse di Scrum.org e i materiali sulla facilitazione, come le Liberating Structures, sono un buon punto di partenza.</p>
-
-  <h2>3. Fare esperienza prima di avere il titolo</h2>
-  <p>È la parte che fa la differenza e che si può cominciare anche nel proprio lavoro di oggi, qualunque esso sia:</p>
+  <h2>Le tappe, in sintesi</h2>
   <ul>
-    <li><strong>Facilita una riunione</strong> invece di partecipare soltanto: prepara un obiettivo, un tempo, un modo per far parlare tutti.</li>
-    <li><strong>Proponi una retrospettiva</strong> al tuo team, anche breve, e porta a casa un'azione concreta da provare.</li>
-    <li><strong>Rendi visibile il lavoro</strong> con una lavagna kanban (anche su Trello o Miro) e osserva dove si accumulano le attività.</li>
-    <li><strong>Misura qualcosa di semplice</strong>, per esempio quanto tempo passa da quando un lavoro viene iniziato a quando è finito, e usalo per fare domande, non per giudicare.</li>
+    <li><strong>Capire il ruolo</strong>, che non è quello di un project manager.</li>
+    <li><strong>Studiare le basi</strong> di Scrum e dell'Agile.</li>
+    <li><strong>Fare esperienza prima del titolo</strong>, a partire dal lavoro che fai oggi.</li>
+    <li><strong>Scegliere se e quale certificazione</strong> prendere.</li>
+    <li><strong>Costruire il CV e prepararsi ai colloqui</strong> con esempi concreti.</li>
   </ul>
-  <p>Ognuna di queste esperienze diventa un esempio concreto da raccontare in un colloquio, che vale più di qualsiasi elenco di termini tecnici.</p>
 
-  <h2>4. Valutare una certificazione</h2>
-  <p>Una certificazione non è obbligatoria, ma molti annunci la nominano e per chi ha poca esperienza è un modo per farsi notare. Le più diffuse sono PSM I, CSM e, per la parte di facilitazione, ICP-ATF. Le confronto nella guida sulle <a href="/guide/certificazioni-scrum-master">certificazioni Scrum Master</a>.</p>
+  <div class="qui">
+    <p><strong>Il passaggio che fa la differenza è il terzo, e dipende da te:</strong> da che lavoro vieni, quali esperienze puoi valorizzare, quali ti mancano. È quello che affrontiamo nella prima consulenza.</p>
+  </div>
 
-  <h2>5. Raccontare la propria storia</h2>
-  <p>Nel CV e nei colloqui non basta dire che conosci Scrum. Racconta situazioni: un ostacolo che hai rimosso, un conflitto che hai aiutato a risolvere, un cambiamento che hai proposto e che cosa è successo dopo. Chi assume uno Scrum Master vuole capire come ragioni quando le cose non vanno come previsto.</p>
-  <p>Aspettati domande del tipo: «Come gestiresti un team che non partecipa alla retrospettiva?», «Che cosa fai se un manager ti chiede la velocity di ciascuna persona?», «Come aiuti un Product Owner che cambia priorità a metà Sprint?». Non esiste una risposta giusta unica: conta il ragionamento.</p>
-
-  <h2>Da dove si parte</h2>
-  <p>Si arriva al ruolo da percorsi molto diversi. Ci sono project manager, analisti, sviluppatori, tester, persone che vengono dalla formazione. Io vengo dalla ricerca scientifica e dalla fisica industriale: ho scoperto che il metodo scientifico, cioè partire da un'ipotesi, verificarla e correggere, è molto vicino a come lavora un team agile.</p>
-
-  <h2>Errori che vedo spesso</h2>
-  <ul>
-    <li>Studiare solo per superare un esame, senza mai provare le pratiche con altre persone.</li>
-    <li>Aspettare di avere il titolo per cominciare a fare esperienza.</li>
-    <li>Applicare Scrum alla lettera, senza chiedersi se sta aiutando davvero il team.</li>
-    <li>Pensare che il ruolo sia di controllo, invece che di servizio.</li>
-  </ul>
+  <p>Vengo dalla ricerca scientifica e dalla fisica industriale: so per esperienza che ogni percorso ha il suo punto di partenza, e che non serve ricominciare da zero.</p>
 </Guida>

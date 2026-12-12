@@ -1,71 +1,29 @@
 ---
 import Guida from '../../layouts/Guida.astro';
 const faq = [
-  { d: "Quale certificazione Scrum Master è meglio: PSM I o CSM?", r: "Dipende da come preferisci prepararti. Il PSM I si ottiene superando un esame online, senza un corso obbligatorio. Il CSM richiede invece un corso con un formatore certificato, seguito da un esame. Entrambe sono riconosciute dalle aziende." },
-  { d: "Le certificazioni Scrum scadono?", r: "Il PSM I, secondo Scrum.org, non richiede rinnovo. Il CSM di Scrum Alliance va rinnovato ogni due anni, raccogliendo crediti formativi (SEU) e pagando una quota." },
-  { d: "Serve una certificazione per trovare lavoro come Scrum Master?", r: "Non è obbligatoria, ma molte aziende la richiedono o la considerano un vantaggio, soprattutto per chi non ha ancora esperienza nel ruolo. Non sostituisce l'esperienza: la affianca." },
-  { d: "Da quale certificazione conviene iniziare?", r: "Se non hai esperienza, una certificazione sui fondamentali di Scrum (PSM I o CSM). Se vuoi lavorare molto sulla facilitazione, l'ICP-ATF è un buon complemento." },
+  { d: "Quale certificazione Scrum Master conviene: PSM I o CSM?", r: "Sono entrambe riconosciute. La scelta dipende dal tuo modo di studiare, dal budget e dal tuo punto di partenza: ne parliamo nella prima consulenza gratuita." },
+  { d: "Serve una certificazione per trovare lavoro come Scrum Master?", r: "Non è obbligatoria, ma molte aziende la richiedono. Non sostituisce l'esperienza: la affianca." },
+  { d: "Le certificazioni Scrum scadono?", r: "Dipende dall'ente. Le regole di rinnovo si verificano sui siti ufficiali di Scrum.org e Scrum Alliance." },
 ];
 ---
 <Guida
-  titolo="Certificazioni Scrum Master: PSM, CSM e ICAgile a confronto"
-  descrizione="Quali certificazioni Scrum Master scegliere: differenze tra PSM I di Scrum.org, CSM di Scrum Alliance e ICP-ATF di ICAgile, come si ottengono, quanto durano e per chi sono adatte."
+  titolo="Certificazioni Scrum Master: PSM, CSM e ICAgile"
+  descrizione="Quali certificazioni Scrum Master esistono (PSM I, CSM, ICP-ATF) e come orientarsi nella scelta, con il parere di chi le ha conseguite."
   h1="Quali certificazioni Scrum Master scegliere"
-  intro="PSM, CSM, ICP-ATF: tre sigle che si incontrano subito. Ecco in che cosa si differenziano e come orientarsi."
+  intro="PSM, CSM, ICP-ATF: tre sigle che si incontrano subito, e che non servono tutte a tutti."
   faq={faq}
-  correlate={[
-    { href: '/guide/come-diventare-scrum-master', label: 'Come diventare Scrum Master' },
-    { href: '/guide/cosa-fa-uno-scrum-master', label: 'Cosa fa uno Scrum Master, davvero' },
-  ]}
 >
-  <p>Una certificazione non ti rende Scrum Master, ma dimostra che conosci il framework, e molti annunci la nominano. Ho conseguito PSM I, CSM e ICP-ATF, quindi le conosco dal punto di vista di chi le ha fatte. Ti dico come le vedo io.</p>
+  <p>Ho conseguito PSM I, CSM e ICP-ATF, quindi le conosco dal punto di vista di chi le ha fatte.</p>
 
-  <div class="tabella">
-    <table>
-      <thead>
-        <tr><th>Certificazione</th><th>Ente</th><th>Come si ottiene</th><th>Durata</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>PSM I</strong><br />Professional Scrum Master I</td>
-          <td>Scrum.org</td>
-          <td>Esame online di 80 domande in 60 minuti, con soglia di superamento dell'85%. Il corso non è obbligatorio.</td>
-          <td>Non richiede rinnovo</td>
-        </tr>
-        <tr>
-          <td><strong>CSM</strong><br />Certified ScrumMaster</td>
-          <td>Scrum Alliance</td>
-          <td>Corso di due giorni con un formatore certificato (obbligatorio), poi esame online. Due tentativi sono inclusi entro 90 giorni dal corso.</td>
-          <td>Rinnovo ogni due anni</td>
-        </tr>
-        <tr>
-          <td><strong>ICP-ATF</strong><br />Agile Team Facilitation</td>
-          <td>ICAgile</td>
-          <td>Corso accreditato ICAgile, con certificazione al completamento.</td>
-          <td>Vedi il sito dell'ente</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="nota">Prezzi, date e regole possono cambiare: verifica sempre le informazioni aggiornate sui siti ufficiali di <a href="https://www.scrum.org/professional-scrum-master-i-certification" rel="noopener">Scrum.org</a>, <a href="https://scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster" rel="noopener">Scrum Alliance</a> e <a href="https://icagile.com/icp-agile-team-facilitation" rel="noopener">ICAgile</a>.</p>
-
-  <h2>PSM I di Scrum.org</h2>
-  <p>È una certificazione che si basa sull'esame: dimostra di conoscere bene Scrum e le responsabilità dello Scrum Master. L'esame è in inglese e richiede una buona conoscenza della Scrum Guide, dato che la soglia di superamento è alta. Non c'è un corso obbligatorio, quindi è la via più economica e flessibile, ma richiede disciplina nello studio.</p>
-
-  <h2>CSM di Scrum Alliance</h2>
-  <p>Qui il punto centrale è il corso: due giornate con un formatore certificato, con esercizi pratici e discussione tra i partecipanti, seguite da un esame. Il corso ha un costo, che varia da formatore a formatore, e dà accesso alla community di Scrum Alliance. È una buona scelta se preferisci imparare in gruppo e confrontarti con altri.</p>
-
-  <h2>ICP-ATF di ICAgile</h2>
-  <p>È una certificazione sulla facilitazione, non su Scrum in particolare: è <a href="https://icagile.com/icp-agile-team-facilitation" rel="noopener">neutrale rispetto ai framework</a> e insegna tecniche e mentalità per facilitare gruppi. È il primo passo del percorso ICAgile per diventare Agile coach. La consiglio a chi vuole lavorare sulla parte più relazionale del ruolo.</p>
-
-  <h2>Come scegliere</h2>
+  <h2>Le tre più diffuse</h2>
   <ul>
-    <li>Se vuoi partire con un investimento contenuto e sai studiare in autonomia, ti conviene <strong>PSM I</strong>.</li>
-    <li>Se preferisci un corso guidato e un'esperienza di gruppo, valuta <strong>CSM</strong>.</li>
-    <li>Se la facilitazione è la parte del ruolo che ti interessa di più, aggiungi <strong>ICP-ATF</strong>.</li>
-    <li>Scegli in base al tuo modo di imparare e al tuo budget, non in base a quale sigla ti sembra più prestigiosa.</li>
+    <li><strong>PSM I</strong> (Scrum.org): si basa su un esame online.</li>
+    <li><strong>CSM</strong> (Scrum Alliance): richiede un corso con un formatore certificato.</li>
+    <li><strong>ICP-ATF</strong> (ICAgile): riguarda la facilitazione di team, indipendentemente dal framework.</li>
   </ul>
+  <p class="nota">Costi, date e regole cambiano: verifica sempre i siti ufficiali di <a href="https://www.scrum.org/professional-scrum-master-i-certification" rel="noopener">Scrum.org</a>, <a href="https://scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster" rel="noopener">Scrum Alliance</a> e <a href="https://icagile.com/icp-agile-team-facilitation" rel="noopener">ICAgile</a>.</p>
 
-  <h2>Quello che le certificazioni non fanno</h2>
-  <p>Una certificazione non garantisce un posto di lavoro e non sostituisce l'esperienza: nei colloqui ti chiederanno che cosa hai fatto, non che cosa hai studiato. Per questo conviene affiancare lo studio alla pratica, come racconto nella guida su <a href="/guide/come-diventare-scrum-master">come diventare Scrum Master</a>.</p>
+  <div class="qui">
+    <p><strong>Quale fa per te, e in che ordine, dipende dal tuo profilo,</strong> da quanto vuoi investire e da come preferisci imparare. Una certificazione scelta male costa tempo e denaro: nella prima consulenza gratuita ti dico quale sceglierei io al tuo posto.</p>
+  </div>
 </Guida>

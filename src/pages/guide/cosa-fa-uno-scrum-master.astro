@@ -1,63 +1,31 @@
 ---
 import Guida from '../../layouts/Guida.astro';
 const faq = [
-  { d: "Che differenza c'è tra Scrum Master e Project Manager?", r: "Il project manager pianifica, assegna e controlla il lavoro per rispettare tempi e budget. Lo Scrum Master non assegna compiti: aiuta il team a organizzarsi da solo, rimuove gli ostacoli e si occupa del modo in cui Scrum viene usato." },
-  { d: "Che differenza c'è tra Scrum Master e Product Owner?", r: "Il Product Owner decide che cosa costruire e in che ordine, e risponde del valore del prodotto. Lo Scrum Master si occupa del modo di lavorare del team e dell'organizzazione intorno a Scrum. I due ruoli collaborano ogni giorno." },
-  { d: "Lo Scrum Master è il capo del team?", r: "No. Secondo la Scrum Guide è un leader al servizio del team e dell'organizzazione: ha autorevolezza, ma non gerarchia sulle persone." },
-  { d: "Quali competenze servono?", r: "Soprattutto competenze relazionali: facilitazione, ascolto, assertività, pazienza ed empatia, oltre a una buona visione d'insieme. Quelle tecniche su Scrum, Agile e Lean si imparano studiando e facendo pratica." },
+  { d: "Che differenza c'è tra Scrum Master e Project Manager?", r: "Il project manager pianifica e controlla il lavoro; lo Scrum Master aiuta il team a organizzarsi da solo e a lavorare meglio. Nella pratica le differenze sono più sottili: ne parliamo nella consulenza." },
+  { d: "Lo Scrum Master è il capo del team?", r: "No: è un leader al servizio del team e dell'organizzazione, con autorevolezza ma senza gerarchia sulle persone." },
+  { d: "Quali competenze servono?", r: "Soprattutto relazionali. Quali allenare per prime dipende da dove parti." },
 ];
 ---
 <Guida
-  titolo="Cosa fa uno Scrum Master: ruolo, compiti e competenze"
-  descrizione="Cosa fa uno Scrum Master ogni giorno: compiti, responsabilità secondo la Scrum Guide, differenza con project manager e Product Owner, competenze necessarie."
+  titolo="Cosa fa uno Scrum Master: ruolo e competenze"
+  descrizione="Cosa fa uno Scrum Master, a chi serve e quali competenze contano davvero. Il ruolo spiegato da una Senior Scrum Master."
   h1="Cosa fa uno Scrum Master"
-  intro="Una guida concreta al ruolo: che cosa fa nella giornata, che cosa non fa e quali competenze servono davvero."
+  intro="Un ruolo spesso frainteso: non è il capo del team e non è un project manager."
   faq={faq}
-  correlate={[
-    { href: '/guide/come-diventare-scrum-master', label: 'Come diventare Scrum Master' },
-    { href: '/guide/certificazioni-scrum-master', label: 'Quali certificazioni Scrum Master scegliere' },
-  ]}
 >
-  <p>La <a href="https://scrumguides.org/scrum-guide.html" rel="noopener">Scrum Guide</a> descrive lo Scrum Master come il responsabile di far funzionare Scrum: aiuta tutti a capirne la teoria e la pratica, nel team e nell'organizzazione. È una definizione corretta ma astratta. Nella pratica, che cosa significa?</p>
+  <p>Secondo la Scrum Guide, lo Scrum Master è responsabile di far funzionare Scrum. Lo fa mettendosi al servizio di tre destinatari: il <strong>team</strong>, il <strong>Product Owner</strong> e l'<strong>organizzazione</strong>.</p>
 
-  <h2>Per chi lavora lo Scrum Master</h2>
-  <p>La Scrum Guide lo dice chiaramente: lo Scrum Master serve tre destinatari.</p>
+  <h2>In breve</h2>
   <ul>
-    <li><strong>Il team.</strong> Lo aiuta a concentrarsi sugli obiettivi, a collaborare meglio e a diventare autonomo. Facilita gli eventi Scrum quando serve e rimuove gli ostacoli che il team non riesce a superare da solo.</li>
-    <li><strong>Il Product Owner.</strong> Lo aiuta a gestire il backlog in modo efficace, a definire obiettivi chiari e a collaborare con gli stakeholder.</li>
-    <li><strong>L'organizzazione.</strong> Aiuta a capire come funziona Scrum, accompagna chi è coinvolto nel cambiamento e lavora per togliere gli ostacoli che nascono fuori dal team.</li>
+    <li>Facilita gli incontri e aiuta il team a diventare autonomo.</li>
+    <li>Rimuove gli ostacoli che rallentano il lavoro.</li>
+    <li>Affianca il Product Owner e chi decide, e fa coaching.</li>
   </ul>
 
-  <h2>Una giornata tipo</h2>
-  <p>Non esiste una giornata uguale all'altra, ma alcune attività tornano sempre:</p>
-  <ul>
-    <li>Preparare e facilitare gli eventi di Scrum: Sprint Planning, Daily Scrum, Sprint Review e Sprint Retrospective.</li>
-    <li>Ascoltare le persone, dentro e fuori dal team, per capire dove il lavoro si inceppa.</li>
-    <li>Rimuovere ostacoli: una decisione che non arriva, un accesso che manca, un conflitto che si trascina.</li>
-    <li>Guardare i dati sul flusso di lavoro e le metriche agili per fare domande utili al team, non per controllarlo.</li>
-    <li>Affiancare il Product Owner e i manager per spiegare che cosa serve a un team per lavorare bene.</li>
-    <li>Fare coaching, individuale e di gruppo, su pratiche e comportamenti.</li>
-  </ul>
+  <h2>Le qualità che contano</h2>
+  <p>Dopo anni nel ruolo, per me sono cinque: facilitare senza dare la soluzione, assertività e autorevolezza, visione d'insieme, pazienza, empatia e forza emotiva. Le conoscenze si studiano; queste qualità si allenano con la pratica.</p>
 
-  <h2>Che cosa non fa</h2>
-  <ul>
-    <li><strong>Non è un project manager:</strong> non assegna le attività e non controlla le scadenze.</li>
-    <li><strong>Non è il capo del team:</strong> non ha potere gerarchico sulle persone.</li>
-    <li><strong>Non è un organizzatore di riunioni:</strong> il suo lavoro non si riduce a fissare incontri e aggiornare strumenti.</li>
-    <li><strong>Non dà le soluzioni:</strong> aiuta il team a trovarle da solo. È la parte più difficile del ruolo.</li>
-  </ul>
-
-  <h2>Le competenze che contano davvero</h2>
-  <p>Dopo qualche anno nel ruolo, le qualità che riconosco come decisive sono cinque:</p>
-  <ul>
-    <li><strong>Facilitare senza dare la soluzione.</strong> Fare le domande giuste, creare lo spazio perché le idee emergano, guidare senza imporre.</li>
-    <li><strong>Assertività e autorevolezza.</strong> Saper dire le cose scomode con rispetto, anche a chi sta più in alto nella gerarchia.</li>
-    <li><strong>Visione d'insieme.</strong> Vedere come le parti si collegano e aiutare le persone a coordinarsi tra loro.</li>
-    <li><strong>Pazienza.</strong> I cambiamenti nei team richiedono tempo e ripetizione.</li>
-    <li><strong>Empatia e forza emotiva.</strong> Ascoltare le difficoltà delle persone senza farsene travolgere.</li>
-  </ul>
-  <p>Le conoscenze su Scrum, Lean e Agile si imparano studiando. Queste qualità si allenano con la pratica, ed è per questo che l'esperienza vale tanto quanto lo studio.</p>
-
-  <h2>Come si diventa Scrum Master</h2>
-  <p>Se il ruolo ti interessa, leggi la guida su <a href="/guide/come-diventare-scrum-master">come diventare Scrum Master</a> e quella sulle <a href="/guide/certificazioni-scrum-master">certificazioni</a>.</p>
+  <div class="qui">
+    <p><strong>Com'è davvero il ruolo si capisce meglio con un esempio vicino al tuo.</strong> Nella prima consulenza gratuita puoi chiedermi come lavoro io, e capire se è la strada giusta per te.</p>
+  </div>
 </Guida>

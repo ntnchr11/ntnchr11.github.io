@@ -18,7 +18,6 @@ export const nav = [
   { href: '/competenze', label: 'Competenze' },
   { href: '/progetti', label: 'Progetti' },
   { href: '/mentoring', label: 'Mentoring' },
-  { href: '/guide', label: 'Guide' },
   { href: '/passioni', label: 'Passioni' },
   { href: '/contatti', label: 'Contatti' },
 ];
