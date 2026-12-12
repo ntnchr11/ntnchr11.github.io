@@ -1,27 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
-const gruppi = [
-  { nome: 'Competenze principali', voci: ['Agile', 'Lean', 'Scrum (senior)', 'Facilitazione', 'Formazione e docenza', 'Mentoring', 'Coaching', 'Product management', 'Analisi dei requisiti', 'Analisi dei dati', 'Roadmapping', 'Pensiero critico', 'Leadership coaching'] },
-  { nome: 'Dati e decisioni', voci: ['Approccio data-driven', 'Metriche agili', 'KPI e reportistica', 'Verifica delle ipotesi', 'Analisi quantitativa', 'Dashboard di avanzamento'] },
-  { nome: 'Ricerca scientifica', voci: ['Ricerca scientifica', 'Modellistica della dispersione di inquinanti in atmosfera', 'Valutazione dell\'esposizione a inquinanti', 'Epidemiologia ambientale e occupazionale', 'Analisi statistica e modellazione', 'Pubblicazioni peer-reviewed', 'Presentazione dei risultati a conferenze'] },
-  { nome: 'Ingegneria e conformità normativa', voci: ['Direttiva PED (attrezzature a pressione)', 'Marcatura CE e fascicoli tecnici', 'Schemi P&I in CAD', 'Relazioni tecniche di verifica e messa in servizio', 'Controlli non distruttivi (spessimetria a ultrasuoni, magnetoscopia)'] },
-  { nome: 'GIS e analisi territoriale', voci: ['ArcGIS', 'Analisi territoriale', 'Cartografia tematica'] },
-  { nome: 'Analisi dati e programmazione', voci: ['Python', 'R', 'SQL', 'HTML', 'CSS', 'PHP'] },
-  { nome: 'Ricerca e statistica', voci: ['SAS', 'Stata', 'C', 'Fortran'] },
-  { nome: 'Strumenti di lavoro', voci: ['Jira', 'Miro', 'Mural', 'Trello', 'Asana', 'SQL Server Management Studio', 'Microsoft Office', 'Photoshop', 'AutoCAD'] },
-  { nome: 'Contenuti e social media', voci: ['Social media management', 'Content creation', 'Content creator su Instagram', 'Montaggio video'] },
-  { nome: 'Gestione amministrativa', voci: ['Fatturazione elettronica', 'Contabilità di base'] },
+
+// Competenze chiave: ordinate per chi cerca un Product Owner / Scrum Master.
+const principali = [
+  { id: 'agile', nome: 'Agile Delivery e Scrum Mastering', intro: 'Guida di team e organizzazioni nell’adozione di Scrum, Lean e Kanban, con un approccio orientato al miglioramento continuo.',
+    voci: ['Senior Scrum Master', 'Scrum framework', 'Agile coaching', 'Lean thinking', 'Kanban', 'Sprint Planning, Daily, Review e Retrospective', 'Continuous improvement', 'Team empowerment'] },
+  { id: 'product', nome: 'Product Ownership e Strategia di prodotto', intro: 'Dalla visione alla roadmap: trasformare bisogni e ipotesi in valore misurabile per utenti e business.',
+    voci: ['Product management', 'Product vision e roadmapping', 'Product backlog management', 'Analisi dei requisiti e user stories', 'Validazione delle ipotesi', 'Prioritizzazione basata sul valore', 'Stakeholder engagement'] },
+  { id: 'workshop', nome: 'Facilitazione e Workshop Design', intro: 'Progettazione e conduzione di workshop collaborativi, in presenza e da remoto, per allineare persone e prendere decisioni.',
+    voci: ['Workshop design e facilitation', 'Facilitazione in presenza (on-site)', 'Facilitazione da remoto (remote / hybrid)', 'Retrospettive e sessioni collaborative', 'Working agreement e allineamento tra team', 'Collaborazione visuale con Miro e Mural', 'Formazione e docenza'] },
+  { id: 'coaching', nome: 'Coaching, Mentoring e Leadership', intro: 'Sviluppo di persone e team: ascolto, domande potenti e crescita professionale.',
+    voci: ['Mentoring', 'Leadership coaching', 'Agile coaching individuale e di team', 'Pensiero critico', 'Comunicazione e gestione delle dinamiche di gruppo'] },
+  { id: 'dati', nome: 'Data-driven Decision Making', intro: 'Decisioni guidate da evidenze: metriche, analisi e verifica delle ipotesi.',
+    voci: ['Approccio data-driven', 'Metriche agili e di flusso', 'KPI e reporting', 'Dashboard di avanzamento', 'Analisi quantitativa', 'Verifica delle ipotesi', 'Analisi dei dati'] },
+];
+
+// Competenze di supporto e background tecnico-scientifico.
+const altre = [
+  { nome: 'Strumenti di gestione e collaborazione', voci: ['Jira', 'Asana', 'Trello', 'Miro', 'Mural', 'Microsoft Office', 'SQL Server Management Studio'] },
   { nome: 'AI generativa', voci: ['Microsoft Copilot', 'ChatGPT', 'Claude', 'Agent personalizzati'] },
+  { nome: 'Data analysis e programmazione', voci: ['Python', 'R', 'SQL', 'HTML', 'CSS', 'PHP'] },
+  { nome: 'Statistica e calcolo scientifico', voci: ['SAS', 'Stata', 'C', 'Fortran'] },
+  { nome: 'Ricerca scientifica', voci: ['Ricerca scientifica', 'Modellistica della dispersione di inquinanti in atmosfera', 'Valutazione dell\'esposizione a inquinanti', 'Epidemiologia ambientale e occupazionale', 'Analisi statistica e modellazione', 'Pubblicazioni peer-reviewed', 'Presentazione dei risultati a conferenze'] },
+  { nome: 'GIS e analisi territoriale', voci: ['ArcGIS', 'Analisi territoriale', 'Cartografia tematica'] },
+  { nome: 'Ingegneria e conformità normativa', voci: ['Direttiva PED (attrezzature a pressione)', 'Marcatura CE e fascicoli tecnici', 'Schemi P&I in CAD', 'Relazioni tecniche di verifica e messa in servizio', 'Controlli non distruttivi (spessimetria a ultrasuoni, magnetoscopia)', 'AutoCAD'] },
+  { nome: 'Contenuti e social media', voci: ['Social media management', 'Content creation', 'Content creator su Instagram', 'Montaggio video', 'Photoshop'] },
+  { nome: 'Gestione amministrativa', voci: ['Fatturazione elettronica', 'Contabilità di base'] },
   { nome: 'Sistemi operativi', voci: ['Windows', 'macOS', 'Linux'] },
   { nome: 'Lingue', voci: ['Italiano (madrelingua)', 'Inglese (B2)', 'Francese (A2)'] },
 ];
 ---
-<Base titolo="Competenze">
+<Base titolo="Competenze" descrizione="Competenze di Senior Scrum Master e Product Owner: Agile, Scrum, Lean, product management, facilitazione di workshop in presenza e da remoto, coaching e decisioni data-driven.">
   <p class="eyebrow">Competenze</p>
   <h1>Cosa so fare</h1>
-  <p class="lead">Un mix di metodo scientifico e decisioni guidate dai dati, strumenti digitali e facilitazione di persone e team.</p>
-  <div class="grid" style="margin-top:2rem">
-    {gruppi.map((g) => (
+  <p class="lead">Senior Scrum Master con un background scientifico: metodo, dati e facilitazione per portare team e prodotti dove devono arrivare.</p>
+
+  <nav class="salti" aria-label="Aree di competenza">
+    {principali.map((g) => <a href={`#${g.id}`}>{g.nome}</a>)}
+    <a href="#altre">Altre competenze</a>
+  </nav>
+
+  <div class="blocchi">
+    {principali.map((g, i) => (
+      <section class="blocco" id={g.id}>
+        <div class="testa">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{g.nome}</h2>
+          <p>{g.intro}</p>
+        </div>
+        <ul class="voci">{g.voci.map((v) => <li>{v}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  <h2 id="altre" class="titolo-altre">Altre competenze e background tecnico</h2>
+  <div class="grid altre">
+    {altre.map((g) => (
       <section class="card">
         <h3>{g.nome}</h3>
         <ul class="tags">{g.voci.map((v) => <li>{v}</li>)}</ul>
@@ -29,3 +63,20 @@ const gruppi = [
     ))}
   </div>
 </Base>
+
+<style>
+  .salti { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.75rem 0 2.25rem; }
+  .salti a { text-decoration:none; font-size:.85rem; color:var(--fg); border:1px solid var(--line); background:var(--card); padding:.3rem .8rem; border-radius:999px; }
+  .salti a:hover { border-color:var(--violet); color:var(--violet); }
+  .blocchi { display:grid; gap:1rem; }
+  .blocco { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:1.5rem; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.75rem; position:relative; overflow:hidden; scroll-margin-top:1rem; }
+  .blocco::before { content:''; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,var(--accent),var(--violet),var(--cherry)); }
+  .num { font-family:var(--serif); font-size:.95rem; color:var(--cherry); font-weight:700; letter-spacing:.08em; }
+  .testa h2 { margin:.15rem 0 .5rem; font-size:1.35rem; }
+  .testa p { margin:0; color:var(--muted); font-size:.95rem; }
+  .voci { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; align-content:flex-start; }
+  .voci li { background:color-mix(in srgb,var(--violet) 9%,transparent); border:1px solid color-mix(in srgb,var(--violet) 25%,var(--line)); color:var(--fg); border-radius:8px; padding:.3rem .7rem; font-size:.9rem; font-weight:500; }
+  .titolo-altre { margin-top:3rem; font-size:1.5rem; }
+  .altre { margin-top:1rem; align-items:start; }
+  @media (max-width:700px) { .blocco { grid-template-columns:1fr; padding:1.25rem 1.25rem 1.25rem 1.5rem; } }
+</style>
