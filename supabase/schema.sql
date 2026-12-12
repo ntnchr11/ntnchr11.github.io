@@ -167,3 +167,14 @@ revoke all on function public.ottieni_test(text) from public;
 revoke all on function public.invia_risposte(text, text, jsonb, boolean) from public;
 grant execute on function public.ottieni_test(text) to anon, authenticated;
 grant execute on function public.invia_risposte(text, text, jsonb, boolean) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- Permessi per l'API. Valgono qualunque sia l'opzione scelta nella creazione
+-- del progetto ("espone automaticamente le nuove tabelle" o no).
+-- Chi non è loggato (anon) non ha alcun accesso diretto alle tabelle:
+-- può solo chiamare le due funzioni qui sopra.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+revoke all on public.admins, public.tests, public.domande, public.inviti, public.risposte from anon;
+grant select on public.admins to authenticated;
+grant select, insert, update, delete on public.tests, public.domande, public.inviti, public.risposte to authenticated;
