@@ -8,7 +8,6 @@ const foto = Object.values(import.meta.glob('../assets/foto.{jpg,jpeg,png,webp}'
 const iniziali = site.nome.split(' ').map((p) => p[0]).join('');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const progetti = (await getCollection('progetti')).sort((a, b) => a.data.ordine - b.data.ordine).slice(0, 3);
-const note = (await getCollection('laboratorio')).sort((a, b) => +b.data.data - +a.data.data).slice(0, 3);
 ---
 <Base>
   <section class="hero">
@@ -60,14 +59,4 @@ const note = (await getCollection('laboratorio')).sort((a, b) => +b.data.data - 
     </a>
   </div>
 
-  <h2>Altre sperimentazioni</h2>
-  <div class="grid">
-    {note.map((n) => (
-      <a class="card" href={`${base}/laboratorio/${n.id}`} style="text-decoration:none;color:inherit">
-        <span class="eyebrow">{n.data.data.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}</span>
-        <h3>{n.data.titolo}</h3>
-        <p>{n.data.descrizione}</p>
-      </a>
-    ))}
-  </div>
 </Base>

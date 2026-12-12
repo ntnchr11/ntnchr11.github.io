@@ -14,14 +14,4 @@ const progetti = defineCollection({
   }),
 });
 
-const laboratorio = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/laboratorio' }),
-  schema: z.object({
-    titolo: z.string(),
-    descrizione: z.string(),
-    data: z.coerce.date(),
-    tag: z.array(z.string()).default([]),
-  }),
-});
-
-export const collections = { progetti, laboratorio };
+export const collections = { progetti };
