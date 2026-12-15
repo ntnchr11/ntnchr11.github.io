@@ -68,7 +68,12 @@ export function avviaBackoffice(radice: HTMLElement) {
     const f = h('form', { class: 'q-stack', style: 'max-width:24rem', onSubmit: async (e: Event) => {
       e.preventDefault(); stato(esito, 'Accesso in corso…');
       const { error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pw.value });
-      if (error) return stato(esito, 'Email o password non corrette.', 'err');
+      if (error) {
+        const credenziali = error.code === 'invalid_credentials' || error.status === 400;
+        return stato(esito, credenziali
+          ? 'Email o password non corrette.'
+          : 'Il servizio non risponde in questo momento (non è colpa della password). Riprova tra qualche minuto.', 'err');
+      }
       avvia();
     } },
       h('label', { class: 'q-field' }, 'Email', email),
