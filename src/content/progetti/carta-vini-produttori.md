@@ -1,52 +1,28 @@
 ---
 titolo: Carta dei vini con i piccoli produttori della tua regione
-descrizione: Un'app che aiuta un locale a costruire la propria carta dei vini scegliendo e ordinando direttamente dai piccoli produttori del territorio. Prima capire se il problema esiste davvero, poi decidere cosa costruire.
+descrizione: Un'app per i locali che vogliono una carta dei vini fatta con i produttori della loro zona e ordinare direttamente da loro. Per ora è un'idea: devo capire se serve a qualcuno.
 stato: idea
 tecnologie: [Product discovery, Interviste, Analisi della concorrenza, Business model]
 ordine: 3
 ---
-Il vino è la mia passione e il prodotto è il mio lavoro, quindi questo progetto nasce dove le due cose si incontrano. L'idea è un'app per i locali: un ristorante, un wine bar o un'enoteca sceglie i piccoli produttori della propria regione, compone la carta dei vini e ordina direttamente da loro, in un unico posto. È un'idea in fase di esplorazione: non ho ancora costruito niente, e il punto di partenza è capire se serve davvero.
+Bevo vino da più di vent'anni e lavoro sui prodotti digitali, quindi prima o poi doveva uscire un'idea che mettesse le due cose insieme. Eccola: un'app per ristoranti, wine bar ed enoteche che vogliono una carta fatta con i piccoli produttori della loro regione e ordinare i vini direttamente da loro. Per ora è solo un'idea, non ho costruito niente. Prima voglio capire se serve davvero a qualcuno.
 
-## Il problema che credo esista
+## Perché mi sembra sensata
 
-Sono ipotesi da verificare, non certezze. Chi gestisce un locale e vuole lavorare con piccoli produttori deve contattarli uno per uno, trattare ordini piccoli con condizioni di consegna e minimi diversi, e poi costruire e tenere aggiornata la carta. I produttori, dal canto loro, hanno poco tempo per vendita e logistica.
+Conosco diversi produttori locali che portano il vino a mano ai locali della zona. Per loro consegnare pochi cartoni vicino a casa è normale, e così gli ordini piccoli, che di solito non conviene gestire, diventano possibili.
 
-## Perché credo che l'ordine piccolo abbia senso
+Chi gestisce un locale, invece, per avere dieci vini da dieci cantine diverse deve sentire dieci persone, tenere a mente dieci listini e poi trasformare tutto in una carta da stampare. Penso che lì un'app possa aiutare. Ma è quello che penso io, e devo sentirlo da chi il locale lo gestisce davvero.
 
-Conosco diversi produttori locali che distribuiscono personalmente sul territorio. Per loro consegnare pochi cartoni a un locale vicino fa già parte del lavoro, quindi la logistica, che di solito rende costosi gli ordini piccoli, in questo caso pesa molto meno. È anche il motivo per cui posso partire da una zona sola, con produttori che già conosco.
+## Cosa c'è già
 
-## Chi userebbe l'app
+Non parto da un terreno vuoto. Vino.com PRO prepara carte dei vini su misura per i professionisti, The Winesider automatizza i riordini e l'aggiornamento della carta, Vinix aiuta i piccoli produttori con la logistica e WineSitting è un marketplace per la ristorazione. Non so ancora se qualcuno di loro funzioni bene per chi vuole lavorare solo con produttori della propria zona, ed è una delle cose che voglio scoprire.
 
-- **I locali**: titolari e sommelier di ristoranti, wine bar ed enoteche che vogliono una carta legata al territorio.
-- **I piccoli produttori**: aziende agricole e cantine che vogliono arrivare ai locali della loro zona senza un grande lavoro commerciale.
+## Cosa voglio capire
 
-## Cosa potrebbe fare
+Se ai titolari pesa davvero ordinare da tanti piccoli produttori, o se se la cavano con un messaggio su WhatsApp. Se i produttori vogliono vendere direttamente ai locali o preferiscono restare con un distributore. Chi dovrebbe pagare: il locale con un abbonamento o il produttore con una commissione. E che cosa resta difficile quando il produttore consegna di persona, forse i pagamenti o il coordinamento degli ordini.
 
-- Far scoprire i produttori vicini, con la loro storia e i loro vini.
-- Aiutare a comporre la carta, con prezzi e margini.
-- Ordinare da più produttori in un unico passaggio, con quantità piccole.
-- Produrre la carta pronta, stampabile e digitale, che si aggiorna quando cambiano i vini.
+Se le risposte non mi danno ragione, cambio idea o mi fermo.
 
-## Cosa esiste già
+## Da dove parto
 
-Il tema è affollato, e questo è un dato importante. Per i professionisti della ristorazione esistono soluzioni vicine: Vino.com PRO propone carte dei vini su misura, The Winesider automatizza i riordini e l'aggiornamento della carta, Vinix aiuta i piccoli produttori sulla logistica e WineSitting è un marketplace per il settore. Quello che non so è se qualcuna di queste risolva bene il caso di un locale che vuole lavorare solo con produttori della propria zona.
-
-## Cosa voglio verificare
-
-- I titolari di locale sentono davvero la fatica di ordinare da molti piccoli produttori, o la risolvono già con un distributore di fiducia?
-- Quanto tempo e quanto margine si perdono oggi nel costruire e aggiornare la carta?
-- I produttori vogliono vendere direttamente ai locali, oppure preferiscono restare con un distributore?
-- Chi pagherebbe: il locale, con un abbonamento, o il produttore, con una commissione?
-- Dove sono i veri ostacoli, se le consegne le fanno già i produttori: pagamenti, coordinamento degli ordini, quantità minime, fiducia?
-
-Se le risposte non confermano le ipotesi, cambio direzione oppure mi fermo.
-
-## Come procedo
-
-Comincio dai produttori che conosco e da interviste a titolari di locali della stessa zona. Poi provo il servizio a mano su piccola scala, con fogli di calcolo e messaggi, prima di scrivere una riga di codice. Misuro il tempo per costruire una carta, la quota di ordini che arriva da piccoli produttori, i riordini e la disponibilità a pagare.
-
-## Cosa mi interessa capire
-
-- In quali condizioni un piccolo produttore trova conveniente vendere direttamente ai locali?
-- Quando il produttore consegna di persona, cosa resta davvero difficile in un ordine piccolo, e cosa può semplificare un'app?
-- La storia del produttore, che il consumatore finale apprezza, aiuta davvero a vendere la carta dei vini?
+Dai produttori che conosco e da qualche chiacchierata con i titolari di locali della stessa zona. Prima di scrivere codice proverò a fare tutto a mano, con un foglio di calcolo e dei messaggi, per una carta vera. Guarderò quanto tempo ci vuole a costruirla, quanti ordini arrivano dai piccoli produttori, se i locali riordinano e se sono disposti a pagare.
