@@ -1,6 +1,6 @@
 ---
 titolo: Carta dei vini con i piccoli produttori della tua regione
-descrizione: Un'app per i locali che vogliono una carta dei vini fatta con i produttori della loro zona e ordinare direttamente da loro. Per ora è un'idea: devo capire se serve a qualcuno.
+descrizione: "Un'app per i locali che vogliono una carta dei vini fatta con i produttori della loro zona e ordinare direttamente da loro. Per ora è un'idea: devo capire se serve a qualcuno."
 stato: idea
 tecnologie: [Product discovery, Interviste, Analisi della concorrenza, Business model]
 ordine: 3
