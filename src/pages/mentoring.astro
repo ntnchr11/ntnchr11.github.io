@@ -28,12 +28,12 @@ const aree = [
   'Capire il ruolo e le sue responsabilità',
   'Individuare le soft skill da sviluppare',
   'Definire cosa studiare e quali certificazioni valutare',
-  'Capire come fare esperienza nel tuo contesto di lavoro',
+  'Trovare il modo di fare esperienza nel tuo contesto di lavoro',
   'Costruire una roadmap personale per entrare nel mondo Agile',
 ];
 
 const incontri = [
-  { titolo: 'Il ruolo e le competenze', punti: ['Chi è lo Scrum Master e cosa fa davvero ogni giorno', 'Differenze con Project Manager e Product Owner', 'Le competenze da sviluppare: facilitazione, comunicazione, servant leadership, gestione dei conflitti, coaching'] },
+  { titolo: 'Il ruolo e le competenze', punti: ['Chi è lo Scrum Master e cosa fa davvero ogni giorno', 'Differenze rispetto a Project Manager e Product Owner', 'Le competenze da sviluppare: facilitazione, comunicazione, servant leadership, gestione dei conflitti, coaching'] },
   { titolo: 'Studiare e fare esperienza', punti: ['Cosa studiare: Scrum Guide, Agile Manifesto, risorse e libri', 'Certificazioni: come orientarsi e scegliere', 'Come avvicinarti al ruolo e applicare Scrum nel tuo contesto, anche senza il titolo'] },
   { titolo: 'La tua roadmap', punti: ['Come valorizzare le esperienze che hai già', 'CV, LinkedIn e preparazione ai colloqui', 'Un piano di sviluppo a 3-6 mesi, con obiettivi e passi concreti'] },
 ];
@@ -52,15 +52,15 @@ const incontri = [
   </ul>
 
   <div class="prose">
-    <p>Ho pensato un percorso individuale di mentoring, costruito sull'esperienza pratica e non su un corso teorico. Insieme possiamo:</p>
+    <p>Ho ideato un percorso individuale di mentoring, basato sull'esperienza pratica e non su un corso teorico. Insieme possiamo:</p>
     <ul>{aree.map((a) => <li>{a}</li>)}</ul>
-    <p><strong>Non è una preparazione a una certificazione ufficiale.</strong> È un percorso di orientamento e di crescita professionale: il primo passo per diventare Scrum Master è capire come arrivarci.</p>
+    <p><strong>Non è una preparazione a un esame di certificazione.</strong> È un percorso di orientamento e di crescita professionale: il primo passo per diventare Scrum Master è capire come arrivarci.</p>
   </div>
 
   <h2>Chi ti accompagna</h2>
   <div class="prose">
-    <p>Sono una Senior Scrum Master, certificata CSM, PSM I e ICP-ATF (facilitazione di team agili), e lavoro oggi come facilitatrice di team e leadership in un contesto internazionale. Il mio percorso non è lineare: vengo dalla Fisica e dalla ricerca, ho lavorato su progetti IT e di prodotto e poi sono arrivata ad Agile. So quanto può sembrare confuso il passaggio, e quanto un confronto con chi ci è già passata aiuti a orientarsi.</p>
-    <p>Mentoring e coaching fanno parte del mio lavoro quotidiano. Ho tenuto formazione interna su Lean, Agile e Scrum, con corsi di 3 giorni in presenza ed esercitazioni pratiche per gruppi di circa 10 persone, e ho esperienza anche come insegnante privata di matematica. Mi piace condividere ciò che so e mettermi a disposizione degli altri, perché possano crescere.</p>
+    <p>Sono una Senior Scrum Master, certificata CSM, PSM I e ICP-ATF (facilitazione di team agili), e oggi lavoro come facilitatrice di team e leadership in un contesto internazionale. Il mio percorso non è lineare: vengo dalla Fisica e dalla ricerca, ho lavorato su progetti IT e di prodotto e poi sono arrivata ad Agile. So quanto può sembrare confuso il passaggio, e quanto un confronto con chi ci è già passata aiuti a orientarsi.</p>
+    <p>Mentoring e coaching fanno parte del mio lavoro quotidiano. Ho tenuto corsi di formazione interna su Lean, Agile e Scrum, di 3 giorni in presenza e con esercitazioni pratiche, per gruppi di circa 10 persone. Ho esperienza anche come insegnante privata di matematica. Mi piace condividere ciò che so e mettermi a disposizione degli altri, perché possano crescere.</p>
   </div>
 
   <h2>Il percorso in {nIncontri} incontri</h2>
@@ -79,7 +79,7 @@ const incontri = [
     <section class="card">
       <span class="eyebrow">Per iniziare</span>
       <h3>Prima consulenza gratuita</h3>
-      <p>{prezzi.primaCallMinuti} minuti per conoscerci, capire il tuo punto di partenza e vedere se il percorso fa per te e se ti trovi bene con il mio modo di lavorare. Senza impegno.</p>
+      <p>{prezzi.primaCallMinuti} minuti per conoscerci e capire il tuo punto di partenza. Serve anche a vedere se il percorso fa per te e se ti trovi bene con il mio modo di lavorare. Senza impegno.</p>
       <a class="btn" href={cal.primaConsulenza} target="_blank" rel="noopener">Scegli un orario</a>
     </section>
     <section class="card">
