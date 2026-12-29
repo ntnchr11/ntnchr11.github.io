@@ -1,7 +1,9 @@
 name: Tieni attivo il database
 
 # Il piano gratuito di Supabase mette in pausa i progetti senza attività per una settimana.
-# Questa chiamata, due volte a settimana, evita la pausa. Usa solo la chiave pubblica del sito.
+# Questo workflow, due volte a settimana, chiama una funzione che interroga davvero il database
+# (public.ping, restituisce solo il numero 1). Usa solo la chiave pubblica del sito.
+# Se il database non risponde con 200, il workflow fallisce e GitHub manda una notifica.
 on:
   schedule:
     - cron: '17 6 * * 1,4'
@@ -12,10 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Chiamata al database
+      - name: Interroga il database
         run: |
           URL=$(grep -o "https://[a-z0-9]*\.supabase\.co" src/site.ts | head -1)
           KEY=$(grep -o "sb_publishable_[A-Za-z0-9_-]*" src/site.ts | head -1)
-          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/" -H "apikey: $KEY")
-          echo "Risposta: $code"
-          test "$code" -lt 500
+          body=$(curl -s -w "\n%{http_code}" -X POST "$URL/rest/v1/rpc/ping" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          code=$(echo "$body" | tail -1)
+          echo "Risposta: $code, contenuto: $(echo "$body" | head -1)"
+          test "$code" = "200"
