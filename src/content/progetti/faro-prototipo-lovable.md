@@ -28,7 +28,7 @@ Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrispond
 
 ### La decisione e il test
 
-Nel caso di Relay, invece di rifare subito tutto l'onboarding, Faro porta a proporre una configurazione guidata della prima iniziativa. La misura principale è la quota di nuovi spazi che completa la prima iniziativa entro sette giorni. Si guardano anche il tempo di configurazione, gli inviti e la retention alla prima settimana, per non ottenere un miglioramento solo apparente a scapito di un'altra parte dell'esperienza.
+Nel caso di Relay, invece di rifare subito tutto l'onboarding, Faro porta a proporre una configurazione guidata della prima iniziativa. La misura principale è la quota di nuovi spazi che completano la prima iniziativa entro sette giorni. Si guardano anche il tempo di configurazione, gli inviti e la retention alla prima settimana, per non ottenere un miglioramento solo apparente a scapito di un'altra parte dell'esperienza.
 
 La scelta andrebbe rivista se il completamento non salisse di almeno otto punti percentuali, o se la ricerca mostrasse che il vero ostacolo sono i permessi e la sicurezza. La soglia degli otto punti è un'ipotesi, che in un caso reale andrebbe giustificata. Il test non è stato eseguito: è un piano da discutere.
 
