@@ -1,12 +1,12 @@
 ---
 titolo: "Faro: un prototipo in Lovable per decidere cosa costruire"
-descrizione: "Un prototipo interattivo che ho costruito con Lovable per dimostrare che so usarlo. Aiuta un Product Manager ad analizzare i dati di un software, e il caso d'uso è completamente inventato."
+descrizione: "Un prototipo interattivo che ho costruito con Lovable per aiutare un Product Manager ad analizzare i dati di un software. Il caso d'uso è completamente inventato."
 stato: in corso
 tecnologie: [Lovable, Agente AI, Product analytics, Prioritizzazione RICE, Product discovery]
 demo: https://lovable.dev/preview/NtrmXlKSYPCCad6S6zEaUj32z6RaprXI
 ordine: 0
 ---
-Faro è un prototipo interattivo che ho costruito con Lovable. Lo uso per dimostrare che so usare Lovable per creare prototipi funzionanti, da provare e discutere con utenti e team. Durante la costruzione ho lavorato con prompt specifici, e il prototipo si può aprire e usare dal link qui sopra.
+Faro è un prototipo interattivo. Ho usato Lovable per renderlo funzionante e non solo da guardare, così si può provare e discutere con utenti e team. Durante la costruzione ho lavorato con prompt specifici, e il prototipo si apre dal link qui sopra.
 
 ## Il caso d'uso
 
