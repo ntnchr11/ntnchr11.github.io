@@ -69,7 +69,7 @@ Faro mi ha dato modo di usare Lovable su più fronti, non solo per disegnare del
 - **Completare i permessi.** Devo verificare il salvataggio con il mio account ed estendere i controlli al registro delle decisioni e all'avvio dell'analisi AI.
 - **Preparare il passaggio agli sviluppatori.** Devo collegare il progetto a GitHub e scrivere un PRD aggiornato, le user story con i criteri di accettazione e una nota di passaggio.
 - **Portarlo online per bene.** Devo fare una QA completa con un registro dei bug, controllare velocità e layout, aggiungere titoli, descrizioni e favicon, collegare un dominio e pubblicarlo anche fuori da Lovable proteggendo i segreti.
-- **Misurare con dati reali.** Voglio collegare un vero strumento di analytics e fare uno sprint di miglioramento con una raccomandazione basata sulle prove: continuare, cambiare direzione o fermarsi.
+- **Misurare con dati reali.** Voglio collegare Mixpanel a Faro per vedere come lo usano i visitatori: quante persone arrivano al Caso di studio, dove si fermano e se provano l'analisi dell'agente. I dati saranno sull'uso di Faro, non su Relay, che resta inventato. Poi voglio fare uno sprint di miglioramento con una raccomandazione basata sulle prove: continuare, cambiare direzione o fermarsi.
 - **Usare l'AI su interviste vere**, e definire agenti che gestiscano in autonomia un lavoro ricorrente.
 
 ## I limiti
