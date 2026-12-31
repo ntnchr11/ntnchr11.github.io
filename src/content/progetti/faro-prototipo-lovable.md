@@ -22,6 +22,45 @@ Si parte dalla Panoramica, che presenta il problema con tre numeri e un percorso
 
 Ho semplificato le schermate perché chi le vede per la prima volta possa seguire il ragionamento: in primo piano ci sono il problema, poche prove e il test, mentre i dettagli si aprono solo quando servono. Non ho ancora verificato con persone esterne se la versione semplificata sia davvero più chiara.
 
+## Cosa ho fatto con Lovable
+
+Faro mi ha dato modo di usare Lovable su più fronti, non solo per disegnare delle schermate. Di seguito c'è quello che ho già fatto e quello che mi manca ancora.
+
+### Costruire il prototipo
+
+- **Un prototipo che funziona davvero.** Faro salva i dati, filtra i feedback, calcola le priorità e analizza i feedback con un agente AI. Non è una raccolta di schermate da guardare.
+- **Un brief scritto prima di generare.** Ho scritto prima cosa volevo ottenere e solo dopo ho chiesto a Lovable di costruirlo.
+- **Prompt specifici.** Ho guidato Lovable con richieste precise, non con indicazioni generiche.
+- **Contenuti realistici.** Feedback, ticket, commenti e numeri sono inventati, ma coerenti tra loro e dichiarati come dimostrativi, così il caso si legge come uno vero.
+
+### Dati, accessi e AI
+
+- **Dati salvati in un database.** Feedback, opportunità, decisioni e analisi dell'agente restano salvati su Lovable Cloud.
+- **Accesso e ruoli.** Si entra con Google o Lovable. Solo io, con l'indirizzo verificato, posso aggiungere feedback e salvare le priorità. Gli altri account possono solo leggere.
+- **Permessi controllati dove contano.** Il permesso non dipende da un pulsante nascosto: lo verificano la funzione sul server e le regole del database.
+- **Un agente AI dentro l'app.** Riunisce i feedback in temi e per ognuno indica prove, ipotesi, test e rischi. Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrisponda a un feedback esistente. La sintesi va comunque riletta da una persona.
+
+### Verifiche
+
+- **Prove nel browser e da telefono.** Ho controllato il percorso tra le sezioni, i filtri, i moduli e le pagine principali.
+- **Visitatori in sola lettura.** Ho verificato che chi non è autorizzato non può modificare niente e che gli inserimenti non autorizzati vengono rifiutati.
+
+### Dati e decisioni di prodotto
+
+- **Funnel, segmenti e coorti.** Le schermate di analisi li mostrano, con dati dimostrativi, e mi servono per arrivare a una priorità con il metodo RICE.
+- **Una decisione con il suo criterio di revisione.** Il registro delle decisioni dice anche che cosa mi farebbe cambiare idea.
+- **Un test definito prima di costruire.** Ho scritto la metrica principale, i controlli e le condizioni per rivedere la scelta. Il test non è ancora stato eseguito.
+
+### Cosa mi manca ancora
+
+- **Costruire con più strumenti di Lovable.** Voglio usare la modalità Plan per mappare schermate e casi limite, partire da uno schizzo o da uno screenshot, rifinire con Visual Edits e definire uno stile riutilizzabile. Voglio anche raccogliere i prompt che funzionano in una raccolta da riusare.
+- **Provarlo con persone vere.** Voglio pubblicare il prototipo con un link permanente e un pulsante per i feedback, fare un test di usabilità con tre-cinque persone e trasformare i risultati in prompt ordinati per priorità. Voglio anche eseguire il test che ho definito.
+- **Completare i permessi.** Devo verificare il salvataggio con il mio account ed estendere i controlli al registro delle decisioni e all'avvio dell'analisi AI.
+- **Preparare il passaggio agli sviluppatori.** Devo collegare il progetto a GitHub e scrivere un PRD aggiornato, le user story con i criteri di accettazione e una nota di passaggio.
+- **Portarlo online per bene.** Devo fare una QA completa con un registro dei bug, controllare velocità e layout, aggiungere titoli, descrizioni e favicon, collegare un dominio e pubblicarlo anche fuori da Lovable proteggendo i segreti.
+- **Misurare con dati reali.** Voglio collegare un vero strumento di analytics e fare uno sprint di miglioramento con una raccomandazione basata sulle prove: continuare, cambiare direzione o fermarsi.
+- **Usare l'AI su interviste vere**, e definire agenti che gestiscano in autonomia un lavoro ricorrente.
+
 ## L'agente AI
 
 L'agente legge i feedback e li riunisce in temi. Per ognuno indica le prove, le ipotesi, un test da fare, quanto sono solide le prove e che cosa potrebbe smentire l'analisi. Mi serve per fare prima, non per decidere al posto mio.
