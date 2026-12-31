@@ -10,7 +10,7 @@ ordine: 0
 
 Faro è un prototipo interattivo che aiuta un Product Manager ad analizzare i dati di utilizzo di un software. Viene applicato a un caso d'uso completamente inventato: Relay, un software B2B che serve ai team per collaborare mentre lavorano a una singola iniziativa.
 
-Il problema del caso è che molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere la prima iniziativa. Per questo l'obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
+Il problema ipotetico che il PM di Relay si trova davanti è questo: molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere la prima iniziativa. Per questo l’obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
 
 Faro non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente.
 
