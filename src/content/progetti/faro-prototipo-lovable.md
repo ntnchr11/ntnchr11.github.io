@@ -32,13 +32,14 @@ Nel caso di Relay, la decisione a cui arriva Faro è provare una configurazione 
 
 L'ipotesi è semplice: se un nuovo team viene guidato passo dopo passo nella configurazione della prima iniziativa, più team riusciranno a completarla e a condividerla, senza che la configurazione richieda più tempo e senza che il team si disimpegni. Per capire se funziona si guardano questi numeri:
 
-- **Il numero da far crescere:** la percentuale di nuovi spazi di lavoro che completano la prima iniziativa entro sette giorni dalla creazione.
+- **Il numero da far crescere:** la percentuale di nuovi spazi di lavoro che completano la prima iniziativa entro un trimestre dalla creazione. Un'iniziativa richiede tempo, quindi questo risultato si vede solo alla fine.
+- **Il segnale da guardare presto:** la percentuale di spazi che, dopo il primo sprint di due settimane, hanno già avviato la prima iniziativa e invitato almeno un collega.
 - **Il numero di supporto:** la percentuale di spazi in cui l'iniziativa viene condivisa con un'altra persona.
-- **I numeri da tenere d'occhio:** il tempo necessario per configurare, il numero di inviti e quante persone tornano dopo una settimana. Servono a controllare che un miglioramento non ne peggiori altri.
+- **I numeri da tenere d'occhio:** il tempo necessario per configurare, il numero di inviti e quante persone tornano dopo il primo sprint. Servono a controllare che un miglioramento non ne peggiori altri.
 
 Si cambia idea in due casi: se la percentuale di completamento non sale di almeno otto punti, oppure se dalla ricerca emerge che il vero ostacolo sono i permessi e la sicurezza, e non la configurazione. Gli otto punti sono un'ipotesi: in un caso reale si fisserebbero in base a quanto ci si aspetta di migliorare e a quanti utenti ci sono.
 
-Per verificarla, si prova prima il prototipo con alcune persone, per vedere se la configurazione guidata le aiuta davvero. Se i primi segnali sono buoni e gli utenti sono abbastanza, si fa un esperimento con due gruppi: uno vede la nuova configurazione, l'altro quella di prima, e si confrontano i risultati. Per ora è solo un piano: il test non è stato eseguito.
+Per verificarla, si prova prima il prototipo con alcune persone, per vedere se la configurazione guidata le aiuta davvero. Se già dopo il primo sprint i segnali sono buoni e gli utenti sono abbastanza, si fa un esperimento con due gruppi: uno vede la nuova configurazione, l'altro quella di prima, e si confrontano i risultati. Per ora è solo un piano: il test non è stato eseguito.
 
 ### Chi può modificarlo
 
