@@ -1,6 +1,6 @@
 ---
 titolo: "Faro: un prototipo in Lovable per decidere cosa costruire"
-descrizione: "Un prototipo interattivo che ho costruito con Lovable per mostrare come lavoro da Product Manager: parto da un problema, raccolgo prove e arrivo a un test da misurare. Il caso e i dati sono inventati."
+descrizione: "Un prototipo interattivo che ho costruito con Lovable per aiutare un Product Manager ad analizzare i dati di utilizzo di un software. Il caso d'uso è completamente inventato."
 stato: in corso
 tecnologie: [Lovable, Agente AI, Product analytics, Prioritizzazione RICE, Product discovery]
 demo: https://lovable.dev/preview/NtrmXlKSYPCCad6S6zEaUj32z6RaprXI
@@ -8,13 +8,15 @@ ordine: 0
 ---
 Faro è un prototipo interattivo che ho costruito con Lovable per mostrare come ragiono quando devo prendere una decisione di prodotto. Parte da un problema e raccoglie prove, legge i dati e usa un agente AI per sintetizzare i feedback. Poi confronta le priorità e arriva a un test, dopo aver stabilito come capire se la scelta era giusta.
 
-L'ho fatto per due ragioni. Volevo dimostrare che so usare Lovable per creare prototipi interattivi e funzionanti, da discutere e provare con utenti e team. E volevo avere qualcosa di concreto con cui spiegare il mio modo di lavorare.
+L'ho fatto per due ragioni. Volevo dimostrare che so usare Lovable per creare prototipi interattivi e funzionanti, da discutere e provare con utenti e team, e per questo, durante la costruzione, ho lavorato con prompt specifici. E volevo avere qualcosa di concreto con cui spiegare il mio modo di lavorare.
 
-## Il caso
+## Il caso d'uso
 
-Ho inventato un software B2B, Relay, che serve ai team per collaborare. Il problema è che molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere il primo progetto. Per questo l'obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
+Faro viene applicato a un caso d'uso completamente inventato. Il suo scopo è aiutare un Product Manager ad analizzare i dati di utilizzo di un software fittizio, che ho chiamato Relay. Relay è un software B2B che serve ai team per collaborare mentre lavorano a una singola iniziativa.
 
-Faro non è Relay e non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente.
+Il problema è che molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere la prima iniziativa. Per questo l'obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
+
+Faro non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente.
 
 ## Cosa c'è dentro
 
@@ -30,14 +32,16 @@ Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrispond
 
 ## Il test che propongo
 
-Nel caso, invece di rifare subito tutto l'onboarding, propongo di provare una configurazione guidata del primo progetto. Misuro la quota di nuovi spazi che completa il primo progetto entro sette giorni. Guardo anche il tempo di configurazione, gli inviti e la retention alla prima settimana, per non ottenere un miglioramento solo apparente a scapito di un'altra parte dell'esperienza.
+Nel caso, invece di rifare subito tutto l'onboarding, propongo di provare una configurazione guidata della prima iniziativa. Misuro la quota di nuovi spazi che completa la prima iniziativa entro sette giorni. Guardo anche il tempo di configurazione, gli inviti e la retention alla prima settimana, per non ottenere un miglioramento solo apparente a scapito di un'altra parte dell'esperienza.
 
 Rivedrei la scelta se il completamento non salisse di almeno otto punti percentuali, o se la ricerca mostrasse che il vero ostacolo sono i permessi e la sicurezza. La soglia degli otto punti è un'ipotesi, che in un caso reale andrebbe giustificata. Il test non è stato eseguito: è un piano da discutere.
 
-## Chi può modificarlo
+## Accessi, verifiche e limiti
 
-Chiunque può consultare Faro. Aggiungere feedback e salvare le priorità, invece, posso farlo solo io dopo un accesso verificato, mentre gli altri account restano in sola lettura. Il permesso viene controllato sia dalla funzione sul server sia dalle regole del database, e non soltanto nascondendo i pulsanti.
+Per ora chiunque può consultare Faro, mentre le modifiche sono riservate a me: aggiungere feedback e salvare le priorità richiede un accesso verificato, e gli altri account restano in sola lettura. Il permesso viene controllato sia dalla funzione sul server sia dalle regole del database, e non soltanto nascondendo i pulsanti.
 
-## I limiti
+Tutto questo è descritto nel documento di progetto, che ho scritto e che è arrivato alla versione 3, insieme alle verifiche effettuate e ai limiti ancora aperti. Ho controllato nel browser il percorso tra le sezioni, i filtri, gli approfondimenti e i moduli, anche da telefono. Ho controllato anche che i visitatori possano solo leggere e che gli inserimenti fatti senza permesso vengano rifiutati.
 
-Faro mostra come lavoro: parto dal problema, metto insieme dati e feedback, uso l'AI con dei controlli, discuto le priorità e preparo la misurazione. Non dimostra risultati veri sui clienti né anni di esperienza, e non è pronto per la produzione.
+Restano aperti il salvataggio con il mio account, che devo ancora provare dopo il primo accesso, e la verifica con persone esterne. Questi controlli non sono un test di sicurezza completo, e Faro non è pronto per la produzione.
+
+Faro mostra come lavoro: parto dal problema, metto insieme dati e feedback, uso l'AI con dei controlli, discuto le priorità e preparo la misurazione. Non dimostra risultati veri sui clienti né anni di esperienza.
