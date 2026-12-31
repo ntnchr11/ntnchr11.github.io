@@ -2,7 +2,7 @@
 titolo: "Faro: un prototipo costruito con Lovable"
 descrizione: "Faro aiuta un Product Manager a leggere i dati di utilizzo di un software e a decidere che cosa sviluppare. L'ho costruito con Lovable, e il caso d'uso è completamente inventato."
 stato: in corso
-tecnologie: [Lovable, Agente AI, Product analytics, Prioritizzazione RICE, Product discovery]
+tecnologie: [Lovable, Agente AI, Product analytics, Mixpanel (da collegare), Prioritizzazione RICE, Product discovery]
 demo: https://lovable.dev/preview/NtrmXlKSYPCCad6S6zEaUj32z6RaprXI
 ordine: 0
 ---
@@ -12,7 +12,7 @@ Faro è un prototipo interattivo che aiuta un Product Manager ad analizzare i da
 
 Il problema ipotetico che il PM di Relay si trova davanti è questo: molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere la prima iniziativa. Per questo l’obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
 
-Faro non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente.
+Faro non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente. Il prossimo passo è collegarlo a Mixpanel, per misurare come lo usano i visitatori.
 
 ### Le sezioni
 
@@ -30,19 +30,27 @@ Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrispond
 
 Nel caso di Relay, la decisione a cui arriva Faro è provare una configurazione guidata della prima iniziativa, invece di rifare subito tutto l'onboarding o di sviluppare una funzione più costosa. Il ragionamento è questo: i dati mostrano che molti team si fermano prima di finire la prima iniziativa, i feedback aiutano a capire perché, e un intervento piccolo permette di imparare prima di impegnare molte risorse. È un'ipotesi da verificare, non una soluzione definitiva.
 
-L'ipotesi è che, se si guida il team nella configurazione della prima iniziativa, più aziende la completino e la condividano, senza peggiorare il tempo di configurazione né il coinvolgimento del team. Per misurarlo:
+L'ipotesi è semplice: se un nuovo team viene guidato passo dopo passo nella configurazione della prima iniziativa, più team riusciranno a completarla e a condividerla, senza che la configurazione richieda più tempo e senza che il team si disimpegni. Per capire se funziona si guardano questi numeri:
 
-- **Misura principale:** la quota di nuovi spazi che completano la prima iniziativa entro sette giorni.
-- **Misura secondaria:** la quota di spazi che la condividono con un'altra persona.
-- **Misure di controllo:** il tempo di configurazione, gli inviti e la retention alla prima settimana. Servono a evitare che un miglioramento apparente nasconda un peggioramento in un'altra parte dell'esperienza.
+- **Il numero da far crescere:** la percentuale di nuovi spazi di lavoro che completano la prima iniziativa entro sette giorni dalla creazione.
+- **Il numero di supporto:** la percentuale di spazi in cui l'iniziativa viene condivisa con un'altra persona.
+- **I numeri da tenere d'occhio:** il tempo necessario per configurare, il numero di inviti e quante persone tornano dopo una settimana. Servono a controllare che un miglioramento non ne peggiori altri.
 
-La scelta va riconsiderata se il completamento non migliora di almeno otto punti percentuali, oppure se la ricerca mostra che il vero ostacolo sono i permessi e la sicurezza. La soglia di otto punti è solo un'ipotesi: in un caso reale andrebbe giustificata in base al risultato che ci si aspetta e al numero di utenti disponibili.
+Si cambia idea in due casi: se la percentuale di completamento non sale di almeno otto punti, oppure se dalla ricerca emerge che il vero ostacolo sono i permessi e la sicurezza, e non la configurazione. Gli otto punti sono un'ipotesi: in un caso reale si fisserebbero in base a quanto ci si aspetta di migliorare e a quanti utenti ci sono.
 
-Per verificarla davvero, si testerebbe prima il prototipo con alcuni utenti. Se il segnale è promettente e gli utenti sono abbastanza, si passerebbe a un esperimento controllato, che confronta chi vede la nuova esperienza con chi non la vede. Il test non è stato eseguito: è un piano da discutere.
+Per verificarla, si prova prima il prototipo con alcune persone, per vedere se la configurazione guidata le aiuta davvero. Se i primi segnali sono buoni e gli utenti sono abbastanza, si fa un esperimento con due gruppi: uno vede la nuova configurazione, l'altro quella di prima, e si confrontano i risultati. Per ora è solo un piano: il test non è stato eseguito.
 
 ### Chi può modificarlo
 
 Chiunque può consultare Faro. Aggiungere feedback e salvare le priorità, invece, richiede un accesso verificato ed è riservato a me, mentre gli altri account restano in sola lettura.
+
+## Il prossimo passo: Mixpanel
+
+I dati di Relay sono inventati, quindi non posso misurare utenti veri del prodotto fittizio. Posso però misurare come le persone usano Faro, e per questo voglio collegarlo a Mixpanel. Non l'ho ancora fatto.
+
+Voglio capire due cose: se chi apre Faro riesce a seguire il percorso che ho disegnato, dalla Panoramica al Caso di studio, e dove si ferma; e se le schermate semplificate funzionano davvero, cosa che per ora non ho verificato con persone esterne.
+
+Per questo ho preparato un piano di nove eventi da tracciare, per esempio l'apertura di una sezione, l'uso dei filtri, l'avvio dell'analisi dell'agente e il salvataggio delle priorità. Il visitatore potrà scegliere se essere tracciato, non raccoglierò testi, email o nomi e i dati resteranno su server europei. In Mixpanel costruirò un funnel in cinque passaggi, uno per sezione, e un'analisi della retention.
 
 ## Cosa ho fatto io con Lovable
 
