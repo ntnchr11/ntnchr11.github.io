@@ -8,7 +8,7 @@ ordine: 0
 ---
 ## Cos'è Faro
 
-Faro è un prototipo interattivo che aiuta un Product Manager ad analizzare i dati di utilizzo di un software. Viene applicato a un caso d'uso completamente inventato: Relay, un software B2B che serve ai team per collaborare mentre lavorano a una singola iniziativa.
+Faro è un prototipo interattivo che aiuta un Product Manager ad analizzare i dati di utilizzo di un software. Viene applicato a un caso d'uso completamente inventato: Relay, un software B2B che serve ai team per collaborare mentre lavorano a una singola iniziativa. In Relay un'azienda crea uno **spazio di lavoro**: è l'area in cui i suoi team lavorano insieme, e dentro lo spazio si portano avanti le iniziative. Un'**iniziativa** è un lavoro condiviso con un obiettivo preciso. Per misurare il successo si conta per spazio di lavoro, perché è l'unità che Relay vede quando un cliente si registra.
 
 Il problema ipotetico che il PM di Relay si trova davanti è questo: molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere la prima iniziativa. Per questo l’obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
 
@@ -30,7 +30,7 @@ Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrispond
 
 Nel caso di Relay, la decisione a cui arriva Faro è provare una configurazione guidata della prima iniziativa, invece di rifare subito tutto l'onboarding o di sviluppare una funzione più costosa. Il ragionamento è questo: i dati mostrano che molti team si fermano prima di finire la prima iniziativa, i feedback aiutano a capire perché, e un intervento piccolo permette di imparare prima di impegnare molte risorse. È un'ipotesi da verificare, non una soluzione definitiva.
 
-L'ipotesi è semplice: se un nuovo team viene guidato passo dopo passo nella configurazione della prima iniziativa, più team riusciranno a completarla e a condividerla, senza che la configurazione richieda più tempo e senza che il team si disimpegni. Per capire se funziona si guardano questi numeri:
+L'ipotesi è semplice: se i team di un nuovo spazio di lavoro vengono guidati passo dopo passo nella configurazione della prima iniziativa, più spazi di lavoro riusciranno a completarla e a condividerla, senza che la configurazione richieda più tempo e senza che le persone si disimpegnino. Per capire se funziona si guardano questi numeri:
 
 - **Il numero da far crescere:** la percentuale di nuovi spazi di lavoro che completano la prima iniziativa entro un trimestre dalla creazione. Un'iniziativa richiede tempo, quindi questo risultato si vede solo alla fine.
 - **Il segnale da guardare presto:** la percentuale di spazi che, dopo il primo sprint di due settimane, hanno già avviato la prima iniziativa e invitato almeno un collega.
