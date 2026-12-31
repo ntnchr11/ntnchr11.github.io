@@ -4,7 +4,7 @@ descrizione: "Un prototipo interattivo costruito con Lovable che simula il lavor
 stato: in corso
 tecnologie: [Lovable, Agente AI, Product analytics, Prioritizzazione RICE, Product discovery]
 demo: https://lovable.dev/preview/NtrmXlKSYPCCad6S6zEaUj32z6RaprXI
-ordine: 4
+ordine: 0
 ---
 Faro è un prototipo interattivo che ho costruito con Lovable. Simula il lavoro di una Product Manager: parte da un problema, raccoglie prove, legge i dati, usa un agente AI in modo controllato, sceglie una priorità e definisce come verificare se la scelta era giusta.
 
