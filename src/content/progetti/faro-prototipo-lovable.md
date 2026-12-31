@@ -28,9 +28,17 @@ Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrispond
 
 ### La decisione e il test
 
-Nel caso di Relay, invece di rifare subito tutto l'onboarding, Faro porta a proporre una configurazione guidata della prima iniziativa. La misura principale è la quota di nuovi spazi che completano la prima iniziativa entro sette giorni. Si guardano anche il tempo di configurazione, gli inviti e la retention alla prima settimana, per non ottenere un miglioramento solo apparente a scapito di un'altra parte dell'esperienza.
+Nel caso di Relay, la decisione a cui arriva Faro è provare una configurazione guidata della prima iniziativa, invece di rifare subito tutto l'onboarding o di sviluppare una funzione più costosa. Il ragionamento è questo: i dati mostrano che molti team si fermano prima di finire la prima iniziativa, i feedback aiutano a capire perché, e un intervento piccolo permette di imparare prima di impegnare molte risorse. È un'ipotesi da verificare, non una soluzione definitiva.
 
-La scelta andrebbe rivista se il completamento non salisse di almeno otto punti percentuali, o se la ricerca mostrasse che il vero ostacolo sono i permessi e la sicurezza. La soglia degli otto punti è un'ipotesi, che in un caso reale andrebbe giustificata. Il test non è stato eseguito: è un piano da discutere.
+L'ipotesi è che, se si guida il team nella configurazione della prima iniziativa, più aziende la completino e la condividano, senza peggiorare il tempo di configurazione né il coinvolgimento del team. Per misurarlo:
+
+- **Misura principale:** la quota di nuovi spazi che completano la prima iniziativa entro sette giorni.
+- **Misura secondaria:** la quota di spazi che la condividono con un'altra persona.
+- **Misure di controllo:** il tempo di configurazione, gli inviti e la retention alla prima settimana. Servono a evitare che un miglioramento apparente nasconda un peggioramento in un'altra parte dell'esperienza.
+
+La scelta va riconsiderata se il completamento non migliora di almeno otto punti percentuali, oppure se la ricerca mostra che il vero ostacolo sono i permessi e la sicurezza. La soglia di otto punti è solo un'ipotesi: in un caso reale andrebbe giustificata in base al risultato che ci si aspetta e al numero di utenti disponibili.
+
+Per verificarla davvero, si testerebbe prima il prototipo con alcuni utenti. Se il segnale è promettente e gli utenti sono abbastanza, si passerebbe a un esperimento controllato, che confronta chi vede la nuova esperienza con chi non la vede. Il test non è stato eseguito: è un piano da discutere.
 
 ### Chi può modificarlo
 
