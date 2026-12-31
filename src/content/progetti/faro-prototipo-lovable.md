@@ -1,14 +1,12 @@
 ---
 titolo: "Faro: un prototipo in Lovable per decidere cosa costruire"
-descrizione: "Un prototipo interattivo che ho costruito con Lovable per aiutare un Product Manager ad analizzare i dati di utilizzo di un software. Il caso d'uso è completamente inventato."
+descrizione: "Un prototipo interattivo che ho costruito con Lovable per dimostrare che so usarlo. Aiuta un Product Manager ad analizzare i dati di un software, e il caso d'uso è completamente inventato."
 stato: in corso
 tecnologie: [Lovable, Agente AI, Product analytics, Prioritizzazione RICE, Product discovery]
 demo: https://lovable.dev/preview/NtrmXlKSYPCCad6S6zEaUj32z6RaprXI
 ordine: 0
 ---
-Faro è un prototipo interattivo che ho costruito con Lovable per mostrare come ragiono quando devo prendere una decisione di prodotto. Parte da un problema e raccoglie prove, legge i dati e usa un agente AI per sintetizzare i feedback. Poi confronta le priorità e arriva a un test, dopo aver stabilito come capire se la scelta era giusta.
-
-L'ho fatto per due ragioni. Volevo dimostrare che so usare Lovable per creare prototipi interattivi e funzionanti, da discutere e provare con utenti e team, e per questo, durante la costruzione, ho lavorato con prompt specifici. E volevo avere qualcosa di concreto con cui spiegare il mio modo di lavorare.
+Faro è un prototipo interattivo che ho costruito con Lovable. Lo uso per dimostrare che so usare Lovable per creare prototipi funzionanti, da provare e discutere con utenti e team. Durante la costruzione ho lavorato con prompt specifici, e il prototipo si può aprire e usare dal link qui sopra.
 
 ## Il caso d'uso
 
@@ -44,4 +42,4 @@ Tutto questo è descritto nel documento di progetto, che ho scritto e che è arr
 
 Restano aperti il salvataggio con il mio account, che devo ancora provare dopo il primo accesso, e la verifica con persone esterne. Questi controlli non sono un test di sicurezza completo, e Faro non è pronto per la produzione.
 
-Faro mostra come lavoro: parto dal problema, metto insieme dati e feedback, uso l'AI con dei controlli, discuto le priorità e preparo la misurazione. Non dimostra risultati veri sui clienti né anni di esperienza.
+Faro non dimostra risultati veri sui clienti, un aumento reale dell'attivazione o anni di esperienza professionale. Non è collegato a un vero strumento di analytics e non è pronto per la produzione.
