@@ -20,15 +20,13 @@ Il problema ipotetico che il PM di Relay si trova davanti è questo: molte azien
 
 In Relay un'azienda crea uno **spazio di lavoro**, l'area in cui i suoi team lavorano insieme. Dentro lo spazio si portano avanti le **iniziative**: un'iniziativa è un lavoro condiviso con un obiettivo preciso. Il successo si misura per spazio di lavoro, perché è l'unità che Relay vede quando un cliente si registra.
 
-### Le sezioni
+### Le sezioni di Faro
 
 Si parte dalla Panoramica, che presenta il problema con tre numeri e un percorso in tre passi. Poi ci sono i Feedback: interviste, ticket di supporto, commenti NPS, note commerciali e test di usabilità, che si possono cercare e filtrare per segmento. L'Analisi mostra un funnel in cinque passaggi, il confronto tra i segmenti e le coorti di retention. Nelle Priorità le opportunità vengono confrontate con il metodo RICE, e si possono cambiare le ipotesi per vedere come si sposta la classifica. Lì c'è anche il registro delle decisioni, dove si annota che cosa farebbe cambiare idea. Il Caso di studio, infine, racconta tutto in breve, dalle prove al test proposto.
 
 Le schermate sono semplificate perché chi le vede per la prima volta possa seguire il ragionamento: in primo piano ci sono il problema, poche prove e il test, mentre i dettagli si aprono solo quando servono. Non è ancora stato verificato con persone esterne se la versione semplificata sia davvero più chiara.
 
-### L'agente AI
-
-L'agente legge i feedback e li riunisce in temi. Per ognuno indica le prove, le ipotesi, un test da fare, quanto sono solide le prove e che cosa potrebbe smentire l'analisi. Serve a fare prima, non a decidere al posto del Product Manager.
+Dentro Faro c'è anche un agente AI. Legge i feedback e li riunisce in temi. Per ognuno indica le prove, le ipotesi, un test da fare, quanto sono solide le prove e che cosa potrebbe smentire l'analisi. Serve a fare prima, non a decidere al posto del Product Manager.
 
 Prima di mostrare la sintesi, il sistema controlla che ogni citazione corrisponda a un feedback che esiste davvero, e scarta i temi senza riferimenti validi. Questo controllo non garantisce che l'interpretazione sia giusta, quindi la sintesi va sempre riletta da una persona.
 
@@ -46,10 +44,6 @@ L'ipotesi è semplice: se i team di un nuovo spazio di lavoro vengono guidati pa
 Si cambia idea in due casi: se la percentuale di completamento non sale di almeno otto punti, oppure se dalla ricerca emerge che il vero ostacolo sono i permessi e la sicurezza, e non la configurazione. Gli otto punti sono un'ipotesi: in un caso reale si fisserebbero in base a quanto ci si aspetta di migliorare e a quanti utenti ci sono.
 
 Per verificarla, si prova prima il prototipo con alcune persone, per vedere se la configurazione guidata le aiuta davvero. Se già dopo il primo sprint i segnali sono buoni e gli utenti sono abbastanza, si fa un esperimento con due gruppi: uno vede la nuova configurazione, l'altro quella di prima, e si confrontano i risultati. Per ora è solo un piano: il test non è stato eseguito.
-
-### Chi può modificarlo
-
-Chiunque può consultare Faro. Aggiungere feedback e salvare le priorità, invece, richiede un accesso verificato ed è riservato a me, mentre gli altri account restano in sola lettura.
 
 ## Il prossimo passo: Mixpanel
 
