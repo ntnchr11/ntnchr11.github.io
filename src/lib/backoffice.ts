@@ -2,7 +2,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { h, svuota, dataOra } from './dom';
 import { getClient, configurato, TIPI, vuoto, risposta_come_testo, type Domanda, type Tipo, type Valore } from './db';
 
-type Tab = 'risposte' | 'inviti' | 'test' | 'percorso' | 'guide';
+type Tab = 'risposte' | 'inviti' | 'test' | 'percorso' | 'guide' | 'listino';
+
+interface Listino { ora_singola: number; percorso: number; n_incontri: number; note: string }
 
 interface Test { id: string; titolo: string; descrizione: string | null; intro: string | null; attivo: boolean; created_at: string; domande?: { count: number }[] }
 interface Passo { minuti: string; titolo: string; nota: string }
@@ -90,7 +92,7 @@ export function avviaBackoffice(radice: HTMLElement) {
   // ---------- guscio con schede ----------
   function guscio() {
     const contenuto = h('div', { id: 'contenuto' });
-    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test'], ['percorso', 'Percorso'], ['guide', 'Guide']];
+    const schede: [Tab, string][] = [['risposte', 'Risposte'], ['inviti', 'Inviti'], ['test', 'Test'], ['percorso', 'Percorso'], ['listino', 'Listino'], ['guide', 'Guide']];
     const barra = h('div', { class: 'q-tabs q-noprint', role: 'tablist' }, schede.map(([k, et]) =>
       h('button', { role: 'tab', 'aria-current': String(tab === k), onClick: () => { tab = k; guscio(); } }, et)));
     mostra(h('div', {},
@@ -103,7 +105,60 @@ export function avviaBackoffice(radice: HTMLElement) {
     else if (tab === 'inviti') schedaInviti(contenuto);
     else if (tab === 'percorso') schedaPercorso(contenuto);
     else if (tab === 'guide') schedaGuide(contenuto);
+    else if (tab === 'listino') schedaListino(contenuto);
     else elencoTest(contenuto);
+  }
+
+  // ---------- listino (i prezzi non sono sul sito pubblico: stanno nel database, visibili solo qui) ----------
+  async function schedaListino(box: HTMLElement) {
+    svuota(box);
+    const esito = h('p', { class: 'q-msg', role: 'status' });
+    const { data, error } = await sb.from('listino').select('valore').eq('chiave', 'mentoring').maybeSingle();
+    if (error) { box.append(h('p', { class: 'q-msg err' }, errore(error))); return; }
+    const l: Listino = { ora_singola: 0, percorso: 0, n_incontri: 3, note: '', ...((data?.valore as Partial<Listino>) ?? {}) };
+
+    const oraSingola = h('input', { type: 'number', min: 0, step: 1, value: String(l.ora_singola) });
+    const percorso = h('input', { type: 'number', min: 0, step: 1, value: String(l.percorso) });
+    const nIncontri = h('input', { type: 'number', min: 1, max: 20, step: 1, value: String(l.n_incontri) });
+    const note = h('textarea', { style: 'min-height:6rem', value: l.note });
+    const riepilogo = h('p', { style: 'white-space:pre-line' });
+
+    const testo = () => {
+      const o = Number(oraSingola.value) || 0, p = Number(percorso.value) || 0, n = Number(nIncontri.value) || 0;
+      const risparmio = o * n - p;
+      return [
+        `Singolo incontro (60 minuti): ${o} €`,
+        `Percorso completo (${n} incontri da 60 minuti): ${p} €${risparmio > 0 ? `, risparmi ${risparmio} € rispetto a ${n} incontri singoli` : ''}`,
+      ].join('\n');
+    };
+    const aggiorna = () => { riepilogo.textContent = testo(); };
+    [oraSingola, percorso, nIncontri].forEach((i) => i.addEventListener('input', aggiorna));
+    aggiorna();
+
+    async function salva() {
+      stato(esito, 'Salvataggio…');
+      const valore: Listino = {
+        ora_singola: Number(oraSingola.value) || 0, percorso: Number(percorso.value) || 0,
+        n_incontri: Number(nIncontri.value) || 1, note: note.value.trim(),
+      };
+      const { error: e } = await sb.from('listino').upsert({ chiave: 'mentoring', valore, aggiornato_il: new Date().toISOString() });
+      if (e) return stato(esito, errore(e), 'err');
+      stato(esito, 'Salvato.', 'ok');
+    }
+
+    box.append(
+      h('h2', { style: 'margin-top:0' }, 'Listino mentoring'),
+      h('p', { class: 'q-hint' }, 'I prezzi non compaiono sul sito pubblico: li vedi solo dopo aver fatto il login. Il testo qui sotto è pronto da incollare in un messaggio.'),
+      h('div', { class: 'q-stack', style: 'max-width:36rem' },
+        h('label', { class: 'q-field' }, 'Singolo incontro da 60 minuti (€)', oraSingola),
+        h('label', { class: 'q-field' }, 'Percorso completo (€)', percorso),
+        h('label', { class: 'q-field' }, 'Incontri nel percorso', nIncontri),
+        h('label', { class: 'q-field' }, 'Note', h('small', {}, 'Per esempio come e quando si paga. Restano solo qui.'), note),
+        h('div', { class: 'q-row' },
+          h('button', { class: 'q-btn', type: 'button', onClick: salva }, 'Salva'),
+          h('button', { class: 'q-btn sec', type: 'button', onClick: () => copia(testo(), esito) }, 'Copia il testo')),
+        esito,
+        h('h3', {}, 'Testo da inviare'), riepilogo));
   }
 
   // ---------- guide SEO (pagine pubbliche, ma non linkate dal sito: si trovano solo da Google) ----------

@@ -197,3 +197,15 @@ grant usage on schema public to anon, authenticated;
 revoke all on public.admins, public.tests, public.domande, public.inviti, public.risposte, public.percorso_incontri from anon;
 grant select on public.admins to authenticated;
 grant select, insert, update, delete on public.tests, public.domande, public.inviti, public.risposte, public.percorso_incontri to authenticated;
+
+-- Listino del mentoring: i prezzi non stanno nel repository pubblico, si inseriscono dal backoffice (scheda Listino).
+create table if not exists public.listino (
+  chiave text primary key,
+  valore jsonb not null default '{}'::jsonb,
+  aggiornato_il timestamptz not null default now()
+);
+alter table public.listino enable row level security;
+drop policy if exists listino_admin on public.listino;
+create policy listino_admin on public.listino for all to authenticated using (public.is_admin()) with check (public.is_admin());
+revoke all on public.listino from anon;
+grant select, insert, update, delete on public.listino to authenticated;

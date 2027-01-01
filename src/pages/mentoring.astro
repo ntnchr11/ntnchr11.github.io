@@ -2,18 +2,13 @@
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// Modifica qui prezzi e durata.
-const prezzi = {
-  oraSingola: 60,
-  percorso: 165, // 3 incontri da 60 minuti
-  primaCallMinuti: 30,
-};
+// I prezzi non stanno qui: si vedono e si modificano solo dal backoffice (scheda Listino).
+const primaCallMinuti = 30;
 const nIncontri = 3;
 // Link di prenotazione su Cal.com. Gli altri due verranno aggiunti quando saranno pronti.
 const cal = {
   primaConsulenza: 'https://cal.com/chiara.antonucci/prima-consulenza-gratuita',
 };
-const risparmio = prezzi.oraSingola * nIncontri - prezzi.percorso;
 const contatto = (testo: string) => `${base}/contatti?messaggio=${encodeURIComponent(testo)}`;
 
 const domande = [
@@ -74,27 +69,16 @@ const incontri = [
     ))}
   </div>
 
-  <h2>Formule e prezzi</h2>
+  <h2>Come si comincia</h2>
   <div class="grid">
     <section class="card">
       <span class="eyebrow">Per iniziare</span>
       <h3>Prima consulenza gratuita</h3>
-      <p>{prezzi.primaCallMinuti} minuti per conoscerci e capire il tuo punto di partenza. Serve anche a vedere se il percorso fa per te e se ti trovi bene con il mio modo di lavorare. Senza impegno.</p>
+      <p>{primaCallMinuti} minuti per conoscerci e capire il tuo punto di partenza. Serve anche a vedere se il percorso fa per te e se ti trovi bene con il mio modo di lavorare. Senza impegno.</p>
       <a class="btn" href={cal.primaConsulenza} target="_blank" rel="noopener">Scegli un orario</a>
     </section>
-    <section class="card">
-      <span class="eyebrow">Singolo incontro</span>
-      <h3>{prezzi.oraSingola} € <small style="font-weight:400;font-size:.9rem">/ 60 minuti</small></h3>
-      <p>Un confronto mirato su un tema preciso: il ruolo, il CV, un colloquio, una situazione che stai vivendo.</p>
-      <a class="btn" href={contatto('Ciao Chiara, vorrei prenotare un singolo incontro di mentoring (60 minuti). ')}>Richiedi</a>
-    </section>
-    <section class="card">
-      <span class="eyebrow">Percorso completo</span>
-      <h3>{prezzi.percorso} € <small style="font-weight:400;font-size:.9rem">/ {nIncontri} incontri da 60 minuti</small></h3>
-      <p>Tutto il percorso, fino alla tua roadmap personale. Risparmi {risparmio} € rispetto a {nIncontri} incontri singoli.</p>
-      <a class="btn" href={contatto(`Ciao Chiara, vorrei informazioni sul percorso di mentoring in ${nIncontri} incontri. `)}>Richiedi</a>
-    </section>
   </div>
+  <p>Se dopo la prima consulenza ti va di proseguire, ti spiego come lavoriamo, in quanti incontri e a quali condizioni.</p>
 
   <h2>Domande frequenti</h2>
   <div class="prose">
