@@ -8,11 +8,17 @@ ordine: 0
 ---
 ## Cos'è Faro
 
-Faro è un prototipo interattivo che aiuta un Product Manager ad analizzare i dati di utilizzo di un software. Viene applicato a un caso d'uso completamente inventato: Relay, un software B2B che serve ai team per collaborare mentre lavorano a una singola iniziativa. In Relay un'azienda crea uno **spazio di lavoro**: è l'area in cui i suoi team lavorano insieme, e dentro lo spazio si portano avanti le iniziative. Un'**iniziativa** è un lavoro condiviso con un obiettivo preciso. Per misurare il successo si conta per spazio di lavoro, perché è l'unità che Relay vede quando un cliente si registra.
+Faro è un prototipo interattivo che aiuta un Product Manager ad analizzare i dati di utilizzo di un software, per capire perché chi si registra poi non lo usa e decidere che cosa provare per cambiarlo.
+
+Faro non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente. Il prossimo passo è collegarlo a Mixpanel, per misurare come lo usano i visitatori.
+
+### Il caso inventato: Relay
+
+Faro viene applicato a un caso d'uso completamente inventato. Relay è uno strumento di collaborazione finto, simile a Jira o Asana, pensato per i team di un'azienda che lavorano insieme a una singola iniziativa. Il caso è capire perché le aziende si registrano, ma poi non lo usano.
 
 Il problema ipotetico che il PM di Relay si trova davanti è questo: molte aziende creano uno spazio di lavoro, ma non arrivano a completare e condividere la prima iniziativa. Per questo l’obiettivo non è far salire le registrazioni: è capire come aiutare i nuovi team a ottenere un primo risultato concreto.
 
-Faro non è collegato a uno strumento di analytics reale, perciò clienti, feedback, eventi e numeri sono dimostrativi. Funzionano davvero, invece, il salvataggio dei dati, i filtri, il calcolo delle priorità e l'analisi dell'agente. Il prossimo passo è collegarlo a Mixpanel, per misurare come lo usano i visitatori.
+In Relay un'azienda crea uno **spazio di lavoro**, l'area in cui i suoi team lavorano insieme. Dentro lo spazio si portano avanti le **iniziative**: un'iniziativa è un lavoro condiviso con un obiettivo preciso. Il successo si misura per spazio di lavoro, perché è l'unità che Relay vede quando un cliente si registra.
 
 ### Le sezioni
 
