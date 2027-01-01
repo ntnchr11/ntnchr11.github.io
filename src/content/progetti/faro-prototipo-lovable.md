@@ -55,7 +55,7 @@ Per questo ho preparato un piano di nove eventi da tracciare, per esempio l'aper
 
 ## Cosa ho fatto io con Lovable
 
-Faro mi ha dato modo di usare Lovable su più fronti, non solo per disegnare delle schermate. Di seguito c'è quello che ho già fatto e quello che mi manca ancora.
+Costruire Faro mi ha dato modo di usare Lovable su più fronti, non solo per disegnare delle schermate. Di seguito c'è quello che ho già fatto e quello che mi manca ancora.
 
 ### Quello che ho già fatto
 
