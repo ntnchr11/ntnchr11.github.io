@@ -39,7 +39,7 @@ Nel caso di Relay, la decisione a cui arriva Faro è provare una configurazione 
 L'ipotesi è semplice: se i team di un nuovo spazio di lavoro vengono guidati passo dopo passo nella configurazione della prima iniziativa, più spazi di lavoro riusciranno a completarla e a condividerla, senza che la configurazione richieda più tempo e senza che le persone si disimpegnino. Per capire se funziona si guardano questi numeri:
 
 - **Il numero da far crescere:** la percentuale di nuovi spazi di lavoro che completano la prima iniziativa entro un trimestre dalla creazione. Un'iniziativa richiede tempo, quindi questo risultato si vede solo alla fine.
-- **Il segnale da guardare presto:** la percentuale di spazi che, dopo il primo sprint di due settimane, hanno già avviato la prima iniziativa e invitato almeno un collega.
+- **Il segnale da guardare presto:** la percentuale di spazi che, dopo il primo sprint di due settimane, hanno già invitato il team e creato la prima iniziativa. Sono i due passaggi del percorso che vengono prima del completamento.
 - **Il numero di supporto:** la percentuale di spazi in cui l'iniziativa viene condivisa con un'altra persona.
 - **I numeri da tenere d'occhio:** il tempo necessario per configurare, il numero di inviti e quante persone tornano dopo il primo sprint. Servono a controllare che un miglioramento non ne peggiori altri.
 
