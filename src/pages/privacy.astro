@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base titolo="Privacy" descrizione="Informativa sul trattamento dei dati personali per chi scrive dal modulo contatti e naviga il sito.">
+  <p class="eyebrow">Privacy</p>
+  <h1>Informativa sulla privacy</h1>
+  <p class="lead">Come tratto i dati di chi mi scrive dal modulo dei contatti e di chi naviga questo sito.</p>
+
+  <div class="prose">
+    <h2>Chi è il titolare</h2>
+    <p>Il titolare del trattamento è {site.nome}. Per qualsiasi richiesta puoi scrivermi dalla pagina <a href={`${base}/contatti`}>Contatti</a>.</p>
+
+    <h2>Se mi scrivi dal modulo dei contatti</h2>
+    <p><strong>Quali dati raccolgo.</strong> Il nome, l'indirizzo email e il testo del messaggio che scrivi nel modulo.</p>
+    <p><strong>Perché li uso.</strong> Solo per leggere il tuo messaggio e risponderti. Non li uso per attività di marketing, non ti iscrivo a newsletter e non li cedo a terzi.</p>
+    <p><strong>Base giuridica.</strong> La tua richiesta di contatto e il mio interesse a risponderti.</p>
+    <p><strong>Dove passano.</strong> Il modulo funziona con Formspree, un servizio esterno che riceve il messaggio e me lo inoltra. Formspree può trattare i dati anche fuori dall'Unione Europea e può registrare dati tecnici dell'invio, come l'indirizzo IP, per evitare lo spam.</p>
+    <p><strong>Per quanto tempo.</strong> Conservo il messaggio il tempo necessario a risponderti e a seguire la tua richiesta, e comunque non oltre 12 mesi. Poi lo cancello.</p>
+
+    <h2>Se navighi il sito</h2>
+    <p>Il sito non usa cookie di profilazione, non ha strumenti di analisi delle visite e non carica servizi di terzi per tracciarti. Se scegli il tema chiaro o scuro, la preferenza resta salvata solo nel tuo browser.</p>
+    <p>Il sito è ospitato su GitHub Pages, che può registrare dati tecnici di navigazione, come l'indirizzo IP, per far funzionare e proteggere il servizio. I link verso altri siti (LinkedIn, GitHub, Cal.com per prenotare la prima chiacchierata, le demo dei progetti) portano fuori da qui: lì valgono le informative di chi li gestisce.</p>
+
+    <h2>Se compili un questionario</h2>
+    <p>Per i questionari di consulenza c'è una informativa a parte: <a href={`${base}/privacy-questionari`}>informativa sui questionari</a>.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedermi in qualsiasi momento di accedere ai tuoi dati, correggerli, riceverne una copia, limitarne l'uso o cancellarli. Scrivimi dalla pagina Contatti: rispondo il prima possibile. Hai inoltre il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
+  </div>
+</Base>
